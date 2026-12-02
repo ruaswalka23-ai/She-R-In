@@ -73,11 +73,12 @@ select.lang{height:42px;padding:0 12px;border-radius:11px;background:var(--chip)
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .hero-media{position:relative}
 .hero-media img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.eta-card{position:absolute;inset-inline-start:-22px;bottom:-26px;background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:flex;align-items:center;gap:14px;min-width:240px}
+.eta-stack{position:absolute;inset-inline-start:-22px;bottom:-26px;display:flex;flex-direction:column;gap:10px}
+.eta-card{background:var(--surface);color:var(--ink);border-radius:16px;padding:12px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:flex;align-items:center;gap:14px;min-width:250px}
 .eta-card .ico{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--brand-600);display:grid;place-items:center;flex:none}
 .eta-card small{display:block;color:var(--muted);font-size:13px}
 .eta-card b{font-size:20px;letter-spacing:.5px}
-@media (max-width:900px){.hero{padding:48px 0 84px}.hero-grid{grid-template-columns:1fr;gap:40px}.eta-card{inset-inline-start:12px;bottom:-22px}}
+@media (max-width:900px){.hero{padding:48px 0 84px}.hero-grid{grid-template-columns:1fr;gap:40px}.eta-stack{inset-inline-start:12px;bottom:-22px}.eta-card{min-width:0;padding:10px 14px}.eta-card b{font-size:17px}}
 
 /* ---------- stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-28px;position:relative;z-index:2}
@@ -144,8 +145,8 @@ ul.checks strong{color:var(--ink);font-weight:600}
 .map-wrap{position:relative;height:360px;background:#dfe7ea}
 [data-theme="dark"] .map-wrap{background:#1a2624}
 #tmap{position:absolute;inset:0;direction:ltr}
-.map-note{position:absolute;inset-inline-start:12px;bottom:12px;z-index:500;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(6px);border-radius:10px;padding:6px 12px;font-size:12.5px;color:var(--muted);max-width:calc(100% - 24px)}
-.map-prog{position:absolute;inset-inline-end:12px;top:12px;z-index:500;background:var(--surface);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;color:var(--muted)}
+.map-note{position:absolute;left:12px;bottom:26px;z-index:500;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(6px);border-radius:10px;padding:6px 12px;font-size:12.5px;color:var(--muted);max-width:calc(100% - 24px)}
+.map-prog{position:absolute;right:12px;top:12px;z-index:500;background:var(--surface);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;color:var(--muted)}
 .map-prog b{display:block;color:var(--brand-600);font-size:20px;line-height:1.2}
 .leaflet-container{font-family:inherit}
 .vx{width:46px;height:46px;position:relative}
@@ -153,6 +154,9 @@ ul.checks strong{color:var(--ink);font-weight:600}
 .vx .core{position:absolute;inset:5px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center;color:#fff}
 .vx.ship .core svg{animation:bob 2.4s ease-in-out infinite}
 .vx.plane .core{background:var(--deep);}
+.vx.truck .core{background:var(--deep)}
+[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.6)}
+.map-wrap{background:#aad3df}
 .vx.plane .core svg{transition:transform .2s}
 @keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.7);opacity:0}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
@@ -308,7 +312,7 @@ footer{margin-top:96px;background:var(--deep-2);color:rgba(255,255,255,.7);paddi
   <div class="container hero-grid">
     <div>
       <span class="eyebrow" data-i18n="hero_tag">البحث والمقارنة والاختيار بكل سهولة</span>
-      <h1 data-i18n-html="hero_title">بوابتك الموثوقة إلى <span>السوق الصينية</span></h1>
+      <h1 data-i18n-html="hero_title">بوابة دخولك إلى <span>السوق الصينية</span></h1>
       <p class="lead" data-i18n="hero_desc">نقدّم خدمات استيراد وشحن متكاملة تشمل البحث عن المنتجات، والمقارنة بين المورّدين، والإشراف على عمليات الشراء، والتخليص الجمركي، والشحن من الصين إلى الأردن، وفق حلول مصمّمة بما يتناسب مع احتياجات مشروعك.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact" data-i18n="cta_book">اطلب عرض سعر</a>
@@ -317,9 +321,15 @@ footer{margin-top:96px;background:var(--deep-2);color:rgba(255,255,255,.7);paddi
     </div>
     <div class="hero-media">
       <img src="cover.jpg" alt="" loading="eager">
-      <div class="eta-card">
-        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-        <div><small data-i18n="eta_label">موعد إغلاق أقرب حاوية</small><b class="ltr" id="eta_date"></b></div>
+      <div class="eta-stack">
+        <div class="eta-card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M12 10v4M12 2v3"/></svg></div>
+          <div><small data-i18n="eta_label">موعد إغلاق أقرب حاوية</small><b class="ltr" id="eta_date"></b></div>
+        </div>
+        <div class="eta-card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+          <div><small data-i18n="air_label">موعد إغلاق أقرب شحنة جوية</small><b class="ltr" id="air_date"></b></div>
+        </div>
       </div>
     </div>
   </div>
@@ -656,9 +666,17 @@ const CONFIG = {
   containerFrom: '2026-12-01',
   // لتحديد موعد يدوياً اكتبه هنا (مثل '20-12-2026')، واتركه فارغاً '' للحساب التلقائي
   nextContainer: '',
+  // موعد إغلاق أقرب شحنة جوية — كل عدد أيام ثابت بدءاً من تاريخ أول شحنة
+  airEvery: 10,
+  airFrom: '2026-12-01',
+  // لتحديد موعد جوي يدوياً اكتبه هنا، واتركه فارغاً '' للحساب التلقائي
+  nextAir: '',
   // رابط نظام التتبع (Google Apps Script)
   trackingApi: 'https://script.google.com/macros/s/AKfycbw_HFecVnkPPrpB6mD8nCmkZIH6U4WYUGKGM_MePNUDcz8XiWyU4XM6EhQXBf7DuwX2/exec',
   whatsapp: '962782706724',
+  // مدة الرحلة البحرية من ميناء غوانزو إلى العقبة (بالأيام)، ومدة الشحن الجوي (بالساعات)
+  seaDays: 28,
+  airHours: 24,
   // معادلة حاسبة السعر (نفس القيم السابقة)
   calc: { exchangeRate: 0.8, customsMultiplier: 1.36, commissionRate: 0.25, shippingPerCbm: 120 }
 };
@@ -669,9 +687,9 @@ const CONFIG = {
       brand_sub:'بوابتك إلى السوق الصينية',
       nav_services:'خدماتنا', nav_how:'آلية العمل', nav_platforms:'المنصّات', nav_guides:'إرشادات الطلب', nav_calc:'حاسبة السعر', nav_track:'تتبّع الشحنة', nav_contact:'تواصل معنا',
       hero_tag:'البحث والمقارنة والاختيار بكل سهولة',
-      hero_title:'بوابتك الموثوقة إلى <span>السوق الصينية</span>',
+      hero_title:'بوابة دخولك إلى <span>السوق الصينية</span>',
       hero_desc:'نقدّم خدمات استيراد وشحن متكاملة تشمل البحث عن المنتجات، والمقارنة بين المورّدين، والإشراف على عمليات الشراء، والتخليص الجمركي، والشحن من الصين إلى الأردن، وفق حلول مصمّمة بما يتناسب مع احتياجات مشروعك.',
-      cta_book:'اطلب عرض سعر', cta_track:'تتبّع شحنتك', eta_label:'موعد إغلاق أقرب حاوية',
+      cta_book:'اطلب عرض سعر', cta_track:'تتبّع شحنتك', eta_label:'موعد إغلاق أقرب حاوية', air_label:'موعد إغلاق أقرب شحنة جوية',
       kpi_days:'يوماً مدة الوصول المتوقعة', kpi_platforms:'منصّات صينية نغطيها', kpi_gov_num:'12', kpi_gov:'محافظة نوصل إليها', kpi_track:'تتبّع إلكتروني للشحنات',
       services_kicker:'خدماتنا', services_title:'حلول متكاملة من المورّد حتى باب منشأتك', services_desc:'نتولى جميع مراحل الاستيراد نيابةً عنك، بشفافية كاملة وإجراءات موثّقة.',
       s1_title:'الشحن والتخليص الجمركي',
@@ -710,9 +728,9 @@ const CONFIG = {
       brand_sub:'Your gateway to the Chinese market',
       nav_services:'Services', nav_how:'How it works', nav_platforms:'Platforms', nav_guides:'Order guide', nav_calc:'Price calculator', nav_track:'Track shipment', nav_contact:'Contact',
       hero_tag:'Search, compare and choose with ease',
-      hero_title:'Your trusted gateway to <span>the Chinese market</span>',
+      hero_title:'Your gateway into <span>the Chinese market</span>',
       hero_desc:'We provide end-to-end import and shipping services: product sourcing, supplier comparison, purchase supervision, customs clearance and shipping from China to Jordan — with solutions tailored to your business.',
-      cta_book:'Request a quote', cta_track:'Track your shipment', eta_label:'Next container closing date',
+      cta_book:'Request a quote', cta_track:'Track your shipment', eta_label:'Next container closing date', air_label:'Next air shipment closing date',
       kpi_days:'days expected delivery time', kpi_platforms:'Chinese platforms covered', kpi_gov_num:'12', kpi_gov:'governorates served', kpi_track:'online shipment tracking',
       services_kicker:'Our services', services_title:'Complete solutions from supplier to your door', services_desc:'We handle every stage of importing on your behalf, with full transparency and documented procedures.',
       s1_title:'Shipping & customs clearance',
@@ -751,9 +769,9 @@ const CONFIG = {
       brand_sub:'通往中国市场的门户',
       nav_services:'服务', nav_how:'流程', nav_platforms:'平台', nav_guides:'下单指南', nav_calc:'价格计算', nav_track:'货物追踪', nav_contact:'联系我们',
       hero_tag:'轻松搜索、比较、选择',
-      hero_title:'通往<span>中国市场</span>的可靠门户',
+      hero_title:'进入<span>中国市场</span>的门户',
       hero_desc:'我们提供一站式进口与运输服务：产品搜寻、供应商比较、采购监督、清关以及从中国到约旦的运输，并根据您的业务量身定制方案。',
-      cta_book:'获取报价', cta_track:'追踪货物', eta_label:'最近一班集装箱封柜日期',
+      cta_book:'获取报价', cta_track:'追踪货物', eta_label:'最近一班集装箱封柜日期', air_label:'最近一批空运截止日期',
       kpi_days:'天 预计到达时间', kpi_platforms:'覆盖的中国平台', kpi_gov_num:'12', kpi_gov:'覆盖省份', kpi_track:'在线货物追踪',
       services_kicker:'我们的服务', services_title:'从供应商到您门口的完整解决方案', services_desc:'我们代您处理进口的每个环节，全程透明，手续齐全。',
       s1_title:'运输与清关',
@@ -795,8 +813,9 @@ const CONFIG = {
     t_container:'رقم الحاوية', t_flight:'رقم الرحلة', t_bl:'رقم البوليصة', t_eta:'الوصول المتوقع', t_stages:'مراحل الشحنة', t_details:'تفاصيل الشحنة',
     t_days:'الأيام المتبقية حتى الوصول المتوقع:', t_today:'الوصول المتوقع خلال 24 ساعة', t_progress:'من الرحلة',
     t_sea:'شحن بحري', t_air:'شحن جوي',
-    o_sea:'ميناء غوانزو', d_sea:'ميناء العقبة', o_air:'مطار غوانزو', d_air:'مطار الملكة علياء',
-    map_note:'الموقع على الخريطة تقديري، ويُحتسب وفق موعدَي المغادرة والوصول المتوقع.',
+    o_sea:'ميناء غوانزو', d_sea:'ميناء العقبة', o_air:'مطار غوانزو', d_air:'مطار الملكة علياء', d_amman:'عمّان',
+    t_day:'اليوم', t_atsea:'في عرض البحر', t_inport:'في ميناء العقبة',
+    map_note:'الموقع على الخريطة تقديري، ويُحتسب وفق تاريخ المغادرة ومدة الرحلة.',
     t_notfound:'رقم التتبّع غير صحيح أو غير مسجّل لدينا. يُرجى التحقق منه والمحاولة مرة أخرى.', t_neterr:'تعذّر الاتصال بالنظام حالياً. يُرجى المحاولة لاحقاً.'
   });
   Object.assign(TR.en, {
@@ -804,16 +823,18 @@ const CONFIG = {
     t_container:'Container no.', t_flight:'Flight no.', t_bl:'Bill of lading / AWB', t_eta:'Expected arrival', t_stages:'Shipment stages', t_details:'Shipment details',
     t_days:'Days to expected arrival:', t_today:'Expected to arrive within 24 hours', t_progress:'of the journey',
     t_sea:'Sea freight', t_air:'Air freight',
-    o_sea:'Guangzhou Port', d_sea:'Aqaba Port', o_air:'Guangzhou Airport', d_air:'Queen Alia Airport',
-    map_note:'Map position is an estimate based on departure and expected arrival dates.'
+    o_sea:'Guangzhou Port', d_sea:'Aqaba Port', o_air:'Guangzhou Airport', d_air:'Queen Alia Airport', d_amman:'Amman',
+    t_day:'Day', t_atsea:'at sea', t_inport:'At Aqaba Port',
+    map_note:'Map position is an estimate based on the departure date and voyage duration.'
   });
   Object.assign(TR.zh, {
     t_customer:'客户：', t_desc:'货物', t_method:'运输方式', t_cartons:'箱数', t_cbm:'体积',
     t_container:'集装箱号', t_flight:'航班号', t_bl:'提单号 / 空运单号', t_eta:'预计到达', t_stages:'运输阶段', t_details:'货物详情',
     t_days:'距预计到达天数：', t_today:'预计 24 小时内到达', t_progress:'航程',
     t_sea:'海运', t_air:'空运',
-    o_sea:'广州港', d_sea:'亚喀巴港', o_air:'广州白云机场', d_air:'阿利亚王后机场',
-    map_note:'地图位置为估算，依据出发与预计到达日期计算。'
+    o_sea:'广州港', d_sea:'亚喀巴港', o_air:'广州白云机场', d_air:'阿利亚王后机场', d_amman:'安曼',
+    t_day:'第', t_atsea:'天 · 海上航行', t_inport:'位于亚喀巴港',
+    map_note:'地图位置为估算，依据出发日期和航程时长计算。'
   });
 
   // مراحل الشحن — يجب أن تطابق القوائم في Google Apps Script
@@ -853,22 +874,22 @@ const CONFIG = {
 
   /* ---------- basics ---------- */
   $('#year').textContent = new Date().getFullYear();
-  function nextContainerDate(){
-    if(CONFIG.nextContainer) return CONFIG.nextContainer;
+  function nextDate(manual, days, every, from){
+    if(manual) return manual;
     // تاريخ اليوم بتوقيت عمّان
     const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
     const today = new Date(Date.UTC(p[0], p[1]-1, p[2]));
     let d = null;
-    if(CONFIG.containerEvery > 0){
-      const f = String(CONFIG.containerFrom).split('-').map(Number);
+    if(every > 0){
+      const f = String(from).split('-').map(Number);
       d = new Date(Date.UTC(f[0], f[1]-1, f[2]));
-      while(d < today) d = new Date(d.getTime() + CONFIG.containerEvery * 864e5);
+      while(d < today) d = new Date(d.getTime() + every * 864e5);
     } else {
-      const days = (CONFIG.containerDays || [15]).slice().sort((a,b) => a-b);
+      const list = (days || [15]).slice().sort((a,b) => a-b);
       for(let m = 0; m < 3 && !d; m++){
         const y = today.getUTCFullYear(), mo = today.getUTCMonth() + m;
         const last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
-        for(const day of days){
+        for(const day of list){
           const c = new Date(Date.UTC(y, mo, Math.min(day, last)));
           if(c >= today){ d = c; break; }
         }
@@ -878,7 +899,8 @@ const CONFIG = {
     const z = n => String(n).padStart(2,'0');
     return `${z(d.getUTCDate())}-${z(d.getUTCMonth()+1)}-${d.getUTCFullYear()}`;
   }
-  $('#eta_date').textContent = nextContainerDate();
+  $('#eta_date').textContent = nextDate(CONFIG.nextContainer, CONFIG.containerDays, CONFIG.containerEvery, CONFIG.containerFrom);
+  $('#air_date').textContent = nextDate(CONFIG.nextAir, null, CONFIG.airEvery, CONFIG.airFrom);
 
   let lastTrack = null;
   const panel = document.querySelector('#trackPanel');
@@ -996,19 +1018,31 @@ const CONFIG = {
   }
 
   const DAY = 864e5;
-  const toTime = s => { if(!s) return NaN; const d = new Date(String(s).length <= 10 ? s + 'T18:00:00+03:00' : s); return d.getTime(); };
+  const toTime = s => { if(!s) return NaN; const d = new Date(String(s).length <= 10 ? s + 'T00:00:00+03:00' : s); return d.getTime(); };
+  const ROAD = [[29.47,34.99],[29.6,35.15],[30.2,35.72],[30.85,36.0],[31.24,36.05],[31.72,35.99],[31.95,35.91]]; // العقبة ← عمّان (الطريق الصحراوي)
+  // تحديد مرحلة الشحنة على الخريطة
   function computeProgress(s, list, idx, updates){
     const isAir = s.method === 'جوي';
-    if(idx < DEP) return { p:0 };
-    if(idx >= ARR) return { p:1 };
+    if(idx < DEP) return { phase:'origin', p:0 };
+    if(idx >= ARR){
+      if(isAir) return { phase: idx >= list.length - 1 ? 'delivered' : 'arrived', p:1 };
+      if(idx >= list.length - 1) return { phase:'delivered', p:1, road:1 };
+      if(idx >= list.length - 2) return { phase:'road', p:1, road:.5 };
+      return { phase:'port', p:1 };
+    }
     const find = st => (updates||[]).slice().reverse().find(u => normStatus(u.status) === st);
     const depU = find(list[DEP]) || find(list[DEP+1]);
     let dep = depU ? toTime(depU.ts || depU.date) : NaN;
-    if(isNaN(dep)) dep = Date.now() - (isAir ? 2*3600e3 : 2*DAY);
-    let eta = toTime(s.etaTs || s.eta);
-    if(isNaN(eta) || eta <= dep) eta = dep + (isAir ? 14*3600e3 : 25*DAY);
-    const p = (Date.now() - dep) / (eta - dep);
-    return { p: Math.max(.04, Math.min(.96, p)) };
+    if(isNaN(dep)) dep = Date.now();
+    if(isAir){
+      const total = CONFIG.airHours * 3600e3;
+      const p = (Date.now() - dep) / total;
+      return { phase:'transit', p: Math.max(.03, Math.min(.97, p)), arrive: dep + total };
+    }
+    const total = CONFIG.seaDays;
+    const day = Math.max(0, Math.floor((Date.now() - dep) / DAY)); // يوم بيوم
+    const p = Math.min(day / total, .98);
+    return { phase:'transit', p, day: Math.min(day + 1, total), total, arrive: dep + total * DAY };
   }
   const normStatus = st => OLD[String(st||'').trim()] || String(st||'').trim();
 
@@ -1034,42 +1068,51 @@ const CONFIG = {
       if(map){ map.remove(); map = null; }
       if(anim) cancelAnimationFrame(anim);
       const isAir = s.method === 'جوي';
-      const route = isAir ? AIR_ROUTE : SEA_ROUTE;
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      map = L.map(el, { zoomControl:true, scrollWheelZoom:false, attributionControl:true, dragging:!L.Browser.mobile, tap:false, worldCopyJump:false });
-      L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/${dark ? 'dark_all' : 'voyager'}/{z}/{x}/{y}{r}.png`, {
-        maxZoom: 10, subdomains:'abcd', attribution:'&copy; OpenStreetMap &copy; CARTO'
+      const main = isAir ? AIR_ROUTE : SEA_ROUTE;
+      const route = isAir ? main : main.concat(ROAD.slice(1));
+      map = L.map(el, { zoomControl:true, scrollWheelZoom:false, attributionControl:true, dragging:!L.Browser.mobile, tap:false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 12, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
-      map.fitBounds(L.latLngBounds(route), { padding:[40,40] });
+      map.fitBounds(L.latLngBounds(route), { padding:[36,36] });
 
-      const lineColor = dark ? '#5b7a75' : '#9fb3b0';
-      const rest = L.polyline(route, { color:lineColor, weight:3, dashArray:'6 8', opacity:.9 }).addTo(map);
-      const done = L.polyline([route[0]], { color:'#f97316', weight:4, opacity:1 }).addTo(map);
+      // المسار: الجزء المتبقي برتقالي متقطع، والجزء المقطوع برتقالي عريض
+      const rest = L.polyline(route, { color:'#f97316', weight:5, opacity:.55, dashArray:'2 10', lineCap:'round' }).addTo(map);
+      const doneHalo = L.polyline([route[0]], { color:'#ffffff', weight:10, opacity:.9, lineCap:'round' }).addTo(map);
+      const done = L.polyline([route[0]], { color:'#f97316', weight:6, opacity:1, lineCap:'round' }).addTo(map);
 
       const pinIcon = cls => L.divIcon({ className:'', html:`<div class="pin ${cls}"></div>`, iconSize:[14,14], iconAnchor:[7,7] });
-      L.marker(route[0], { icon:pinIcon('') }).addTo(map).bindTooltip(t(isAir ? 'o_air' : 'o_sea'), { permanent:true, direction:'top', offset:[0,-8], className:'plabel' });
-      L.marker(route[route.length-1], { icon:pinIcon('dest') }).addTo(map).bindTooltip(t(isAir ? 'd_air' : 'd_sea'), { permanent:true, direction:'bottom', offset:[0,8], className:'plabel' });
+      const pin = (ll, key, dir, cls) => L.marker(ll, { icon:pinIcon(cls) }).addTo(map).bindTooltip(t(key), { permanent:true, direction:dir, offset:[0, dir === 'top' ? -8 : 8], className:'plabel' });
+      pin(route[0], isAir ? 'o_air' : 'o_sea', 'top', '');
+      if(isAir){ pin(route[route.length-1], 'd_air', 'top', 'dest'); }
+      else { pin(main[main.length-1], 'd_sea', 'bottom', 'dest'); pin(ROAD[ROAD.length-1], 'd_amman', 'top', 'dest'); }
 
-      const vIcon = L.divIcon({ className:'', html:`<div class="vx ${isAir?'plane':'ship'}"><div class="ring"></div><div class="core">${SVG(isAir ? IC.plane : IC.ship, 2)}</div></div>`, iconSize:[46,46], iconAnchor:[23,23] });
-      const veh = L.marker(route[0], { icon:vIcon, zIndexOffset:1000 }).addTo(map);
+      const icons = { ship: IC.ship, plane: IC.plane, truck: IC.truck };
+      const mk = kind => L.divIcon({ className:'', html:`<div class="vx ${kind}"><div class="ring"></div><div class="core">${SVG(icons[kind], 2)}</div></div>`, iconSize:[46,46], iconAnchor:[23,23] });
+      const startKind = isAir ? 'plane' : 'ship';
+      const endKind = (!isAir && (prog.phase === 'road' || prog.phase === 'delivered')) ? 'truck' : startKind;
+      const veh = L.marker(route[0], { icon:mk(startKind), zIndexOffset:1000 }).addTo(map);
+
+      // النسبة النهائية على المسار الكامل (البحر + الطريق البري)
+      const len = r => r.slice(1).reduce((a,pt,i) => a + Math.hypot(pt[0]-r[i][0], pt[1]-r[i][1]), 0);
+      let target = prog.p;
+      if(!isAir){ const a = len(main), b = len(ROAD); target = (prog.p * a + (prog.road || 0) * b) / (a + b); }
 
       const rotate = r => {
         if(!isAir) return;
         const svg = veh.getElement() && veh.getElement().querySelector('.core svg');
         if(!svg) return;
         const pa = map.latLngToLayerPoint(r.a), pb = map.latLngToLayerPoint(r.b);
-        const ang = Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180/Math.PI;
-        svg.style.transform = `rotate(${ang + 45}deg)`; // الأيقونة الأصلية تتجه للأعلى-يمين
+        svg.style.transform = `rotate(${Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180/Math.PI + 45}deg)`;
       };
-
-      const target = prog.p;
-      const start = performance.now(), dur = target > 0 ? 2400 : 0;
+      const start = performance.now(), dur = target > 0 ? 2600 : 0;
       const step = now => {
         const k = dur ? Math.min(1, (now - start) / dur) : 1;
         const e = 1 - Math.pow(1 - k, 3);
         const r = along(route, target * e);
-        veh.setLatLng(r.pt); done.setLatLngs(r.done); rest.setLatLngs(r.rest); rotate(r);
+        veh.setLatLng(r.pt); done.setLatLngs(r.done); doneHalo.setLatLngs(r.done); rest.setLatLngs(r.rest); rotate(r);
         if(k < 1) anim = requestAnimationFrame(step);
+        else if(endKind !== startKind) veh.setIcon(mk(endKind));
       };
       anim = requestAnimationFrame(step);
     }).catch(() => { const w = el.closest('.map-wrap'); if(w) w.remove(); });
@@ -1094,11 +1137,15 @@ const CONFIG = {
     (data.updates || []).forEach(u => { const k = normStatus(u.status); if(!byStatus[k]) byStatus[k] = u; });
 
     let left = '';
-    const eta = toTime(s.etaTs || s.eta);
-    if(!isNaN(eta) && idx < ARR){
-      const diff = eta - Date.now();
+    let arrive = prog.phase === 'transit' ? prog.arrive : toTime(s.etaTs || s.eta);
+    if(!isNaN(arrive) && arrive && idx < ARR){
+      const diff = arrive - Date.now();
       left = diff >= DAY ? `<div class="t-left">${esc(t('t_days'))} <b class="ltr">${Math.ceil(diff / DAY)}</b></div>` : (diff > 0 ? `<div class="t-left">${esc(t('t_today'))}</div>` : '');
     }
+    let badge = '';
+    if(prog.phase === 'transit' && !isAir) badge = `<div class="map-prog">${esc(t('t_day'))} <b class="ltr">${prog.day} / ${prog.total}</b>${esc(t('t_atsea'))}</div>`;
+    else if(prog.phase === 'transit') badge = `<div class="map-prog"><b class="ltr">${Math.round(prog.p*100)}%</b>${esc(t('t_progress'))}</div>`;
+    else if(prog.phase === 'port') badge = `<div class="map-prog"><b>${esc(t('t_inport'))}</b></div>`;
 
     const info = [[t('t_desc'), s.description], [t('t_method'), trStatus(s.method)], [t('t_cartons'), s.cartons],
                   [t('t_cbm'), s.cbm ? s.cbm + ' CBM' : ''], [isAir ? t('t_flight') : t('t_container'), s.container],
@@ -1115,7 +1162,7 @@ const CONFIG = {
       </div>
       <div class="map-wrap">
         <div id="tmap"></div>
-        ${prog.p > 0 && prog.p < 1 ? `<div class="map-prog"><b class="ltr">${Math.round(prog.p*100)}%</b>${esc(t('t_progress'))}</div>` : ''}
+        ${badge}
         <div class="map-note">${esc(t('map_note'))}</div>
       </div>
       <div class="t-body">
