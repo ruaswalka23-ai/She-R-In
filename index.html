@@ -1,792 +1,905 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SHE R IN | بوابة دخولك إلى السوق الصينية</title>
-  <meta name="description" content="خدمات استيراد وشحن من الصين: بحث منتجات، مقارنة مورّدين، إشراف شراء، تخليص جمركي وشحن." />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="logo.png" type="image/png" />
-  <meta name="theme-color" content="#f97316" />
-  <style>
-    :root { --bg:linear-gradient(180deg,#0f172a,#0b1220); --card:#111827; --text:#e5e7eb; --muted:#94a3b8; --accent:#f97316; --soft:#1f2937 }
-    [data-theme="light"] { --bg:linear-gradient(180deg,#f1f5f9,#e2e8f0); --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#f97316; --soft:#f8fafc }
-    * { box-sizing:border-box }
-    body { margin:0; font-family:'Cairo',system-ui,Arial,sans-serif; background:var(--bg); color:var(--text); transition: background .3s ease, color .3s ease; }
-    a { color:inherit; text-decoration:none }
-    .container { max-width:1100px; margin:auto; padding:24px }
-    header { position:sticky; top:0; background:#0b1220cc; backdrop-filter:blur(8px); border-bottom:1px solid #1f2937; z-index:10 }
-    [data-theme="light"] header { background:#e2e8f0cc; border-bottom:1px solid #cbd5e1; }
-    .nav { display:flex; align-items:center; justify-content:space-between; flex-wrap: wrap; padding: 12px 0; }
-    .brand { display:flex; gap:10px; align-items:center }
-    .logo { width:40px; height:40px; border-radius:10px; background:#111; display:inline-block; object-fit:cover; border:1px solid #1f2937 }
-    [data-theme="light"] .logo { background:#ccc; border:1px solid #cbd5e1; }
-    .brand h1 { font-size:18px; margin:0 }
-    .menu { display:flex; gap:18px; align-items:center }
-    .btn { display:inline-block; padding:12px 16px; border-radius:12px; background:var(--accent); color:#04130a; font-weight:700; box-shadow:0 8px 24px #f9731630; cursor:pointer; transition:all .3s ease }
-    .btn:hover { transform: translateY(-2px); box-shadow:0 12px 30px #f9731640; }
-    .ghost { background:#0b1220; border:1px solid #1f2937; color:var(--text) }
-    [data-theme="light"] .ghost { background:#f1f5f9; border:1px solid #cbd5e1; color:var(--text) }
-    .ghost:hover { background:var(--soft); }
-    .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:28px; align-items:center; padding:32px 0 8px }
-    .hero h2 { font-size:34px; margin:0 0 12px }
-    .hero p { color:var(--muted); line-height:1.8; margin:6px 0 18px }
-    .card { background:var(--card); border:1px solid var(--soft); border-radius:18px; padding:18px; box-shadow:0 4px 12px rgba(0,0,0,.1); transition:background .3s ease, border-color .3s ease; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
-    @media (max-width:900px) {
-      .hero{grid-template-columns:1fr}
-      .grid{grid-template-columns:1fr}
-      .nav .menu { flex-direction: column; gap: 10px; width: 100%; margin-top: 15px; align-items: flex-start;}
-      .nav .menu a, .nav .controls { width: 100%; }
-    }
-    .tag { display:inline-block; background:#0b1220; border:1px solid #243041; color:#cbd5e1; border-radius:999px; padding:6px 10px; font-size:12px }
-    [data-theme="light"] .tag { background:#f8fafc; border:1px solid #cbd5e1; color:#475569; }
-    .section { padding:24px 0 }
-    .section h3 { margin:0 0 14px; font-size:24px; color:var(--accent); }
-    .features li { margin:10px 0; color:var(--muted); line-height:1.8 }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
-    .kpi { background:var(--soft); border:1px dashed var(--soft); border-radius:16px; padding:16px; text-align:center }
-    .kpi .num { font-size:28px; font-weight:700; color:var(--accent); }
-    .product { display:flex; flex-direction:column; gap:10px; text-align:center; }
-    .product img { width:100%; object-fit:cover; border-radius:14px; border:1px solid var(--soft); aspect-ratio: 16/9; }
-    footer { margin-top:40px; border-top:1px solid #1f2937; color:#94a3b8; padding:18px 0 }
-    [data-theme="light"] footer { border-top:1px solid #cbd5e1; color:#475569; }
-    footer .container { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .muted { color:var(--muted) }
-    input,textarea { width:100%; background:var(--soft); border:1px solid var(--soft); border-radius:12px; padding:12px; color:var(--text); margin-bottom: 10px; }
-    textarea { resize:vertical; }
-    form .row { display:grid; grid-template-columns:1fr 1fr; gap:12px }
-    @media(max-width:700px) { form .row { grid-template-columns:1fr } }
-    .controls { display:flex; gap:10px; align-items:center; flex-wrap: wrap;}
-    select.lang { padding:12px 10px; border-radius:10px; background:var(--soft); border:1px solid var(--soft); color:var(--text); appearance: none; background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpolyline points="6 9 12 15 18 9"%3E%3C/polyline%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: calc(100% - 10px) center; padding-right: 30px; }
-    [data-theme="light"] select.lang { background:#ffffff; color:#0f172a; border-color:#cbd5e1; background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpolyline points="6 9 12 15 18 9"%3E%3C/polyline%3E%3C/svg%3E'); }
-    .toggle { cursor:pointer; border:1px solid var(--soft); background: var(--soft); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; }
-    .toggle:hover { background: var(--card); }
-    .banner { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#f97316,#fb923c); color:#0b1220; border-radius:18px; padding:16px 20px; box-shadow:0 10px 30px #f9731633; flex-wrap: wrap; gap: 10px; }
-    .banner strong { font-size:22px }
-    .banner .date { font-size:26px; font-weight:800; background:rgba(255,255,255,.9); color:#0b1220; padding:6px 12px; border-radius:10px; border:1px solid #fde68a }
-    .tabs-header { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px }
-    .tab-btn { padding:8px 12px; border-radius:999px; background:var(--soft); border:1px solid var(--soft); color:var(--text); cursor:pointer; transition: all .3s ease; }
-    [data-theme="light"] .tab-btn { background:#ffffff; color:#0f172a; border-color:#cbd5e1 }
-    .tab-btn.active { background:var(--accent); color:#04130a; border-color:transparent }
-    .tab-pane { display:none }
-    .tab-pane.active { display:block }
-    .tab-actions { display:flex; gap:10px; margin:10px 0; flex-wrap: wrap; }
-    .calculator { max-width: 400px; margin: 20px auto; padding: 20px; border: 2px solid var(--accent); border-radius: 10px; background-color: var(--card); box-shadow: 0 8px 24px rgba(40, 167, 69, 0.2); }
-    .calculator h2 { text-align: center; color: var(--accent); margin-bottom: 20px; font-size: 24px; }
-    .calculator label { display: block; margin-bottom: 5px; color: var(--muted); font-weight: 500; }
-    .calculator input[type="number"],.calculator input[type="text"] { width: 100%; margin-bottom: 15px; padding: 12px; border: 1px solid var(--soft); border-radius: 10px; background-color: var(--soft); color: var(--text); font-size: 16px; }
-    .calculator input[type="number"]::placeholder,.calculator input[type="text"]::placeholder { color: var(--muted); }
-    .calculator button { width: 100%; padding: 12px; background-color: var(--accent); color: #04130a; border: none; border-radius: 10px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all .3s ease; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.3); }
-    .calculator button:hover { background-color: #e6640e; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(249, 115, 22, 0.4); }
-    .calculator h3 { text-align: center; margin-top: 20px; font-size: 20px; color: var(--accent); border-top: 1px dashed var(--soft); padding-top: 15px; }
-    @media (max-width: 480px) {
-      .calculator { padding: 15px; }
-      .calculator h2 { font-size: 20px; }
-      .calculator button { font-size: 16px; }
-      .calculator h3 { font-size: 18px; }
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHE R IN | بوابتك إلى السوق الصينية</title>
+<meta name="description" content="خدمات الاستيراد والشحن من الصين إلى الأردن: البحث عن المنتجات، والمقارنة بين المورّدين، والإشراف على الشراء، والتخليص الجمركي، وتتبّع الشحنات.">
+<meta name="theme-color" content="#17302d">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#f97316; --brand-600:#ea580c; --brand-700:#c2410c;
+  --deep:#17302d; --deep-2:#0f2220;
+  --bg:#f6f6f3; --surface:#ffffff; --ink:#132624; --muted:#5d6b69; --line:#e4e7e5; --soft:#fff3ea; --chip:#eef2f1;
+  --shadow:0 1px 2px rgba(16,32,30,.04),0 8px 28px rgba(16,32,30,.06);
+  --r:18px;
+}
+[data-theme="dark"]{
+  --bg:#0c1716; --surface:#13201e; --ink:#edf2f1; --muted:#9db0ac; --line:#22322f; --soft:#2b1b0f; --chip:#1b2b28;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1160px;margin-inline:auto;padding-inline:22px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 
-    /* ==================== ADD: Mobile Header Collapse ==================== */
-    .collapse-btn { display: none; }
-    @media (max-width:900px) {
-      .collapse-btn { display:inline-flex; margin-inline-start:8px; }
-      header.collapsed .nav { padding:6px 0; }
-      header.collapsed .menu { display:none !important; }
-      header.collapsed .brand h1 { display:none; }
-      header.collapsed .logo { width:32px; height:32px; }
-    }
-    /* ==================================================================== */
-  </style>
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;border:1px solid transparent;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.28)}
+.btn-primary:hover{background:var(--brand-600);transform:translateY(-1px)}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-outline:hover{background:var(--chip)}
+.btn-light{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
+.btn-light:hover{background:rgba(255,255,255,.18)}
+.icon-btn{width:42px;height:42px;padding:0;border-radius:11px;background:var(--chip);border:1px solid var(--line);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;letter-spacing:.5px}
+.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 12px;border-radius:10px;font-size:15px;font-weight:500;color:var(--muted);transition:color .15s,background .15s}
+.menu a:hover{color:var(--ink);background:var(--chip)}
+.menu a.track-link{color:var(--brand-700);font-weight:600}
+[data-theme="dark"] .menu a.track-link{color:var(--brand)}
+.controls{display:flex;align-items:center;gap:8px}
+select.lang{height:42px;padding:0 12px;border-radius:11px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.burger{display:none}
+@media (max-width:980px){
+  .burger{display:inline-grid}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;padding:12px 22px 20px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
+  .menu.open{transform:none;opacity:1;pointer-events:auto}
+  .menu a{padding:12px 14px}
+  .nav .cta-desktop{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(249,115,22,.28),transparent 60%),linear-gradient(160deg,var(--deep),var(--deep-2));color:#fff;padding:72px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:60px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(249,115,22,.16);color:#fdba74;font-size:14px;font-weight:500;border:1px solid rgba(249,115,22,.3)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.25;margin:18px 0 16px;font-weight:700}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{font-size:17px;color:rgba(255,255,255,.78);max-width:560px;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-media{position:relative}
+.hero-media img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.eta-card{position:absolute;inset-inline-start:-22px;bottom:-26px;background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:flex;align-items:center;gap:14px;min-width:240px}
+.eta-card .ico{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--brand-600);display:grid;place-items:center;flex:none}
+.eta-card small{display:block;color:var(--muted);font-size:13px}
+.eta-card b{font-size:20px;letter-spacing:.5px}
+@media (max-width:900px){.hero{padding:48px 0 84px}.hero-grid{grid-template-columns:1fr;gap:40px}.eta-card{inset-inline-start:12px;bottom:-22px}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-28px;position:relative;z-index:2}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);text-align:center}
+.stat b{display:block;font-size:26px;color:var(--brand-600);line-height:1.3}
+[data-theme="dark"] .stat b{color:var(--brand)}
+.stat span{color:var(--muted);font-size:14px}
+@media (max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+section.block{padding:84px 0 0}
+.sec-head{max-width:680px;margin-bottom:36px}
+.sec-head .kicker{color:var(--brand-600);font-weight:600;font-size:14px;letter-spacing:.3px}
+[data-theme="dark"] .sec-head .kicker{color:var(--brand)}
+.sec-head h2{font-size:clamp(26px,3vw,36px);line-height:1.35;margin:6px 0 10px}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.grid-3{grid-template-columns:1fr}}
+
+.service .ico{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--brand-600);display:grid;place-items:center;margin-bottom:18px}
+.service h3{margin:0 0 12px;font-size:20px}
+ul.checks{list-style:none;margin:0;padding:0}
+ul.checks li{position:relative;padding-inline-start:28px;margin:10px 0;color:var(--muted);font-size:15px}
+ul.checks li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ea580c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat}
+ul.checks strong{color:var(--ink);font-weight:600}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{position:relative;padding:26px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+[data-theme="dark"] .step .n{background:var(--brand)}
+.step h4{margin:0 0 6px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.steps{grid-template-columns:1fr}}
+
+/* ---------- tracking ---------- */
+.track-wrap{background:linear-gradient(160deg,var(--deep),var(--deep-2));border-radius:26px;padding:44px;color:#fff;display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start}
+.track-wrap .sec-head{margin:0}
+.track-wrap .sec-head .kicker{color:#fdba74}
+.track-wrap .sec-head p{color:rgba(255,255,255,.72)}
+.track-form{display:flex;gap:10px;margin-top:22px}
+.track-form input{flex:1;min-width:0;height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 18px;font:inherit;font-size:17px;letter-spacing:1px;direction:ltr;text-align:center;text-transform:uppercase}
+.track-form input::placeholder{color:rgba(255,255,255,.45)}
+.track-form input:focus{outline:none;border-color:var(--brand);background:rgba(255,255,255,.12)}
+.track-form .btn{height:54px}
+.track-panel{background:var(--surface);color:var(--ink);border-radius:20px;padding:26px;min-height:220px}
+.track-empty{height:100%;min-height:170px;display:grid;place-items:center;text-align:center;color:var(--muted)}
+.track-empty svg{margin:0 auto 10px;color:var(--brand)}
+.t-err{background:#fef2f2;color:#b91c1c;border-radius:12px;padding:14px;text-align:center}
+[data-theme="dark"] .t-err{background:#3b1414;color:#fca5a5}
+.t-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.t-head .code{font-weight:700;font-size:19px}
+.t-head small{color:var(--muted);display:block}
+.badge{padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--brand-700);font-weight:600;font-size:14px}
+[data-theme="dark"] .badge{color:#fdba74}
+.badge.done{background:#dcfce7;color:#15803d}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .8s ease}
+.t-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:16px}
+.t-info div{background:var(--chip);border-radius:12px;padding:8px 12px}
+.t-info small{display:block;color:var(--muted);font-size:12.5px}
+.t-info b{font-size:15px;font-weight:600}
+.t-note{background:var(--soft);border-inline-start:4px solid var(--brand);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:15px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 36px 14px 0;color:var(--muted);font-size:15px}
+[dir="ltr"] .tl li{padding:0 0 14px 36px}
+.tl li::before{content:"";position:absolute;inset-inline-start:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .dot{position:absolute;inset-inline-start:0;top:3px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:12px;color:#fff}
+.tl li.done{color:var(--ink)}
+.tl li.done .dot{background:var(--brand);border-color:var(--brand)}
+.tl li.done::before{background:var(--brand)}
+.tl li.cur .dot{box-shadow:0 0 0 5px rgba(249,115,22,.2)}
+.tl li.cur .t{font-weight:700;color:var(--brand-700)}
+[data-theme="dark"] .tl li.cur .t{color:#fdba74}
+.tl .d{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.track-wrap{grid-template-columns:1fr;padding:28px 20px;border-radius:20px}}
+@media (max-width:480px){.track-form{flex-direction:column}.track-form input{flex:none;width:100%}.t-info{grid-template-columns:1fr 1fr}.track-panel{padding:18px}}
+@media (max-width:420px){.brand{white-space:nowrap;font-size:17px}.brand small{display:none}.brand img{width:38px;height:38px}}
+
+/* ---------- platforms ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.local-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-weight:600;font-size:14px}
+.platform{display:flex;flex-direction:column;gap:6px;padding:0;overflow:hidden}
+.platform .logo-box{background:#fff;height:150px;display:grid;place-items:center;padding:24px;border-bottom:1px solid var(--line)}
+.platform .logo-box img{max-height:100px;width:auto;object-fit:contain}
+.platform .logo-box .word{font-size:30px;font-weight:700;color:#e62e04;letter-spacing:-.5px;font-family:Arial,sans-serif}
+.platform .body{padding:18px 22px 22px}
+.platform h3{margin:0 0 4px;font-size:18px}
+.platform p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- guides ---------- */
+.tabs{display:inline-flex;gap:6px;padding:6px;background:var(--chip);border-radius:14px;margin-bottom:22px;flex-wrap:wrap}
+.tab-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:9px 18px;border-radius:10px;cursor:pointer}
+.tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.guide h3{margin:0 0 14px;font-size:19px}
+.guide ol{margin:0;padding-inline-start:22px}
+.guide ol li{margin:0 0 12px;padding-inline-start:6px;color:var(--muted)}
+.guide ol li::marker{color:var(--brand-600);font-weight:700}
+.guide ol li strong{color:var(--ink)}
+.guide em{display:block;margin-top:4px;font-style:normal;font-size:14px;color:var(--brand-700)}
+[data-theme="dark"] .guide em{color:#fdba74}
+.guide .notice{margin-top:16px;background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15px}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;padding:0;overflow:hidden}
+.calc-form{padding:30px}
+.calc-out{background:linear-gradient(160deg,var(--deep),var(--deep-2));color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:center}
+.calc-out small{color:rgba(255,255,255,.7)}
+.calc-out .val{font-size:clamp(34px,4vw,46px);font-weight:700;color:#fff;line-height:1.2;margin:8px 0}
+.calc-out .val span{font-size:18px;font-weight:500;color:#fdba74}
+.calc-out p{color:rgba(255,255,255,.6);font-size:13.5px;margin:10px 0 0}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:500;font-size:14.5px;margin-bottom:6px}
+.field input,.field textarea{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px;transition:border-color .15s}
+.field textarea{height:auto;padding:12px 14px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
+@media (max-width:800px){.calc{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.contact-list li{display:flex;gap:14px;align-items:flex-start}
+.contact-list .ico{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--brand-600);display:grid;place-items:center;flex:none}
+.contact-list small{display:block;color:var(--muted);font-size:13px}
+.contact-list b{font-weight:600}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.row-2{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{margin-top:96px;background:var(--deep-2);color:rgba(255,255,255,.7);padding:44px 0 26px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot .brand{color:#fff}
+.foot .brand small{color:rgba(255,255,255,.55)}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:background .15s}
+.social a:hover{background:var(--brand)}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top:18px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.wa-float{position:fixed;inset-inline-start:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.4)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <img class="logo" src="logo.png" alt="SHE R IN logo" />
-        <h1>SHE R IN</h1>
-        <!-- ADD: زر طي/فتح الهيدر على الموبايل -->
-        <button id="collapseHeader" class="btn ghost toggle collapse-btn" type="button" aria-expanded="true" aria-label="طيّ الشريط العلوي">
-          <!-- up -->
-          <svg id="chevron-up" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-          <!-- down -->
-          <svg id="chevron-down" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <!-- /ADD -->
-      </div>
-      <nav class="menu">
-        <a id="nav_policy" href="#about">سياستنا</a>
-        <a id="nav_services" href="#services">خدماتنا</a>
-        <a id="nav_platforms" href="#products">المنصّات</a>
-        <a id="nav_contact" href="#contact" class="btn">اتصل بنا</a>
-        <div class="controls">
-          <button id="themeToggle" class="btn ghost toggle" type="button" aria-label="Toggle light/dark mode">
-            <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-            <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          </button>
-          <select id="langSelect" class="lang" aria-label="language">
-            <option value="ar">العربية 🇯🇴</option>
-            <option value="en">English 🇬🇧</option>
-            <option value="zh">中文 🇨🇳</option>
-          </select>
-        </div>
-      </nav>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="SHE R IN">
+      <span>SHE R IN<small data-i18n="brand_sub">بوابتك إلى السوق الصينية</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#services" data-i18n="nav_services">خدماتنا</a>
+      <a href="#how" data-i18n="nav_how">آلية العمل</a>
+      <a href="#platforms" data-i18n="nav_platforms">المنصّات</a>
+      <a href="#guides" data-i18n="nav_guides">إرشادات الطلب</a>
+      <a href="#calculator" data-i18n="nav_calc">حاسبة السعر</a>
+      <a href="#track" class="track-link" data-i18n="nav_track">تتبّع الشحنة</a>
+      <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+    </nav>
+    <div class="controls">
+      <select id="langSelect" class="lang" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+      </select>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme">
+        <svg id="ico-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="ico-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button id="burger" class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
     </div>
-  </header>
-
-  <main class="container">
-
-    <section id="eta" class="section" style="padding-top:10px">
-      <div class="banner">
-        <strong id="eta_label">موعد أقرب حاوية</strong>
-        <div class="date" id="eta_date">15-11-2026</div>
-      </div>
-    </section>
-
-    <section class="hero">
-      <div>
-        <span id="hero_tag" class="tag">ابحث، قارن، اختر.. بكل سهولة</span>
-        <h2 id="hero_title">هي بوابة دخولك إلى السوق الصينية</h2>
-        <p id="hero_desc">نقدّم خدمات شحن شاملة: البحث عن المنتجات، المقارنة بين المورّدين، الإشراف على الشراء، التخليص الجمركي، والشحن من الصين إلى الاردن — بحلول مخصّصة تناسب مشروعك.</p>
-        <div style="display:flex;gap:10px;margin-top:8px; flex-wrap: wrap;">
-          <a id="cta_book" class="btn" href="#contact">احجز الآن</a>
-          <a id="cta_services" class="btn ghost" href="#services">تعرّف على الخدمات</a>
-        </div>
-      </div>
-      <div class="card">
-        <img src="cover.jpg" alt="صورة الغلاف" style="width:100%;border-radius:12px;border:1px solid #1f2937; aspect-ratio: 16/9;">
-        <p class="muted" style="margin:10px 4px 0">خدمات الاستيراد البحري والجوي من الصين إلى الأردن </p>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <h3 id="about_title">سياستنا</h3>
-      <div class="card">
-        <p id="about_text">نلتزم بالأمان والشفافية: سند قبض للدفعة الأولى وإثبات شراء، مع إمكانيّة تتبّع طلبك في أي وقت. عادةً يصل الطلب خلال <strong>45–60 يومًا</strong> من تاريخ إغلاق الحاوية.</p>
-      </div>
-    </section>
-
-    <section id="services" class="section">
-      <h3 id="services_title">خدماتنا</h3>
-      <div class="grid">
-        <div class="card">
-            <h4 style="font-size: 1.25rem; color: var(--accent); margin-top: 0;">كل ما يهمك عن الشحن معنا</h4>
-            <ul class="features">
-                <li>نقوم بالشحن من **أي مكان في الصين** إلى الأردن.</li>
-                <li>نقوم باستلام الشحنات من المورّدين في الصين، ودمجها مع بعضها في حاويات شحن.</li>
-                <li>سواء كان لديك شحنة صغيرة أو كبيرة، نقوم بتجهيزها للشحن البحري أو الجوي.</li>
-                <li>نحن نتكفل بجميع إجراءات التخليص الجمركي في الأردن، ونقوم بتسليم الشحنة في عنوانك.</li>
-                <li>نضمن التوصيل إلى **جميع المحافظات** في الأردن.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h4 style="font-size: 1.25rem; color: var(--accent); margin-top: 0;">خبراء اختيار المنتج</h4>
-            <ul class="features">
-                <li>من خبرتنا الواسعة، نساعدك في **اختيار أفضل المنتجات** من بين مئات الموردين.</li>
-                <li>نضمن لك تحقيق الجودة المطلوبة لمنتجك، ونتأكد من أن السعر يناسب ميزانيتك.</li>
-                <li>فريقنا يقوم بالبحث والتفاوض مع الموردين نيابة عنك.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h4 style="font-size: 1.25rem; color: var(--accent); margin-top: 0;">الأمان والشفافية</h4>
-            <ul class="features">
-                <li>يتم تسليمك **سند قبض** رسمي بقيمة الدفعة الأولى التي قمت بدفعها.</li>
-                <li>نقدم لك **إثباتات شراء** كاملة لضمان الشفافية التامة.</li>
-                <li>يمكنك **تتبع طلبك** في أي وقت من خلال فريقنا المختص.</li>
-            </ul>
-        </div>
-      </div>
-    </section>
-    
-    <section id="local-platforms" class="section">
-      <h3 id="local_platforms_title">استيرادك من المنصّات الصينية المحلية</h3>
-      <div class="card">
-        <p>لا يقتصر عملنا على المنصّات الدولية مثل علي بابا وعلي إكسبريس، بل نمتد إلى السوق الصينية المحلية. نساعدك في الشراء من كبار الموردين الصينيين عبر منصّات مثل <strong>Taobao (تاوباو)</strong> و<strong>1688</strong> و<strong>JD.com (جي دي دوت كوم)</strong>، حيث تجد أسعاراً لا مثيل لها للمنتجات التي قد لا تكون متاحة في المنصّات الدولية.</p>
-        <p>
-            <strong>الثقة والخبرة في التعامل:</strong> نحن نضمن لك التعامل مع <strong>جميع الموردين الصينيين الموثوقين</strong> أينما كانوا. يقوم فريقنا بفحص الموردين والتأكد من موثوقيتهم قبل إتمام أي عملية شراء. خبرتنا الطويلة في السوق الصينية تضمن لك أقصى درجات الأمان والشفافية، لتحصل على شحنتك كما تريد، وبالسعر الذي يناسبك.
-        </p>
-      </div>
-    </section>
-
-    <section id="products" class="section">
-      <h3 id="platforms_title">المنصّات التي نغطيها</h3>
-      <div class="grid">
-        <div class="card product">
-          <img src="alibaba-card.jpg" alt="Alibaba">
-          <strong>Alibaba</strong>
-          <span class="muted">موقع الجملة الأول للاستيراد من الصين.</span>
-        </div>
-        <div class="card product">
-          <img src="madeinchina-card.jpg" alt="Made in China">
-          <strong>Made in China</strong>
-          <span class="muted">خيارات إضافية لمورّدين ومنتجات متنوعة.</span>
-        </div>
-        <div class="card product">
-          <img src="aliexpress-card.jpg" alt="AliExpress">
-          <strong>AliExpress</strong>
-          <span class="muted">للطلبات الصغيرة والقطع الفردية.</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="guides" class="section">
-      <h3 id="guides_title">كل ما تود معرفته عن علي بابا وعلي اكسبريس</h3>
-      <div id="orderTabs" class="card">
-        <div class="tabs-header">
-          <button class="tab-btn active" data-tab="alibaba">Alibaba / Made in China</button>
-          <button class="tab-btn" data-tab="aliexpress">AliExpress</button>
-        </div>
-        <div class="tab-pane active" id="tab-alibaba">
-          <div class="tab-actions"></div>
-          <div class="lang-block" data-lang="ar">
-            <h4>(أ) للطلب من علي بابا Alibaba / Made in China من خلالنا 💡</h4>
-            <ol>
-              <li>علي بابا تطبيق للجملة (للتجار وأصحاب المشاريع) وليس للحبة المفردة، مع الانتباه للحد الأدنى للشراء MOQ. <br>
-                <strong>يُستثنى من ذلك الماكينات والآلات والقطع كبيرة الحجم؛ حيث نستطيع شحنها بحد أدنى 1 قطعة.</strong>
-              </li>
-              <li>تطبق رسوم الشحن والرسوم الجمركية على كل طلب، ويجب مراعاة أن السعر النهائي سيتضاعف تقريبًا (مرة ونصف تقريبًا) حسب الوزن والحجم.</li>
-              <li>كثير من الموردين يضعون أسعارًا وهمية لجذب الزبائن، لذلك يجب التأكد منا قبل الاعتماد على السعر الظاهر.</li>
-              <li>يفضل البحث عن موردين موثوقين ويستدل عليهم بوجود علامة ✔️ زرقاء تحت اسم المورد.</li>
-              <li>الممنوعات من الشحن: الأطعمة بكل أشكالها، المكياج، العطور، لوازم التدخين، المواد القابلة للاشتعال، الإكسسوارات المطلية بالذهب 18k، والماركات المقلدة.</li>
-              <li>أرسل الروابط لنزوّدك بالسعر الكلي شامل التوصيل للمنزل.</li>
-              <li>الرد من المورد قد يستغرق 24–48 ساعة؛ لا يمكن إعطاء سعر نهائي قبل التواصل مع المورد (الصين).</li>
-              <li>مدة وصول الطلب عادة 45–60 يومًا من تاريخ إغلاق الحاوية، وقد يتأخر بسبب ازدحام التخليص.</li>
-              <li>طريقة الدفع: وجاهيًا داخل مقر الشركة (الصويفية – عمّان) بعد توقيع عقد واستلام وصل قبض رسمي.</li>
-            </ol>
-          </div>
-          <div class="lang-block" data-lang="en" style="display:none">
-            <h4>(A) Ordering via Alibaba / Made in China</h4>
-            <p>Please follow these instructions:</p>
-            <ol>
-              <li>Alibaba is a wholesale app (for traders and business owners), not for single pieces, pay attention to the Minimum Order Quantity (MOQ). <strong>Exceptions apply to large machinery and equipment; we can ship a minimum of 1 piece.</strong></li>
-              <li>Shipping and customs fees apply to every order. Note that the final price will approximately double (1.5x) depending on weight and volume.</li>
-              <li>Many suppliers post fake prices to attract customers; please confirm with us before relying on the displayed price.</li>
-              <li>It's recommended to look for reliable suppliers, identifiable by a blue checkmark (✔️) under their name.</li>
-              <li>Prohibited items for shipping: All types of food, cosmetics, perfumes, smoking accessories, flammable materials, 18k gold-plated accessories, and counterfeit brands (bags, machines, glasses, etc.).</li>
-              <li>Send us the links, and we'll provide the total price including home delivery.</li>
-              <li>Supplier responses may take 24–48 hours; we cannot provide a final price without contacting the supplier (China).</li>
-              <li>Estimated delivery time is typically 45–60 days from the container closing date. Containers may face delays due to customs congestion.</li>
-              <li>Payment method: In person at our office (Sweifieh – Amman) after signing a contract and receiving a stamped receipt for the paid amount.</li>
-            </ol>
-            <p>Please be serious about your order; do not send requests if you are not genuinely interested to save time.</p>
-          </div>
-          <div class="lang-block" data-lang="zh" style="display:none">
-            <h4>(A) 通过 Alibaba / Made in China 下单</h4>
-            <p>请遵循以下说明：</p>
-            <ol>
-              <li>阿里巴巴是批发应用程序（适用于贸易商和企业主），不适用于单件购买，请注意最低起订量 (MOQ)。<strong>大型机械和设备除外；我们可以以最少 1 件起运。</strong></li>
-              <li>所有订单均需支付运费和关税。请注意，最终价格将根据重量和体积大约翻倍（约 1.5 倍）。</li>
-              <li>许多供应商会发布虚假价格以吸引客户；请在依赖显示价格之前与我们确认。</li>
-              <li>建议寻找可靠的供应商，可通过其名称下的蓝色勾选标记 (✔️) 来识别。</li>
-              <li>禁止运输的物品：所有类型的食品、化妆品、香水、烟草配件、易燃材料、18K 镀金饰品以及仿冒品牌（包袋、机器、眼镜等）。</li>
-              <li>请发送链接给我们，我们将提供包含送货上门的全部价格。</li>
-              <li>供应商回复可能需要 24-48 小时；在联系中国供应商之前，我们无法提供最终价格。</li>
-              <li>预计送达时间通常为集装箱关仓日期起的 45-60 天。集装箱可能因海关拥堵而延迟。</li>
-              <li>付款方式：在签署合同并收到已付款的盖章收据后，在我们的办公室（Sweifieh – Amman）亲自付款。</li>
-            </ol>
-            <p>请认真对待您的订单；如果您不是真心想订购，请不要发送您的请求，以免浪费时间。</p>
-          </div>
-        </div>
-        <div class="tab-pane" id="tab-aliexpress">
-          <div class="tab-actions">
-          </div>
-          <div class="lang-block" data-lang="ar">
-            <h4>(ب) للطلب من علي اكسبريس من خلالنا 💡</h4>
-            <ol>
-              <li>قم بتحميل تطبيق AliExpress.</li>
-              <li>غيّر الدولة إلى السعودية.</li>
-              <li>غيّر العملة إلى الدولار.</li>
-              <li>اطّلع على المنتج المطلوب.</li>
-              <li>اطّلع على سعر المنتج.</li>
-              <li>تُضاف أجور الشحن (إن وجدت أسفل المنتج) إلى سعر القطعة + <strong>ضريبة قد تصل إلى 6 دنانير</strong>.<br>
-                <em>ملاحظة: يُفضّل اختيار المنتجات التي تُشحن عبر Choice، فهي معفاة من الضريبة.</em>
-              </li>
-              <li>أي قطعة لها “سعر ترحيبي” لا يُعتمد؛ يُعتمد سعرها القديم (السعر الترحيبي للحسابات الجديدة فقط).</li>
-              <li>تُضاف عمولة 3 دنانير “تجميع” عند طلب أكثر من قطعة.</li>
-              <li>أقل حد للطلب من علي اكسبريس 20 دينار أردني.</li>
-              <li>التوصيل لجميع المحافظات 3 دنانير.</li>
-              <li>موعد وصول الطلب لغاية 28 يومًا من تاريخه.</li>
-              <li>يجب دفع عربون نصف القيمة قبل الطلب، والنصف المتبقي عند الاستلام.</li>
-              <li>بعد قراءة التعليمات يرجى إرسال الروابط لتزويدكم بالسعر النهائي شامل التوصيل.</li>
-            </ol>
-            <p><strong>الرجاء الحار:</strong> إذا لم تكن جادًا في الطلب، من فضلك لا ترسل الطلب لتوفير الوقت.</p>
-          </div>
-          <div class="lang-block" data-lang="en" style="display:none">
-            <h4>(B) Ordering via AliExpress</h4>
-            <p>Please follow these instructions:</p>
-            <ol>
-              <li>Download the AliExpress app.</li>
-              <li>Change the country to Saudi Arabia.</li>
-              <li>Change the currency to USD.</li>
-              <li>Check the desired product.</li>
-              <li>Check the product price.</li>
-              <li>Shipping fees (if any, listed below the product) will be added to the item price + <strong>a tax of up to 6 JOD</strong>.<br>
-                <em>Note: It's preferable to choose products shipped via Choice, as they are tax-exempt.</em>
-              </li>
-              <li>Any item with a "welcome price" is not applicable; use its old price (welcome prices are for new accounts only).</li>
-              <li>A 3 JOD "consolidation" fee is added when ordering more than one item.</li>
-              <li>Minimum order from AliExpress is 20 JOD.</li>
-              <li>Delivery to all governorates is 3 JOD.</li>
-              <li>Delivery time is up to 28 days from the order date.</li>
-              <li>A deposit of half the value is required before ordering, with the remaining balance due upon receipt.</li>
-              <li>After reading instructions, please send links for the final price including delivery.</li>
-            </ol>
-            <p><strong>Please be serious:</strong> If you are not serious about ordering, please do not submit your request to save time.</p>
-          </div>
-          <div class="lang-block" data-lang="zh" style="display:none">
-            <h4>(B) 通过 AliExpress 下单</h4>
-            <p>请遵循以下说明：</p>
-            <ol>
-              <li>下载 AliExpress 应用程序。</li>
-              <li>将国家更改为沙特阿拉伯。</li>
-              <li>将货币更改为美元。</li>
-              <li>查看所需产品。</li>
-              <li>查看产品价格。</li>
-              <li>运费（如果产品下方有列出）将添加到商品价格 + <strong>最高 6 第纳尔的税费</strong>。<br>
-                <em>注意：建议选择通过 Choice 运输的产品，因为它们免税。</em>
-              </li>
-              <li>任何带有“欢迎价格”的商品均不适用；请使用其旧价格（欢迎价格仅适用于新账户）。</li>
-              <li>订购多件商品时，将收取 3 第纳尔的“拼单”费用。</li>
-              <li>来自 AliExpress 的最低订单金额为 20 约旦第纳尔。</li>
-              <li>送货至所有省份为 3 第纳尔。</li>
-              <li>交货时间为订单日期起的 28 天内。</li>
-              <li>订购前需支付一半价值的定金，余款在收到货时支付。</li>
-              <li>阅读说明后，请发送链接以获取包含送货费用的最终价格。</li>
-            </ol>
-            <p><strong>请认真对待：</strong>如果您不是真心想订购，请不要提交您的请求，以免浪费时间。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="calculator" class="section">
-      <div class="calculator">
-        <h2 id="calculator_title">حاسبة السعر</h2>
-        <label for="price">سعر المنتج بالدولار ($):</label>
-        <input id="price" type="number" placeholder="أدخل السعر بالدولار" step="0.01">
-        <label for="internalFee">رسوم النقل الداخلي ($):</label>
-        <input id="internalFee" type="number" placeholder="أدخل رسوم النقل" step="0.01">
-        <label for="size">حجم المنتج (بالمتر المكعب):</label>
-        <input id="size" type="number" placeholder="أدخل الحجم بالمتر المكعب" step="0.01">
-        <button onclick="calculatePrice()" id="calculate_button">احسب السعر</button>
-        <h3 id="result"></h3>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <h3 id="contact_title">اتصل بنا</h3>
-      <div class="grid" style="grid-template-columns:1.2fr 1fr">
-        <div class="card">
-          <p id="contact_addr">العنوان: AVT, Rae'd Khalaf Complex, Sweifieh – Amman</p>
-          <p id="contact_hours" class="muted">ساعات العمل: الأحد–الخميس 09:00–21:00 • الجمعة–السبت: مغلق</p>
-          <ul class="features">
-            <li>البريد: <a href="mailto:info@she-r-in.com">info@she-r-in.com</a></li>
-            <li>واتساب: <a href="https://wa.me/962782706724" target="_blank" rel="noopener">اضغط هنا</a></li>
-          </ul>
-        </div>
-        <div class="card">
-          <form onsubmit="return handleFormSubmit(event);">
-            <div class="row">
-              <input id="input_name" placeholder="الاسم" required>
-              <input id="input_phone" placeholder="رقم واتساب" required>
-            </div>
-            <textarea id="input_msg" placeholder="محتوى الطلب" rows="4"></textarea>
-            <div style="margin-top:12px;display:flex;gap:10px; flex-wrap: wrap;">
-              <button id="form_send" class="btn" type="submit">إرسال</button>
-              <a id="form_whatsapp" class="btn ghost" href="https://wa.me/962782706724" target="_blank">مراسلة عبر واتساب</a>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h3 id="kpi_title">أرقام سريعة</h3>
-      <div class="kpis">
-        <div class="kpi"><div class="num">45–60 يوم</div><div class="muted">مدة الوصول المتوقعة</div></div>
-        <div class="kpi"><div class="num">+3</div><div class="muted">منصات رئيسية (Alibaba / MiC / AliExpress)</div></div>
-        <div class="kpi"><div class="num">7/24</div><div class="muted">متابعة الطلب والتتبّع</div></div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      <span class="muted">© <span id="year"></span> SHE R IN</span>
-      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-        <a class="muted" href="mailto:info@she-r-in.com" title="Email">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"></path><path d="m22 6-10 7L2 6"></path></svg>
-          <span style="margin-inline-start:6px">info@she-r-in.com</span>
-        </a>
-        <a class="muted" href="tel:+962782706724" title="Phone">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.82.3 1.61.54 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.06a2 2 0 0 1 2.11-.45c.75.24 1.54.42 2.36.54A2 2 0 0 1 22 16.92z"></path></svg>
-          <span style="margin-inline-start:6px">+962782706724</span>
-        </a>
-        <!-- ADD: Social links -->
-        <a class="muted" href="https://www.facebook.com/share/15wSdgLitJ/" title="Facebook" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.49 17.52 2 11.93 2S2 6.49 2 12.07c0 5.02 3.66 9.19 8.44 9.93v-7.02H7.9v-2.91h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.74 8.44-4.91 8.44-9.93z"/></svg>
-          <span style="margin-inline-start:6px">Facebook</span>
-        </a>
-        <a class="muted" href="https://www.instagram.com/she_r_in.co?igsh=MWNxYjMzaDFheG5ueQ==" title="Instagram" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm3 5a5 5 0 1 0 4 0h-4zm8.5-.75a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
-          <span style="margin-inline-start:6px">Instagram</span>
-          <a class="muted"
-   href="https://maps.app.goo.gl/5ETdFJkTWHBpP2ou9?g_st=ac"
-   title="Google Maps"
-   target="_blank"
-   rel="noopener">
-  <svg xmlns="http://www.w3.org/2000/svg"
-       width="18"
-       height="18"
-       viewBox="0 0 24 24"
-       fill="none"
-       stroke="currentColor"
-       stroke-width="2"
-       stroke-linecap="round"
-       stroke-linejoin="round">
-    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"></path>
-    <circle cx="12" cy="10" r="3"></circle>
-  </svg>
-
-  <span style="margin-inline-start:6px">Google Maps</span>
-</a>
-        </a>
-        <!-- /ADD -->
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function(){
-      const TR = {
-        ar: {
-          nav_policy:'سياستنا', nav_services:'خدماتنا', nav_platforms:'المنصّات', nav_contact:'اتصل بنا',
-          hero_tag:'ابحث، قارن، اختر.. بكل سهولة', hero_title:'هي بوابة دخولك إلى السوق الصينية', hero_desc:'نقدّم خدمات شحن شاملة: البحث عن المنتجات، المقارنة بين المورّدين، الإشراف على الشراء، التخليص الجمركي، والشحن من الصين الى الاردن —بحلول مخصّصة تناسب مشروعك.',
-          cta_book:'احجز الآن', cta_services:'تعرّف على الخدمات',
-          about_title:'سياستنا', about_text:'نلتزم بالأمان والشفافية: سند قبض للدفعة الأولى وإثبات شراء، مع إمكانيّة تتبّع طلبك في أي وقت. عادةً يصل الطلب خلال <strong>45–60 يومًا</strong> من تاريخ إغلاق الحاوية.',
-          services_title:'خدماتنا',
-          shipping_header: 'كل ما يهمك عن الشحن معنا',
-          shipping_list: '<li>نقوم بالشحن من **أي مكان في الصين** إلى الأردن.</li><li>نقوم باستلام الشحنات من المورّدين في الصين، ودمجها مع بعضها في حاويات شحن.</li><li>سواء كان لديك شحنة صغيرة أو كبيرة، نقوم بتجهيزها للشحن البحري أو الجوي.</li><li>نحن نتكفل بجميع إجراءات التخليص الجمركي في الأردن، ونقوم بتسليم الشحنة في عنوانك.</li><li>نضمن التوصيل إلى **جميع المحافظات** في الأردن.</li>',
-          experts_header: 'خبراء اختيار المنتج',
-          experts_list: '<li>من خبرتنا الواسعة، نساعدك في **اختيار أفضل المنتجات** من بين مئات الموردين.</li><li>نضمن لك تحقيق الجودة المطلوبة لمنتجك، ونتأكد من أن السعر يناسب ميزانيتك.</li><li>فريقنا يقوم بالبحث والتفاوض مع الموردين نيابة عنك.</li>',
-          safety_header: 'الأمان والشفافية',
-          safety_list: '<li>يتم تسليمك **سند قبض** رسمي بقيمة الدفعة الأولى التي قمت بدفعها.</li><li>نقدم لك **إثباتات شراء** كاملة لضمان الشفافية التامة.</li><li>يمكنك **تتبع طلبك** في أي وقت من خلال فريقنا المختص.</li>',
-          local_platforms_title: 'استيرادك من المنصّات الصينية المحلية',
-          platforms_title:'المنصّات التي نغطيها', guides_title:'كل ما تود معرفته عن علي بابا وعلي اكسبريس',
-          contact_title:'اتصل بنا', kpi_title:'أرقام سريعة',
-          eta_label:'موعد أقرب حاوية',
-          contact_addr:'العنوان: AVT, Rae\'d Khalaf Complex, Sweifieh – Amman',
-          contact_hours:'ساعات العمل: الأحد–الخميس 09:00–21:00 • الجمعة–السبت: مغلق',
-          form_send:'إرسال', form_whatsapp:'مراسلة عبر واتساب',
-          calculator_title: 'حاسبة السعر',
-          calc_price_label: 'سعر المنتج بالدولار ($):', calc_price_placeholder: 'أدخل السعر بالدولار',
-          calc_internal_fee_label: 'رسوم النقل الداخلي ($):', calc_internal_fee_placeholder: 'أدخل رسوم النقل',
-          calc_size_label: 'حجم المنتج (بالمتر المكعب):', calc_size_placeholder: 'أدخل الحجم بالمتر المكعب',
-          calc_button: 'احسب السعر',
-          calc_result_prefix: '💰 السعر النهائي: ', calc_result_suffix: ' دينار أردني'
-        },
-        en: {
-          nav_policy:'Policy', nav_services:'Services', nav_platforms:'Platforms', nav_contact:'Contact',
-          hero_tag:'Search. Compare. Choose—easily.', hero_title:'Your gateway to the Chinese market', hero_desc:'We provide end-to-end shipping: sourcing, supplier comparison, purchase supervision, customs clearance, and worldwide delivery—tailored to your business.',
-          cta_book:'Book Now', cta_services:'Explore Services',
-          about_title:'Our Policy', about_text:'We commit to safety and transparency: official receipt for the deposit and proof of purchase, plus full order tracking. Typical arrival: 45–60 days from container closing.',
-          services_title:'Our Services',
-          shipping_header: 'All You Need to Know About Shipping with Us',
-          shipping_list: '<li>We ship from **anywhere in China** to Jordan.</li><li>We receive shipments from suppliers in China and consolidate them into shipping containers.</li><li>Whether you have a small or large shipment, we prepare it for sea or air freight.</li><li>We handle all customs clearance procedures in Jordan and deliver the shipment to your address.</li><li>We guarantee delivery to **all governorates** in Jordan.</li>',
-          experts_header: 'Product Selection Experts',
-          experts_list: '<li>With our extensive experience, we help you **select the best products** from hundreds of suppliers.</li><li>We ensure the required quality for your product and make sure the price fits your budget.</li><li>Our team handles sourcing and negotiating with suppliers on your behalf.</li>',
-          safety_header: 'Safety and Transparency',
-          safety_list: '<li>You will receive an official **receipt** for the initial deposit you paid.</li><li>We provide complete **proof of purchase** to ensure full transparency.</li><li>You can **track your order** at any time through our dedicated team.</li>',
-          local_platforms_title: 'Your Imports from Local Chinese Platforms',
-          platforms_title:'Platforms We Cover', guides_title:'Everything you need to know about Alibaba & AliExpress',
-          contact_title:'Contact Us', kpi_title:'Quick Stats',
-          eta_label:'Next container ETA',
-          contact_addr:'Address: AVT, Rae\'d Khalaf Complex, Sweifieh – Amman',
-          contact_hours:'Hours: Sun–Thu 09:00–21:00 • Fri–Sat: Closed',
-          form_send:'Send', form_whatsapp:'WhatsApp Us',
-          ph_name:'Name', ph_whatsapp:'WhatsApp number', ph_msg:'Order details',
-          form_alert:'Please contact us via WhatsApp or email ✉️',
-          calculator_title: 'Price Calculator',
-          calc_price_label: 'Product Price ($):', calc_price_placeholder: 'Enter price in USD',
-          calc_internal_fee_label: 'Domestic Shipping ($):', calc_internal_fee_placeholder: 'Enter shipping fee',
-          calc_size_label: 'Product Size (Cubic Meters):', calc_size_placeholder: 'Enter volume in m³',
-          calc_button: 'Calculate Price',
-          calc_result_prefix: '💰 Final Price: ', calc_result_suffix: ' Jordanian Dinar'
-        },
-        zh: {
-          nav_policy:'政策', nav_services:'服务', nav_platforms:'平台', nav_contact:'联系',
-          hero_tag:'轻松搜索、比较、选择', hero_title:'通往中国市场的门户', hero_desc:'我们提供从选品、比价、下单监管到清关和全球运输的一站式服务，方案按您的业务定制。',
-          cta_book:'立即咨询', cta_services:'查看服务',
-          about_title:'我们的政策', about_text:'我们承诺安全透明：订金收据与采购凭证齐全，并提供全程跟踪。通常自封柜起 45–60 天到达。',
-          services_title:'我们的服务',
-          shipping_header: '关于与我们运输的一切',
-          shipping_list: '<li>我们从**中国任何地方**运输到约旦。</li><li>我们接收中国供应商的货物，并将其整合到集装箱中。</li><li>无论您的货物大小，我们都为您准备海运或空运。</li><li>我们处理约旦的所有清关手续，并将货物运送到您的地址。</li><li>我们保证送货到约旦**所有省份**。</li>',
-          experts_header: '产品选择专家',
-          experts_list: '<li>凭借我们丰富的经验，我们帮助您从数百家供应商中**选择最好的产品**。</li><li>我们确保您产品所需的质量，并确保价格符合您的预算。</li><li>我们的团队代表您处理采购和与供应商的谈判。</li>',
-          safety_header: '安全与透明',
-          safety_list: '<li>您将收到您所支付的初始押金的官方**收据**。</li><li>我们提供完整的**采购证明**以确保完全透明。</li><li>您可以随时通过我们的专业团队**追踪您的订单**。</li>',
-          local_platforms_title: '您从中国本地平台的进口',
-          platforms_title:'覆盖平台', guides_title:'关于阿里巴巴与速卖通的一切',
-          contact_title:'联系我们', kpi_title:'数据速览',
-          eta_label:'最近一班集装箱',
-          contact_addr:'地址：AVT, Rae\'d Khalaf Complex, Sweifieh – 安曼',
-          contact_hours:'工作时间：周日–周四 09:00–21:00 • 周五/周六休息',
-          form_send:'发送', form_whatsapp:'通过 WhatsApp 联系',
-          ph_name:'姓名', ph_whatsapp:'WhatsApp 号码', ph_msg:'订单详情',
-          form_alert:'请通过 WhatsApp 或电子邮件与我们联系 ✉️',
-          calculator_title: '价格计算器',
-          calc_price_label: '产品价格 ($):', calc_price_placeholder: '输入美元价格',
-          calc_internal_fee_label: '本地运费 ($):', calc_internal_fee_placeholder: '输入运费',
-          calc_size_label: '产品体积 (立方米):', calc_size_placeholder: '输入立方米体积',
-          calc_button: '计算价格',
-          calc_result_prefix: '💰 最终价格: ', calc_result_suffix: ' 约旦第纳尔'
-        }
-      };
-      
-      document.getElementById('year').textContent = new Date().getFullYear();
-      const root = document.documentElement;
-      const themeKey = 'theme';
-      const langKey = 'lang';
-      const themeToggle = document.getElementById('themeToggle');
-      const langSelect = document.getElementById('langSelect');
-      const sunIcon = document.getElementById('sun-icon');
-      const moonIcon = document.getElementById('moon-icon');
-
-      const state = {
-        theme: localStorage.getItem(themeKey) || 'dark',
-        lang: localStorage.getItem(langKey) || 'ar'
-      };
-
-      function setTheme(t){
-        state.theme = t; localStorage.setItem(themeKey, t);
-        if(t === 'light'){ 
-          root.setAttribute('data-theme','light');
-          moonIcon.style.display = 'none';
-          sunIcon.style.display = 'inline';
-        } else {
-          root.removeAttribute('data-theme');
-          sunIcon.style.display = 'none';
-          moonIcon.style.display = 'inline';
-        }
-      }
-
-      function setLang(l){
-        state.lang = l; localStorage.setItem(langKey, l);
-        document.documentElement.lang = l;
-        document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
-
-        const textElements = {
-            'nav_policy': 'nav_policy', 'nav_services': 'nav_services', 'nav_platforms': 'nav_platforms', 'nav_contact': 'nav_contact',
-            'hero_tag': 'hero_tag', 'hero_title': 'hero_title', 'hero_desc': 'hero_desc',
-            'cta_book': 'cta_book', 'cta_services': 'cta_services',
-            'about_title': 'about_title', 'services_title': 'services_title', 'platforms_title': 'platforms_title',
-            'guides_title': 'guides_title', 'contact_title': 'contact_title', 'kpi_title': 'kpi_title',
-            'eta_label': 'eta_label', 'local_platforms_title': 'local_platforms_title',
-            'contact_addr': 'contact_addr', 'contact_hours': 'contact_hours',
-            'form_send': 'form_send', 'form_whatsapp': 'form_whatsapp',
-            'calculator_title': 'calculator_title',
-            'calculate_button': 'calc_button',
-            'ph_name': 'input_name', 'ph_whatsapp': 'input_phone', 'ph_msg': 'input_msg'
-        };
-
-        for (const [id, key] of Object.entries(textElements)) {
-            const el = document.getElementById(id);
-            if (el) {
-                if (key.startsWith('ph_')) {
-                    el.placeholder = TR[l][key];
-                } else {
-                    el.textContent = TR[l][key];
-                }
-            }
-        }
-        
-        document.getElementById('about_text').innerHTML = TR[l].about_text;
-        document.getElementById('result').dataset.prefix = TR[l].calc_result_prefix;
-        document.getElementById('result').dataset.suffix = TR[l].calc_result_suffix;
-
-        document.querySelector('#services .grid .card:nth-of-type(1) h4').textContent = TR[l].shipping_header;
-        document.querySelector('#services .grid .card:nth-of-type(1) ul').innerHTML = TR[l].shipping_list;
-        
-        document.querySelector('#services .grid .card:nth-of-type(2) h4').textContent = TR[l].experts_header;
-        document.querySelector('#services .grid .card:nth-of-type(2) ul').innerHTML = TR[l].experts_list;
-        
-        document.querySelector('#services .grid .card:nth-of-type(3) h4').textContent = TR[l].safety_header;
-        document.querySelector('#services .grid .card:nth-of-type(3) ul').innerHTML = TR[l].safety_list;
-
-        document.querySelectorAll('#guides .lang-block').forEach(div=>{
-          div.style.display = (div.dataset.lang === l ? 'block' : 'none');
-        });
-        setTheme(state.theme);
-      }
-
-      // ======= تفعيل التبويبات بدون هاش (تخزين محلي فقط) =======
-      (function initTabs(){
-        const tabsWrap = document.getElementById('orderTabs');
-        if(!tabsWrap) return;
-
-        const STORAGE_KEY = 'activeTab';
-        const btns  = tabsWrap.querySelectorAll('.tab-btn');
-        const panes = tabsWrap.querySelectorAll('.tab-pane');
-
-        function activate(name){
-          btns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-          panes.forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
-          localStorage.setItem(STORAGE_KEY, name);
-        }
-
-        btns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const name = btn.dataset.tab;
-            activate(name);
-          });
-        });
-
-        let initial = null;
-        const hash = (location.hash || '');
-        if (hash.startsWith('#tab=')) {
-          initial = hash.replace('#tab=','');
-          history.replaceState(null, '', location.pathname + location.search);
-        } else {
-          initial = localStorage.getItem(STORAGE_KEY) || (btns[0] && btns[0].dataset.tab) || 'alibaba';
-        }
-        activate(initial);
-      })();
-      // ======= نهاية منطق التبويبات =======
-
-      function openGuide(type){
-        const lang = state.lang;
-        const selector = `#tab-${type} .lang-block[data-lang="${lang}"]`;
-        const src = document.querySelector(selector);
-        let title = '';
-        if (type === 'alibaba') {
-            title = (lang === 'ar' ? 'تعليمات الطلب — Alibaba / Made in China' : lang === 'en' ? 'Order Instructions — Alibaba / Made in China' : '下单说明 — 阿里巴巴 / MIC');
-        } else if (type === 'aliexpress') {
-            title = (lang === 'ar' ? 'تعليمات الطلب — AliExpress' : lang === 'en' ? 'Order Instructions — AliExpress' : '下单说明 — 速卖通');
-        }
-        const w = window.open('', '_blank');
-        w.document.write(`<!doctype html><html lang="${lang}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&display=swap" rel="stylesheet">
-<style>
-  body{font-family:'Cairo',system-ui,Arial,sans-serif;background:#fff;color:#0f172a;margin:0}
-  .wrap{max-width:900px;margin:auto;padding:24px}
-  h1{font-size:22px;margin:0 0 12px}
-  ol{line-height:1.8; margin-left: 20px;}
-  li { margin-bottom: 10px; }
-  .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:#f97316;color:#04130a;font-weight:700;text-decoration:none; margin-top: 16px;}
-  .btn:hover { background-color: #e6640e; }
-</style>
-</head><body>
-  <div class="wrap">
-    <h1>${title}</h1>
-    ${src ? src.innerHTML : '<p>(No content available for this language/section)</p>'}
-    <a href="#" class="btn" onclick="window.close(); return false;">Close Window</a>
   </div>
-</body></html>`);
-        w.document.close();
-      }
-      
-      themeToggle.addEventListener('click', ()=> setTheme(state.theme === 'light' ? 'dark' : 'light'));
-      langSelect.addEventListener('change', ()=> setLang(langSelect.value));
-      document.getElementById('openAliexpress')?.addEventListener('click', ()=> openGuide('aliexpress'));
+</header>
 
-      setTheme(state.theme);
-      setLang(state.lang);
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" data-i18n="hero_tag">البحث والمقارنة والاختيار بكل سهولة</span>
+      <h1 data-i18n-html="hero_title">بوابتك الموثوقة إلى <span>السوق الصينية</span></h1>
+      <p class="lead" data-i18n="hero_desc">نقدّم خدمات استيراد وشحن متكاملة تشمل البحث عن المنتجات، والمقارنة بين المورّدين، والإشراف على عمليات الشراء، والتخليص الجمركي، والشحن من الصين إلى الأردن، وفق حلول مصمّمة بما يتناسب مع احتياجات مشروعك.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact" data-i18n="cta_book">اطلب عرض سعر</a>
+        <a class="btn btn-light" href="#track" data-i18n="cta_track">تتبّع شحنتك</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="cover.jpg" alt="" loading="eager">
+      <div class="eta-card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><small data-i18n="eta_label">موعد إغلاق أقرب حاوية</small><b class="ltr" id="eta_date"></b></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      window.handleFormSubmit = function(event) {
-          event.preventDefault();
-          const name = document.getElementById('input_name').value;
-          const phone = document.getElementById('input_phone').value;
-          const message = document.getElementById('input_msg').value;
-          const lang = state.lang;
-          let url = `https://wa.me/962782706724?text=`;
-          let text = '';
-          if (lang === 'ar') {
-              text = `اسم العميل: ${name}%0Aرقم الواتساب: ${phone}%0Aالرسالة: ${message}%0A(تم الإرسال من الموقع)`;
-          } else if (lang === 'en') {
-              text = `Customer Name: ${name}%0AWhatsApp Number: ${phone}%0AMessage: ${message}%0A(Sent from website)`;
-          } else if (lang === 'zh') {
-              text = `客户姓名: ${name}%0AWhatsApp号码: ${phone}%0A消息: ${message}%0A(来自网站)`;
-          }
-          url += encodeURIComponent(text);
-          window.open(url, '_blank');
-      };
-      
-      window.calculatePrice = function() {
-        var price = parseFloat(document.getElementById('price').value) || 0;
-        var internalFee = parseFloat(document.getElementById('internalFee').value) || 0;
-        var size = parseFloat(document.getElementById('size').value) || 0;
-        const exchangeRate = 0.8;
-        const customsMultiplier = 1.36;
-        const baseCommissionRate = 0.25;
-        const shippingPerCubicMeter = 120;
-        var totalUSD = price + internalFee;
-        var inJOD = totalUSD * exchangeRate;
-        var withCustoms = inJOD * customsMultiplier;
-        var shipping = size * shippingPerCubicMeter;
-        var baseTotal = withCustoms + shipping;
-        var commission = baseTotal * baseCommissionRate;
-        var finalPrice = baseTotal + commission;
-        const resultElement = document.getElementById('result');
-        const prefix = resultElement.dataset.prefix || '';
-        const suffix = resultElement.dataset.suffix || '';
-        resultElement.innerHTML = prefix + finalPrice.toFixed(2) + suffix;
-      };
+<main class="container">
 
-      /* ==================== ADD: طيّ الهيدر للموبايل + Auto-Hide ==================== */
-      const headerEl = document.querySelector('header');
-      const collapseBtn = document.getElementById('collapseHeader');
-      const upIcon = document.getElementById('chevron-up');
-      const downIcon = document.getElementById('chevron-down');
-      const COLLAPSE_KEY = 'headerCollapsed';
-      const mq = window.matchMedia('(max-width: 900px)');
+  <!-- stats -->
+  <div class="stats">
+    <div class="stat"><b class="ltr">45–60</b><span data-i18n="kpi_days">يوماً مدة الوصول المتوقعة</span></div>
+    <div class="stat"><b>+6</b><span data-i18n="kpi_platforms">منصّات صينية نغطيها</span></div>
+    <div class="stat"><b data-i18n="kpi_gov_num">12</b><span data-i18n="kpi_gov">محافظة نوصل إليها</span></div>
+    <div class="stat"><b class="ltr">24/7</b><span data-i18n="kpi_track">تتبّع إلكتروني للشحنات</span></div>
+  </div>
 
-      // هل الهيدر "مثبّت مطوي" يدويًا؟
-      let userPinnedCollapsed = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || 'false');
+  <!-- ================= SERVICES ================= -->
+  <section class="block" id="services">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="services_kicker">خدماتنا</div>
+      <h2 data-i18n="services_title">حلول متكاملة من المورّد حتى باب منشأتك</h2>
+      <p data-i18n="services_desc">نتولى جميع مراحل الاستيراد نيابةً عنك، بشفافية كاملة وإجراءات موثّقة.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card service reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4M12 2v3"/></svg></div>
+        <h3 data-i18n="s1_title">الشحن والتخليص الجمركي</h3>
+        <ul class="checks" data-i18n-html="s1_list">
+          <li>الشحن من <strong>أي مدينة في الصين</strong> إلى الأردن.</li>
+          <li>استلام البضائع من المورّدين في الصين وتجميعها في حاويات الشحن.</li>
+          <li>تجهيز الشحنات الصغيرة والكبيرة للشحن البحري أو الجوي.</li>
+          <li>إنجاز إجراءات التخليص الجمركي كاملةً في الأردن.</li>
+          <li>التوصيل إلى <strong>جميع محافظات المملكة</strong>.</li>
+        </ul>
+      </div>
+      <div class="card service reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3 data-i18n="s2_title">اختيار المنتجات والمورّدين</h3>
+        <ul class="checks" data-i18n-html="s2_list">
+          <li>مساعدتك في <strong>اختيار أفضل المنتجات</strong> من بين مئات المورّدين بفضل خبرتنا الواسعة.</li>
+          <li>ضمان مستوى الجودة المطلوب، وبسعر يتناسب مع ميزانيتك.</li>
+          <li>البحث والتفاوض مع المورّدين نيابةً عنك.</li>
+        </ul>
+      </div>
+      <div class="card service reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 data-i18n="s3_title">الأمان والشفافية</h3>
+        <ul class="checks" data-i18n-html="s3_list">
+          <li>تسليمك <strong>سند قبض رسمي</strong> بقيمة الدفعة الأولى.</li>
+          <li>تزويدك <strong>بإثباتات شراء</strong> كاملة لضمان الشفافية التامة.</li>
+          <li><strong>تتبّع إلكتروني</strong> لشحنتك في أي وقت عبر رقم تتبّع خاص.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-      function setCollapsed(flag, persist=false){
-        if(flag){
-          headerEl.classList.add('collapsed');
-          collapseBtn?.setAttribute('aria-expanded','false');
-          if (upIcon && downIcon){ upIcon.style.display = 'none'; downIcon.style.display = 'inline'; }
-        }else{
-          headerEl.classList.remove('collapsed');
-          collapseBtn?.setAttribute('aria-expanded','true');
-          if (upIcon && downIcon){ upIcon.style.display = 'inline'; downIcon.style.display = 'none'; }
-        }
-        if (persist) localStorage.setItem(COLLAPSE_KEY, JSON.stringify(!!flag));
-      }
+  <!-- ================= HOW ================= -->
+  <section class="block" id="how">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="how_kicker">آلية العمل</div>
+      <h2 data-i18n="how_title">أربع خطوات واضحة حتى استلام بضاعتك</h2>
+    </div>
+    <div class="steps">
+      <div class="card step reveal"><div class="n">1</div><h4 data-i18n="st1_t">إرسال الروابط</h4><p data-i18n="st1_d">أرسل إلينا روابط المنتجات المطلوبة من المنصّات الصينية.</p></div>
+      <div class="card step reveal"><div class="n">2</div><h4 data-i18n="st2_t">عرض السعر</h4><p data-i18n="st2_d">نتواصل مع المورّد ونزوّدك بالسعر الإجمالي شاملاً الشحن والجمارك والتوصيل.</p></div>
+      <div class="card step reveal"><div class="n">3</div><h4 data-i18n="st3_t">العقد والدفع</h4><p data-i18n="st3_d">توقيع العقد والدفع في مقر الشركة، مع استلام سند قبض رسمي.</p></div>
+      <div class="card step reveal"><div class="n">4</div><h4 data-i18n="st4_t">الشحن والتتبّع</h4><p data-i18n="st4_d">تستلم رقم تتبّع لمتابعة شحنتك إلكترونياً حتى تسليمها إلى عنوانك.</p></div>
+    </div>
+  </section>
 
-      function applyForViewport(){
-        // الديسكتوب: دائمًا مفتوح
-        if(!mq.matches){ setCollapsed(false, false); return; }
-        const saved = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || 'false');
-        userPinnedCollapsed = saved;
-        setCollapsed(saved, false);
-      }
+  <!-- ================= TRACKING ================= -->
+  <section class="block" id="track">
+    <div class="track-wrap reveal">
+      <div>
+        <div class="sec-head">
+          <div class="kicker" data-i18n="track_kicker">تتبّع الشحنات</div>
+          <h2 data-i18n="track_title">اطّلع على حالة شحنتك</h2>
+          <p data-i18n="track_desc">يُرجى إدخال رقم التتبّع المرسل إليك للاطلاع على مراحل الشحنة وآخر تحديثاتها.</p>
+        </div>
+        <form class="track-form" id="trackForm">
+          <input id="trackCode" placeholder="SRN-XXXXXX" autocomplete="off" required aria-label="Tracking number">
+          <button class="btn btn-primary" id="trackBtn" type="submit" data-i18n="track_btn">تتبّع</button>
+        </form>
+      </div>
+      <div class="track-panel" id="trackPanel">
+        <div class="track-empty">
+          <div>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+            <div data-i18n="track_empty">ستظهر تفاصيل الشحنة هنا</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      collapseBtn?.addEventListener('click', ()=> {
-        const nowCollapsed = headerEl.classList.contains('collapsed');
-        const next = !nowCollapsed;
-        setCollapsed(next, true);       // حفظ الحالة اليدوية فقط
-        userPinnedCollapsed = next;     // تثبيت/إلغاء التثبيت
-      });
+  <!-- ================= PLATFORMS ================= -->
+  <section class="block" id="platforms">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="plat_kicker">المنصّات</div>
+      <h2 data-i18n="plat_title">المنصّات التي نغطيها</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card platform reveal">
+        <div class="logo-box"><img src="alibaba-card.jpg" alt="Alibaba"></div>
+        <div class="body"><h3>Alibaba</h3><p data-i18n="p1">المنصّة الأولى لتجارة الجملة والاستيراد من الصين.</p></div>
+      </div>
+      <div class="card platform reveal">
+        <div class="logo-box"><img src="madeinchina-card.jpg" alt="Made in China"></div>
+        <div class="body"><h3>Made in China</h3><p data-i18n="p2">خيارات إضافية من المورّدين والمنتجات المتنوعة.</p></div>
+      </div>
+      <div class="card platform reveal">
+        <div class="logo-box"><img src="aliexpress-card.jpg" alt="AliExpress" onerror="this.outerHTML='<span class=&quot;word&quot;>AliExpress</span>'"></div>
+        <div class="body"><h3>AliExpress</h3><p data-i18n="p3">للطلبات الصغيرة والقطع الفردية.</p></div>
+      </div>
+    </div>
 
-      
-      window.addEventListener('scroll', () => {
-        if (!ticking){
-          requestAnimationFrame(() => { onScrollAutoHide(); ticking = false; });
-          ticking = true;
-        }
-      }, { passive: true });
+    <div class="card reveal" style="margin-top:18px">
+      <h3 style="margin:0 0 10px;font-size:20px" data-i18n="local_title">الاستيراد من المنصّات الصينية المحلية</h3>
+      <p class="muted" style="margin:0 0 10px;color:var(--muted)" data-i18n="local_p1">لا يقتصر عملنا على المنصّات الدولية مثل علي بابا وعلي إكسبريس، بل يمتد إلى السوق الصينية المحلية؛ إذ نساعدك على الشراء من كبار المورّدين عبر منصّات تتيح أسعاراً تنافسية لمنتجات قد لا تتوفر على المنصّات الدولية.</p>
+      <p style="margin:0;color:var(--muted)" data-i18n-html="local_p2"><strong style="color:var(--ink)">الثقة والخبرة:</strong> يتحقق فريقنا من موثوقية المورّدين قبل إتمام أي عملية شراء، وتضمن خبرتنا الطويلة في السوق الصينية أعلى درجات الأمان والشفافية، لتصلك شحنتك كما تريد وبالسعر المناسب.</p>
+      <div class="local-chips"><span class="chip">Taobao · 淘宝</span><span class="chip">1688</span><span class="chip">JD.com · 京东</span></div>
+    </div>
+  </section>
 
-      mq.addEventListener?.('change', () => { lastY = window.scrollY; applyForViewport(); });
-      applyForViewport();
-      /* ==================================================================== */
+  <!-- ================= GUIDES ================= -->
+  <section class="block" id="guides">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="guides_kicker">إرشادات الطلب</div>
+      <h2 data-i18n="guides_title">كل ما تحتاج معرفته قبل الطلب</h2>
+    </div>
+    <div class="card guide reveal" id="orderTabs">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="alibaba" type="button">Alibaba / Made in China</button>
+        <button class="tab-btn" data-tab="aliexpress" type="button">AliExpress</button>
+      </div>
 
-    })();
-  </script>
+      <div class="tab-pane active" id="tab-alibaba">
+        <div class="lang-block" data-lang="ar">
+          <h3>الطلب من Alibaba وMade in China عبر شركتنا</h3>
+          <ol>
+            <li>منصّة علي بابا مخصّصة للبيع بالجملة (للتجار وأصحاب المشاريع) وليست لشراء القطع المفردة، لذا يُرجى مراعاة الحد الأدنى للطلب (MOQ). <strong>ويُستثنى من ذلك الماكينات والآلات والقطع كبيرة الحجم، إذ يمكن شحنها بحدٍّ أدنى قطعة واحدة.</strong></li>
+            <li>تُطبَّق رسوم الشحن والرسوم الجمركية على كل طلب، ويُتوقَّع أن يبلغ السعر النهائي نحو مرة ونصف من سعر المنتج، تبعاً للوزن والحجم.</li>
+            <li>يعرض بعض المورّدين أسعاراً غير حقيقية لاستقطاب العملاء، لذا يُرجى التحقق من السعر معنا قبل اعتماده.</li>
+            <li>يُفضَّل التعامل مع المورّدين الموثّقين، ويُستدل عليهم بعلامة التوثيق الزرقاء ✔️ أسفل اسم المورّد.</li>
+            <li>المواد الممنوع شحنها: الأطعمة بجميع أنواعها، ومستحضرات التجميل، والعطور، ولوازم التدخين، والمواد القابلة للاشتعال، والإكسسوارات المطلية بالذهب عيار 18، والعلامات التجارية المقلّدة.</li>
+            <li>يُرجى إرسال روابط المنتجات لتزويدكم بالسعر الإجمالي شاملاً التوصيل إلى العنوان.</li>
+            <li>قد يستغرق ردّ المورّد من 24 إلى 48 ساعة، ولا يمكن تحديد السعر النهائي قبل التواصل مع المورّد في الصين.</li>
+            <li>تتراوح مدة وصول الطلب عادةً بين 45 و60 يوماً من تاريخ إغلاق الحاوية، وقد تتأخر بسبب ازدحام إجراءات التخليص.</li>
+            <li>طريقة الدفع: حضورياً في مقر الشركة (الصويفية – عمّان) بعد توقيع العقد واستلام سند قبض رسمي.</li>
+          </ol>
+          <div class="notice">نرجو الجدية في الطلب، وعدم إرسال الطلبات في حال عدم وجود نيّة فعلية للشراء، حفاظاً على وقت الطرفين.</div>
+        </div>
+        <div class="lang-block" data-lang="en" hidden>
+          <h3>Ordering from Alibaba / Made in China through us</h3>
+          <ol>
+            <li>Alibaba is a wholesale platform (for traders and business owners), not for single pieces; please observe the Minimum Order Quantity (MOQ). <strong>Large machinery, equipment and oversized items are an exception and can be shipped from 1 piece.</strong></li>
+            <li>Shipping and customs fees apply to every order. The final price is typically about 1.5× the product price, depending on weight and volume.</li>
+            <li>Some suppliers list unrealistic prices to attract customers; please confirm the price with us before relying on it.</li>
+            <li>We recommend verified suppliers, identified by the blue checkmark (✔️) under the supplier's name.</li>
+            <li>Prohibited items: all types of food, cosmetics, perfumes, smoking accessories, flammable materials, 18k gold-plated accessories, and counterfeit brands.</li>
+            <li>Send us the product links and we will provide the total price including delivery to your address.</li>
+            <li>Supplier responses may take 24–48 hours; a final price cannot be given before contacting the supplier in China.</li>
+            <li>Delivery typically takes 45–60 days from the container closing date and may be delayed by customs congestion.</li>
+            <li>Payment: in person at our office (Sweifieh – Amman) after signing a contract and receiving an official receipt.</li>
+          </ol>
+          <div class="notice">Kindly submit requests only when you intend to order, to save time for both parties.</div>
+        </div>
+        <div class="lang-block" data-lang="zh" hidden>
+          <h3>通过我们在 Alibaba / Made in China 下单</h3>
+          <ol>
+            <li>阿里巴巴是批发平台（适用于贸易商和企业主），不适用于单件购买，请注意最低起订量 (MOQ)。<strong>大型机械、设备及大件商品除外，可最少 1 件起运。</strong></li>
+            <li>所有订单均需支付运费和关税，最终价格约为产品价格的 1.5 倍，视重量和体积而定。</li>
+            <li>部分供应商会标示不真实的价格以吸引客户，请在采用前与我们确认价格。</li>
+            <li>建议选择已认证供应商，可通过供应商名称下方的蓝色认证标记 (✔️) 识别。</li>
+            <li>禁运物品：各类食品、化妆品、香水、烟草配件、易燃材料、18K 镀金饰品及仿冒品牌。</li>
+            <li>请发送产品链接，我们将提供含送货上门的总价。</li>
+            <li>供应商回复可能需要 24–48 小时；在联系中国供应商之前无法提供最终价格。</li>
+            <li>通常自封柜之日起 45–60 天送达，可能因清关拥堵而延迟。</li>
+            <li>付款方式：签署合同并收到正式收据后，在我们的办公室（Sweifieh – Amman）当面付款。</li>
+          </ol>
+          <div class="notice">请在确有购买意向时再提交请求，以节省双方时间。</div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-aliexpress">
+        <div class="lang-block" data-lang="ar">
+          <h3>الطلب من AliExpress عبر شركتنا</h3>
+          <ol>
+            <li>تحميل تطبيق AliExpress.</li>
+            <li>تغيير الدولة إلى المملكة العربية السعودية.</li>
+            <li>تغيير العملة إلى الدولار الأمريكي.</li>
+            <li>الاطلاع على المنتج المطلوب.</li>
+            <li>الاطلاع على سعر المنتج.</li>
+            <li>تُضاف أجور الشحن (إن وُجدت أسفل المنتج) إلى سعر القطعة، إضافةً إلى <strong>ضريبة قد تصل إلى 6 دنانير</strong>.<em>ملاحظة: يُفضَّل اختيار المنتجات المشحونة عبر خدمة Choice لأنها معفاة من الضريبة.</em></li>
+            <li>لا يُعتمد «السعر الترحيبي» لأي منتج، بل يُعتمد سعره الأصلي، إذ إن السعر الترحيبي مخصّص للحسابات الجديدة فقط.</li>
+            <li>تُضاف عمولة تجميع بقيمة 3 دنانير عند طلب أكثر من قطعة.</li>
+            <li>الحد الأدنى للطلب من AliExpress هو 20 ديناراً أردنياً.</li>
+            <li>رسوم التوصيل إلى جميع المحافظات 3 دنانير.</li>
+            <li>مدة وصول الطلب تصل إلى 28 يوماً من تاريخ الطلب.</li>
+            <li>يُشترط دفع عربون بنصف قيمة الطلب قبل تنفيذه، ويُسدَّد المبلغ المتبقي عند الاستلام.</li>
+            <li>بعد الاطلاع على التعليمات، يُرجى إرسال الروابط لتزويدكم بالسعر النهائي شاملاً التوصيل.</li>
+          </ol>
+          <div class="notice">نرجو الجدية في الطلب، وعدم إرسال الطلبات في حال عدم وجود نيّة فعلية للشراء، حفاظاً على وقت الطرفين.</div>
+        </div>
+        <div class="lang-block" data-lang="en" hidden>
+          <h3>Ordering from AliExpress through us</h3>
+          <ol>
+            <li>Download the AliExpress app.</li>
+            <li>Change the country to Saudi Arabia.</li>
+            <li>Change the currency to USD.</li>
+            <li>Check the desired product.</li>
+            <li>Check the product price.</li>
+            <li>Shipping fees (if listed below the product) are added to the item price, plus <strong>a tax of up to 6 JOD</strong>.<em>Note: products shipped via Choice are preferred, as they are tax-exempt.</em></li>
+            <li>"Welcome prices" are not applicable; the original price applies (welcome prices are for new accounts only).</li>
+            <li>A 3 JOD consolidation fee applies when ordering more than one item.</li>
+            <li>The minimum AliExpress order is 20 JOD.</li>
+            <li>Delivery to all governorates is 3 JOD.</li>
+            <li>Delivery time is up to 28 days from the order date.</li>
+            <li>A deposit of half the order value is required before ordering; the balance is due upon receipt.</li>
+            <li>After reading these instructions, please send the links to receive the final price including delivery.</li>
+          </ol>
+          <div class="notice">Kindly submit requests only when you intend to order, to save time for both parties.</div>
+        </div>
+        <div class="lang-block" data-lang="zh" hidden>
+          <h3>通过我们在 AliExpress 下单</h3>
+          <ol>
+            <li>下载 AliExpress 应用程序。</li>
+            <li>将国家更改为沙特阿拉伯。</li>
+            <li>将货币更改为美元。</li>
+            <li>查看所需产品。</li>
+            <li>查看产品价格。</li>
+            <li>运费（如产品下方有列出）将加到商品价格上，另加<strong>最高 6 第纳尔的税费</strong>。<em>注意：建议选择通过 Choice 运输的产品，因其免税。</em></li>
+            <li>“欢迎价格”不适用，以原价为准（欢迎价格仅适用于新账户）。</li>
+            <li>订购多件商品时，收取 3 第纳尔的拼单费用。</li>
+            <li>AliExpress 最低订单金额为 20 约旦第纳尔。</li>
+            <li>送货至所有省份为 3 第纳尔。</li>
+            <li>交货时间为下单日起最多 28 天。</li>
+            <li>下单前需支付一半订单金额作为定金，余款在收货时支付。</li>
+            <li>阅读说明后，请发送链接以获取含运费的最终价格。</li>
+          </ol>
+          <div class="notice">请在确有购买意向时再提交请求，以节省双方时间。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section class="block" id="calculator">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="calc_kicker">حاسبة السعر</div>
+      <h2 data-i18n="calc_title">احسب التكلفة التقديرية لطلبك</h2>
+    </div>
+    <div class="card calc reveal">
+      <form class="calc-form" id="calcForm">
+        <div class="field"><label for="price" data-i18n="calc_price">سعر المنتج (دولار أمريكي)</label><input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div class="field"><label for="internalFee" data-i18n="calc_fee">رسوم النقل الداخلي في الصين (دولار أمريكي)</label><input id="internalFee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div class="field"><label for="size" data-i18n="calc_size">حجم الشحنة (متر مكعب)</label><input id="size" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%" data-i18n="calc_btn">احسب السعر</button>
+      </form>
+      <div class="calc-out">
+        <small data-i18n="calc_result">السعر النهائي التقديري</small>
+        <div class="val"><bdi id="result">0.00</bdi> <span data-i18n="calc_cur">دينار أردني</span></div>
+        <p data-i18n="calc_note">السعر تقديري ويشمل الشحن والرسوم الجمركية والعمولة، ويُحدَّد السعر النهائي بعد التواصل مع المورّد.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="block" id="contact">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="contact_kicker">تواصل معنا</div>
+      <h2 data-i18n="contact_title">يسعدنا استقبال طلبك واستفساراتك</h2>
+    </div>
+    <div class="split">
+      <div class="card reveal">
+        <ul class="contact-list">
+          <li><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><small data-i18n="c_addr_l">العنوان</small><b data-i18n="c_addr">مجمع رائد خلف، AVT، الصويفية – عمّان</b><br><a href="https://maps.app.goo.gl/5ETdFJkTWHBpP2ou9?g_st=ac" target="_blank" rel="noopener" style="color:var(--brand-600);font-size:14px" data-i18n="c_map">عرض الموقع على الخريطة</a></div></li>
+          <li><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><small data-i18n="c_hours_l">ساعات العمل</small><b data-i18n="c_hours">الأحد – الخميس: 09:00 – 21:00</b><br><span style="color:var(--muted);font-size:14px" data-i18n="c_closed">الجمعة والسبت: مغلق</span></div></li>
+          <li><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.82.3 1.61.54 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.06a2 2 0 0 1 2.11-.45c.75.24 1.54.42 2.36.54A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div><small data-i18n="c_phone_l">الهاتف وواتساب</small><a href="tel:+962782706724"><b class="ltr">+962 78 270 6724</b></a></div></li>
+          <li><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
+            <div><small data-i18n="c_mail_l">البريد الإلكتروني</small><a href="mailto:info@she-r-in.com"><b class="ltr">info@she-r-in.com</b></a></div></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <form id="contactForm">
+          <div class="row-2">
+            <div class="field"><label for="input_name" data-i18n="f_name">الاسم الكامل</label><input id="input_name" required></div>
+            <div class="field"><label for="input_phone" data-i18n="f_phone">رقم الواتساب</label><input id="input_phone" type="tel" inputmode="tel" required></div>
+          </div>
+          <div class="field"><label for="input_msg" data-i18n="f_msg">تفاصيل الطلب</label><textarea id="input_msg" rows="5"></textarea></div>
+          <button class="btn btn-primary" type="submit" style="width:100%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.45 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.04c0 2 .52 3.95 1.52 5.67L.6 23.6l6.03-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></svg>
+            <span data-i18n="f_send">إرسال الطلب عبر واتساب</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="SHE R IN" style="border-color:transparent">
+        <span>SHE R IN<small data-i18n="brand_sub">بوابتك إلى السوق الصينية</small></span>
+      </a>
+      <div class="social">
+        <a href="https://wa.me/962782706724" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.45 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.04c0 2 .52 3.95 1.52 5.67L.6 23.6l6.03-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></svg></a>
+        <a href="https://www.facebook.com/share/15wSdgLitJ/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.49 17.52 2 11.93 2S2 6.49 2 12.07c0 5.02 3.66 9.19 8.44 9.93v-7.02H7.9v-2.91h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.74 8.44-4.91 8.44-9.93z"/></svg></a>
+        <a href="https://www.instagram.com/she.r.in.jo" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://maps.app.goo.gl/5ETdFJkTWHBpP2ou9?g_st=ac" target="_blank" rel="noopener" aria-label="Google Maps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a href="mailto:info@she-r-in.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year"></span> SHE R IN — <span data-i18n="rights">جميع الحقوق محفوظة</span></span>
+      <span data-i18n="c_addr_short">الصويفية – عمّان، الأردن</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/962782706724" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.45 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.04c0 2 .52 3.95 1.52 5.67L.6 23.6l6.03-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></svg>
+</a>
+
+<script>
+/* =====================================================================
+   إعدادات يمكنك تعديلها بسهولة
+   ===================================================================== */
+const CONFIG = {
+  // موعد إغلاق أقرب حاوية (يظهر في أعلى الصفحة)
+  nextContainer: '15-11-2026',
+  // رابط نظام التتبع (Google Apps Script)
+  trackingApi: 'https://script.google.com/macros/s/AKfycbw_HFecVnkPPrpB6mD8nCmkZIH6U4WYUGKGM_MePNUDcz8XiWyU4XM6EhQXBf7DuwX2/exec',
+  whatsapp: '962782706724',
+  // معادلة حاسبة السعر (نفس القيم السابقة)
+  calc: { exchangeRate: 0.8, customsMultiplier: 1.36, commissionRate: 0.25, shippingPerCbm: 120 }
+};
+
+(function(){
+  const TR = {
+    ar: {
+      brand_sub:'بوابتك إلى السوق الصينية',
+      nav_services:'خدماتنا', nav_how:'آلية العمل', nav_platforms:'المنصّات', nav_guides:'إرشادات الطلب', nav_calc:'حاسبة السعر', nav_track:'تتبّع الشحنة', nav_contact:'تواصل معنا',
+      hero_tag:'البحث والمقارنة والاختيار بكل سهولة',
+      hero_title:'بوابتك الموثوقة إلى <span>السوق الصينية</span>',
+      hero_desc:'نقدّم خدمات استيراد وشحن متكاملة تشمل البحث عن المنتجات، والمقارنة بين المورّدين، والإشراف على عمليات الشراء، والتخليص الجمركي، والشحن من الصين إلى الأردن، وفق حلول مصمّمة بما يتناسب مع احتياجات مشروعك.',
+      cta_book:'اطلب عرض سعر', cta_track:'تتبّع شحنتك', eta_label:'موعد إغلاق أقرب حاوية',
+      kpi_days:'يوماً مدة الوصول المتوقعة', kpi_platforms:'منصّات صينية نغطيها', kpi_gov_num:'12', kpi_gov:'محافظة نوصل إليها', kpi_track:'تتبّع إلكتروني للشحنات',
+      services_kicker:'خدماتنا', services_title:'حلول متكاملة من المورّد حتى باب منشأتك', services_desc:'نتولى جميع مراحل الاستيراد نيابةً عنك، بشفافية كاملة وإجراءات موثّقة.',
+      s1_title:'الشحن والتخليص الجمركي',
+      s1_list:'<li>الشحن من <strong>أي مدينة في الصين</strong> إلى الأردن.</li><li>استلام البضائع من المورّدين في الصين وتجميعها في حاويات الشحن.</li><li>تجهيز الشحنات الصغيرة والكبيرة للشحن البحري أو الجوي.</li><li>إنجاز إجراءات التخليص الجمركي كاملةً في الأردن.</li><li>التوصيل إلى <strong>جميع محافظات المملكة</strong>.</li>',
+      s2_title:'اختيار المنتجات والمورّدين',
+      s2_list:'<li>مساعدتك في <strong>اختيار أفضل المنتجات</strong> من بين مئات المورّدين بفضل خبرتنا الواسعة.</li><li>ضمان مستوى الجودة المطلوب، وبسعر يتناسب مع ميزانيتك.</li><li>البحث والتفاوض مع المورّدين نيابةً عنك.</li>',
+      s3_title:'الأمان والشفافية',
+      s3_list:'<li>تسليمك <strong>سند قبض رسمي</strong> بقيمة الدفعة الأولى.</li><li>تزويدك <strong>بإثباتات شراء</strong> كاملة لضمان الشفافية التامة.</li><li><strong>تتبّع إلكتروني</strong> لشحنتك في أي وقت عبر رقم تتبّع خاص.</li>',
+      how_kicker:'آلية العمل', how_title:'أربع خطوات واضحة حتى استلام بضاعتك',
+      st1_t:'إرسال الروابط', st1_d:'أرسل إلينا روابط المنتجات المطلوبة من المنصّات الصينية.',
+      st2_t:'عرض السعر', st2_d:'نتواصل مع المورّد ونزوّدك بالسعر الإجمالي شاملاً الشحن والجمارك والتوصيل.',
+      st3_t:'العقد والدفع', st3_d:'توقيع العقد والدفع في مقر الشركة، مع استلام سند قبض رسمي.',
+      st4_t:'الشحن والتتبّع', st4_d:'تستلم رقم تتبّع لمتابعة شحنتك إلكترونياً حتى تسليمها إلى عنوانك.',
+      track_kicker:'تتبّع الشحنات', track_title:'اطّلع على حالة شحنتك', track_desc:'يُرجى إدخال رقم التتبّع المرسل إليك للاطلاع على مراحل الشحنة وآخر تحديثاتها.',
+      track_btn:'تتبّع', track_empty:'ستظهر تفاصيل الشحنة هنا',
+      t_customer:'العميل: ', t_desc:'البضاعة', t_method:'طريقة الشحن', t_cartons:'عدد الكراتين', t_cbm:'الحجم', t_container:'رقم الحاوية', t_eta:'الوصول المتوقع', t_stages:'مراحل الشحنة',
+      t_notfound:'رقم التتبّع غير صحيح أو غير مسجّل لدينا. يُرجى التحقق منه والمحاولة مرة أخرى.', t_neterr:'تعذّر الاتصال بالنظام حالياً. يُرجى المحاولة لاحقاً.',
+      plat_kicker:'المنصّات', plat_title:'المنصّات التي نغطيها',
+      p1:'المنصّة الأولى لتجارة الجملة والاستيراد من الصين.', p2:'خيارات إضافية من المورّدين والمنتجات المتنوعة.', p3:'للطلبات الصغيرة والقطع الفردية.',
+      local_title:'الاستيراد من المنصّات الصينية المحلية',
+      local_p1:'لا يقتصر عملنا على المنصّات الدولية مثل علي بابا وعلي إكسبريس، بل يمتد إلى السوق الصينية المحلية؛ إذ نساعدك على الشراء من كبار المورّدين عبر منصّات تتيح أسعاراً تنافسية لمنتجات قد لا تتوفر على المنصّات الدولية.',
+      local_p2:'<strong style="color:var(--ink)">الثقة والخبرة:</strong> يتحقق فريقنا من موثوقية المورّدين قبل إتمام أي عملية شراء، وتضمن خبرتنا الطويلة في السوق الصينية أعلى درجات الأمان والشفافية، لتصلك شحنتك كما تريد وبالسعر المناسب.',
+      guides_kicker:'إرشادات الطلب', guides_title:'كل ما تحتاج معرفته قبل الطلب',
+      calc_kicker:'حاسبة السعر', calc_title:'احسب التكلفة التقديرية لطلبك',
+      calc_price:'سعر المنتج (دولار أمريكي)', calc_fee:'رسوم النقل الداخلي في الصين (دولار أمريكي)', calc_size:'حجم الشحنة (متر مكعب)', calc_btn:'احسب السعر',
+      calc_result:'السعر النهائي التقديري', calc_cur:'دينار أردني', calc_note:'السعر تقديري ويشمل الشحن والرسوم الجمركية والعمولة، ويُحدَّد السعر النهائي بعد التواصل مع المورّد.',
+      contact_kicker:'تواصل معنا', contact_title:'يسعدنا استقبال طلبك واستفساراتك',
+      c_addr_l:'العنوان', c_addr:'مجمع رائد خلف، AVT، الصويفية – عمّان', c_map:'عرض الموقع على الخريطة',
+      c_hours_l:'ساعات العمل', c_hours:'الأحد – الخميس: 09:00 – 21:00', c_closed:'الجمعة والسبت: مغلق',
+      c_phone_l:'الهاتف وواتساب', c_mail_l:'البريد الإلكتروني',
+      f_name:'الاسم الكامل', f_phone:'رقم الواتساب', f_msg:'تفاصيل الطلب', f_send:'إرسال الطلب عبر واتساب',
+      wa_name:'اسم العميل', wa_phone:'رقم الواتساب', wa_msg:'تفاصيل الطلب', wa_src:'(تم الإرسال من الموقع الإلكتروني)',
+      rights:'جميع الحقوق محفوظة', c_addr_short:'الصويفية – عمّان، الأردن'
+    },
+    en: {
+      brand_sub:'Your gateway to the Chinese market',
+      nav_services:'Services', nav_how:'How it works', nav_platforms:'Platforms', nav_guides:'Order guide', nav_calc:'Price calculator', nav_track:'Track shipment', nav_contact:'Contact',
+      hero_tag:'Search, compare and choose with ease',
+      hero_title:'Your trusted gateway to <span>the Chinese market</span>',
+      hero_desc:'We provide end-to-end import and shipping services: product sourcing, supplier comparison, purchase supervision, customs clearance and shipping from China to Jordan — with solutions tailored to your business.',
+      cta_book:'Request a quote', cta_track:'Track your shipment', eta_label:'Next container closing date',
+      kpi_days:'days expected delivery time', kpi_platforms:'Chinese platforms covered', kpi_gov_num:'12', kpi_gov:'governorates served', kpi_track:'online shipment tracking',
+      services_kicker:'Our services', services_title:'Complete solutions from supplier to your door', services_desc:'We handle every stage of importing on your behalf, with full transparency and documented procedures.',
+      s1_title:'Shipping & customs clearance',
+      s1_list:'<li>Shipping from <strong>anywhere in China</strong> to Jordan.</li><li>Receiving goods from suppliers in China and consolidating them into containers.</li><li>Preparing small and large shipments for sea or air freight.</li><li>Handling all customs clearance procedures in Jordan.</li><li>Delivery to <strong>all governorates</strong> of the Kingdom.</li>',
+      s2_title:'Product & supplier selection',
+      s2_list:'<li>Helping you <strong>select the best products</strong> from hundreds of suppliers, backed by our extensive experience.</li><li>Ensuring the required quality at a price that fits your budget.</li><li>Sourcing and negotiating with suppliers on your behalf.</li>',
+      s3_title:'Safety & transparency',
+      s3_list:'<li>An <strong>official receipt</strong> for your initial payment.</li><li>Complete <strong>proof of purchase</strong> for full transparency.</li><li><strong>Online tracking</strong> of your shipment at any time with a dedicated tracking number.</li>',
+      how_kicker:'How it works', how_title:'Four clear steps to receiving your goods',
+      st1_t:'Send links', st1_d:'Send us the links of the products you need from Chinese platforms.',
+      st2_t:'Get a quote', st2_d:'We contact the supplier and provide a total price including shipping, customs and delivery.',
+      st3_t:'Contract & payment', st3_d:'Sign the contract and pay at our office, receiving an official receipt.',
+      st4_t:'Shipping & tracking', st4_d:'Receive a tracking number to follow your shipment online until delivery.',
+      track_kicker:'Shipment tracking', track_title:'Check your shipment status', track_desc:'Enter the tracking number sent to you to view your shipment stages and latest updates.',
+      track_btn:'Track', track_empty:'Shipment details will appear here',
+      t_customer:'Customer: ', t_desc:'Goods', t_method:'Shipping method', t_cartons:'Cartons', t_cbm:'Volume', t_container:'Container no.', t_eta:'Expected arrival', t_stages:'Shipment stages',
+      t_notfound:'The tracking number is invalid or not registered. Please check it and try again.', t_neterr:'Unable to connect at the moment. Please try again later.',
+      plat_kicker:'Platforms', plat_title:'Platforms we cover',
+      p1:'The leading wholesale platform for importing from China.', p2:'Additional options for suppliers and diverse products.', p3:'For small orders and single items.',
+      local_title:'Importing from local Chinese platforms',
+      local_p1:'Our work is not limited to international platforms such as Alibaba and AliExpress; we also cover the local Chinese market, helping you buy from major suppliers on platforms offering competitive prices for products that may not be available internationally.',
+      local_p2:'<strong style="color:var(--ink)">Trust & experience:</strong> our team verifies suppliers before any purchase, and our long experience in the Chinese market ensures the highest levels of safety and transparency.',
+      guides_kicker:'Order guide', guides_title:'Everything you need to know before ordering',
+      calc_kicker:'Price calculator', calc_title:'Estimate the cost of your order',
+      calc_price:'Product price (USD)', calc_fee:'Domestic shipping in China (USD)', calc_size:'Shipment volume (m³)', calc_btn:'Calculate',
+      calc_result:'Estimated final price', calc_cur:'JOD', calc_note:'This is an estimate including shipping, customs and commission; the final price is confirmed after contacting the supplier.',
+      contact_kicker:'Contact us', contact_title:'We are glad to receive your orders and inquiries',
+      c_addr_l:'Address', c_addr:"AVT, Rae'd Khalaf Complex, Sweifieh – Amman", c_map:'View on map',
+      c_hours_l:'Working hours', c_hours:'Sun – Thu: 09:00 – 21:00', c_closed:'Fri & Sat: Closed',
+      c_phone_l:'Phone & WhatsApp', c_mail_l:'Email',
+      f_name:'Full name', f_phone:'WhatsApp number', f_msg:'Order details', f_send:'Send via WhatsApp',
+      wa_name:'Customer name', wa_phone:'WhatsApp number', wa_msg:'Order details', wa_src:'(Sent from the website)',
+      rights:'All rights reserved', c_addr_short:'Sweifieh – Amman, Jordan'
+    },
+    zh: {
+      brand_sub:'通往中国市场的门户',
+      nav_services:'服务', nav_how:'流程', nav_platforms:'平台', nav_guides:'下单指南', nav_calc:'价格计算', nav_track:'货物追踪', nav_contact:'联系我们',
+      hero_tag:'轻松搜索、比较、选择',
+      hero_title:'通往<span>中国市场</span>的可靠门户',
+      hero_desc:'我们提供一站式进口与运输服务：产品搜寻、供应商比较、采购监督、清关以及从中国到约旦的运输，并根据您的业务量身定制方案。',
+      cta_book:'获取报价', cta_track:'追踪货物', eta_label:'最近一班集装箱封柜日期',
+      kpi_days:'天 预计到达时间', kpi_platforms:'覆盖的中国平台', kpi_gov_num:'12', kpi_gov:'覆盖省份', kpi_track:'在线货物追踪',
+      services_kicker:'我们的服务', services_title:'从供应商到您门口的完整解决方案', services_desc:'我们代您处理进口的每个环节，全程透明，手续齐全。',
+      s1_title:'运输与清关',
+      s1_list:'<li>从<strong>中国任何城市</strong>运往约旦。</li><li>接收中国供应商的货物并拼入集装箱。</li><li>为大小货物安排海运或空运。</li><li>办理约旦全部清关手续。</li><li>送货至约旦<strong>所有省份</strong>。</li>',
+      s2_title:'产品与供应商选择',
+      s2_list:'<li>凭借丰富经验，帮助您从数百家供应商中<strong>挑选最佳产品</strong>。</li><li>确保所需质量，价格符合您的预算。</li><li>代表您搜寻并与供应商谈判。</li>',
+      s3_title:'安全与透明',
+      s3_list:'<li>为首笔付款提供<strong>正式收据</strong>。</li><li>提供完整的<strong>采购凭证</strong>，确保完全透明。</li><li>凭专属追踪号随时<strong>在线追踪</strong>货物。</li>',
+      how_kicker:'服务流程', how_title:'四个清晰步骤，直至收货',
+      st1_t:'发送链接', st1_d:'将您需要的中国平台产品链接发给我们。',
+      st2_t:'获取报价', st2_d:'我们联系供应商，提供含运费、关税和配送的总价。',
+      st3_t:'签约付款', st3_d:'在公司办公室签约付款，并获得正式收据。',
+      st4_t:'运输追踪', st4_d:'获得追踪号，在线跟踪货物直至送达。',
+      track_kicker:'货物追踪', track_title:'查询您的货物状态', track_desc:'请输入发送给您的追踪号，查看货物各阶段及最新动态。',
+      track_btn:'查询', track_empty:'货物详情将显示在这里',
+      t_customer:'客户：', t_desc:'货物', t_method:'运输方式', t_cartons:'箱数', t_cbm:'体积', t_container:'集装箱号', t_eta:'预计到达', t_stages:'运输阶段',
+      t_notfound:'追踪号无效或未登记，请核对后重试。', t_neterr:'暂时无法连接系统，请稍后再试。',
+      plat_kicker:'平台', plat_title:'我们覆盖的平台',
+      p1:'从中国进口的首选批发平台。', p2:'更多供应商和多样化产品选择。', p3:'适用于小额订单和单件商品。',
+      local_title:'从中国本土平台进口',
+      local_p1:'我们的服务不仅限于阿里巴巴、速卖通等国际平台，还覆盖中国本土市场，帮助您通过这些平台以有竞争力的价格从大型供应商处采购国际平台上可能没有的产品。',
+      local_p2:'<strong style="color:var(--ink)">信任与经验：</strong>我们的团队在每次采购前核实供应商的可靠性，多年的中国市场经验确保最高程度的安全与透明。',
+      guides_kicker:'下单指南', guides_title:'下单前您需要了解的一切',
+      calc_kicker:'价格计算', calc_title:'估算您订单的费用',
+      calc_price:'产品价格（美元）', calc_fee:'中国境内运费（美元）', calc_size:'货物体积（立方米）', calc_btn:'计算价格',
+      calc_result:'预估最终价格', calc_cur:'约旦第纳尔', calc_note:'此为估算价格，含运费、关税和佣金；最终价格需与供应商确认后确定。',
+      contact_kicker:'联系我们', contact_title:'欢迎提交您的订单与咨询',
+      c_addr_l:'地址', c_addr:"AVT, Rae'd Khalaf Complex, Sweifieh – 安曼", c_map:'在地图上查看',
+      c_hours_l:'工作时间', c_hours:'周日至周四：09:00 – 21:00', c_closed:'周五、周六休息',
+      c_phone_l:'电话 / WhatsApp', c_mail_l:'电子邮件',
+      f_name:'姓名', f_phone:'WhatsApp 号码', f_msg:'订单详情', f_send:'通过 WhatsApp 发送',
+      wa_name:'客户姓名', wa_phone:'WhatsApp 号码', wa_msg:'订单详情', wa_src:'（来自网站）',
+      rights:'版权所有', c_addr_short:'约旦 安曼 Sweifieh'
+    }
+  };
+
+  // ترجمة مراحل الشحنة القادمة من النظام
+  const STATUS_TR = {
+    'تم استلام الطلب':['Order received','已接收订单'],
+    'تم الدفع للمورد':['Paid to supplier','已向供应商付款'],
+    'وصلت مستودعنا في الصين':['Arrived at our China warehouse','已到达中国仓库'],
+    'تم التحميل في الحاوية':['Loaded into container','已装柜'],
+    'في الطريق إلى الأردن':['In transit to Jordan','运往约旦途中'],
+    'وصلت ميناء العقبة':['Arrived at Aqaba Port','已到达亚喀巴港'],
+    'قيد التخليص الجمركي':['Under customs clearance','清关中'],
+    'جاهزة للتسليم':['Ready for delivery','待交付'],
+    'تم التسليم':['Delivered','已交付'],
+    'بحري':['Sea','海运'], 'جوي':['Air','空运']
+  };
+  const DEFAULT_STATUSES = Object.keys(STATUS_TR).slice(0,9);
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let lang = store.get('lang') || 'ar';
+  if(!TR[lang]) lang = 'ar';
+  const t = k => (TR[lang] && TR[lang][k]) ?? TR.ar[k] ?? '';
+  const trStatus = s => { const m = STATUS_TR[s]; return (m && lang !== 'ar') ? (lang === 'en' ? m[0] : m[1]) : s; };
+
+  /* ---------- basics ---------- */
+  $('#year').textContent = new Date().getFullYear();
+  $('#eta_date').textContent = CONFIG.nextContainer;
+
+  /* ---------- theme ---------- */
+  function setTheme(th){
+    document.documentElement.setAttribute('data-theme', th);
+    $('#ico-moon').style.display = th === 'dark' ? 'none' : '';
+    $('#ico-sun').style.display = th === 'dark' ? '' : 'none';
+    store.set('theme', th);
+  }
+  setTheme(store.get('theme') || 'light');
+  $('#themeToggle').addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  /* ---------- language ---------- */
+  let lastTrack = null;
+  function setLang(l){
+    lang = TR[l] ? l : 'ar';
+    store.set('lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    $('#langSelect').value = lang;
+    $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if(v) el.textContent = v; });
+    $$('[data-i18n-html]').forEach(el => { const v = t(el.dataset.i18nHtml); if(v) el.innerHTML = v; });
+    $$('.lang-block').forEach(b => b.hidden = b.dataset.lang !== lang);
+    document.title = 'SHE R IN | ' + t('brand_sub');
+    if(lastTrack) renderTrack(lastTrack);
+  }
+  $('#langSelect').addEventListener('change', e => setLang(e.target.value));
+
+  /* ---------- mobile menu ---------- */
+  const menu = $('#menu'), burger = $('#burger');
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  menu.addEventListener('click', e => { if(e.target.tagName === 'A'){ menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+
+  /* ---------- tabs ---------- */
+  $$('#orderTabs .tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    $$('#orderTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    $$('#orderTabs .tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
+  }));
+
+  /* ---------- calculator (same formula) ---------- */
+  $('#calcForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = CONFIG.calc;
+    const price = parseFloat($('#price').value) || 0;
+    const fee = parseFloat($('#internalFee').value) || 0;
+    const size = parseFloat($('#size').value) || 0;
+    const withCustoms = (price + fee) * c.exchangeRate * c.customsMultiplier;
+    const base = withCustoms + size * c.shippingPerCbm;
+    const final = base + base * c.commissionRate;
+    $('#result').textContent = final.toFixed(2);
+  });
+
+  /* ---------- contact form → WhatsApp ---------- */
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = `${t('wa_name')}: ${$('#input_name').value}\n${t('wa_phone')}: ${$('#input_phone').value}\n${t('wa_msg')}: ${$('#input_msg').value}\n${t('wa_src')}`;
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+
+  /* ---------- tracking ---------- */
+  const panel = $('#trackPanel');
+  function renderTrack(data){
+    if(!data.ok){
+      panel.innerHTML = `<div class="track-empty"><div class="t-err">${esc(data.netErr ? t('t_neterr') : t('t_notfound'))}</div></div>`;
+      return;
+    }
+    const s = data.shipment, list = data.statuses || DEFAULT_STATUSES;
+    const idx = Math.max(0, list.indexOf(s.status));
+    const done = idx === list.length - 1;
+    const byStatus = {};
+    (data.updates || []).forEach(u => { if(!byStatus[u.status]) byStatus[u.status] = u; });
+    const info = [[t('t_desc'), s.description], [t('t_method'), trStatus(s.method)], [t('t_cartons'), s.cartons],
+                  [t('t_cbm'), s.cbm ? s.cbm + ' CBM' : ''], [t('t_container'), s.container], [t('t_eta'), s.eta]]
+                 .filter(x => x[1] !== '' && x[1] != null);
+    panel.innerHTML = `
+      <div class="t-head">
+        <div><div class="code ltr">${esc(s.code)}</div>${s.customer ? `<small>${esc(t('t_customer') + s.customer)}</small>` : ''}</div>
+        <span class="badge${done ? ' done' : ''}">${esc(trStatus(s.status))}</span>
+      </div>
+      <div class="bar"><i></i></div>
+      ${info.length ? `<div class="t-info">${info.map(([k,v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+      ${s.note ? `<div class="t-note">${esc(s.note)}</div>` : ''}
+      <ol class="tl">${list.map((st,i) => {
+        const u = byStatus[st];
+        const cls = i <= idx ? 'done' + (i === idx ? ' cur' : '') : '';
+        const meta = u ? [u.date, u.location, u.note].filter(Boolean).map(esc).join(' • ') : '';
+        return `<li class="${cls}"><span class="dot">${i <= idx ? '✓' : ''}</span><div class="t">${esc(trStatus(st))}</div>${meta ? `<div class="d">${meta}</div>` : ''}</li>`;
+      }).join('')}</ol>`;
+    requestAnimationFrame(() => { const b = panel.querySelector('.bar i'); if(b) b.style.width = ((idx + 1) / list.length * 100) + '%'; });
+  }
+
+  async function track(code){
+    code = String(code).trim().toUpperCase();
+    if(!code) return;
+    const btn = $('#trackBtn');
+    btn.disabled = true; btn.textContent = '…';
+    try{
+      const res = await fetch(CONFIG.trackingApi + '?code=' + encodeURIComponent(code));
+      lastTrack = await res.json();
+    }catch(e){
+      lastTrack = { ok:false, netErr:true };
+    }finally{
+      btn.disabled = false; btn.textContent = t('track_btn');
+    }
+    renderTrack(lastTrack);
+  }
+  $('#trackForm').addEventListener('submit', e => { e.preventDefault(); track($('#trackCode').value); });
+
+  /* ---------- reveal on scroll ---------- */
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold:.12 });
+    $$('.reveal').forEach(el => io.observe(el));
+  } else { $$('.reveal').forEach(el => el.classList.add('in')); }
+
+  setLang(lang);
+
+  // رابط مباشر: she-r-in.com/?code=SRN-XXXXXX
+  const q = new URLSearchParams(location.search).get('code');
+  if(q){ $('#trackCode').value = q; track(q); setTimeout(() => $('#track').scrollIntoView(), 300); }
+})();
+</script>
 </body>
 </html>
