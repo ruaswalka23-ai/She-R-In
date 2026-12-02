@@ -129,6 +129,9 @@ ul.checks strong{color:var(--ink);font-weight:600}
 .track-form .btn{height:56px;padding-inline:28px}
 .track-panel{background:var(--surface);color:var(--ink);border-radius:20px;margin-top:28px;overflow:hidden}
 .track-panel:empty{display:none}
+.t-loading{padding:48px 20px;text-align:center;color:var(--muted);font-size:15px}
+.t-loading .spin{display:block;width:42px;height:42px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .t-err{margin:22px;background:#fef2f2;color:#b91c1c;border-radius:12px;padding:14px;text-align:center}
 [data-theme="dark"] .t-err{background:#3b1414;color:#fca5a5}
 .t-hero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 24px;border-bottom:1px solid var(--line)}
@@ -958,7 +961,7 @@ const CONFIG = {
     t_days:'الأيام المتبقية حتى الوصول المتوقع:', t_today:'الوصول المتوقع خلال 24 ساعة', t_progress:'من الرحلة',
     t_sea:'شحن بحري', t_air:'شحن جوي',
     o_sea:'ميناء غوانزو', d_sea:'ميناء العقبة', o_air:'مطار غوانزو', d_air:'مطار الملكة علياء', d_amman:'عمّان',
-    t_day:'اليوم', t_atsea:'في عرض البحر', t_inport:'في ميناء العقبة',
+    t_day:'اليوم', t_atsea:'في عرض البحر', t_inport:'في ميناء العقبة', t_loading:'جارٍ البحث…', t_loading_d:'جارٍ تحميل بيانات الشحنة…',
     map_note:'الموقع على الخريطة تقديري، ويُحتسب وفق تاريخ المغادرة ومدة الرحلة.',
     t_notfound:'رقم التتبّع غير صحيح أو غير مسجّل لدينا. يُرجى التحقق منه والمحاولة مرة أخرى.', t_neterr:'تعذّر الاتصال بالنظام حالياً. يُرجى المحاولة لاحقاً.'
   });
@@ -968,7 +971,7 @@ const CONFIG = {
     t_days:'Days to expected arrival:', t_today:'Expected to arrive within 24 hours', t_progress:'of the journey',
     t_sea:'Sea freight', t_air:'Air freight',
     o_sea:'Guangzhou Port', d_sea:'Aqaba Port', o_air:'Guangzhou Airport', d_air:'Queen Alia Airport', d_amman:'Amman',
-    t_day:'Day', t_atsea:'at sea', t_inport:'At Aqaba Port',
+    t_day:'Day', t_atsea:'at sea', t_inport:'At Aqaba Port', t_loading:'Searching…', t_loading_d:'Loading shipment details…',
     map_note:'Map position is an estimate based on the departure date and voyage duration.'
   });
   Object.assign(TR.zh, {
@@ -977,7 +980,7 @@ const CONFIG = {
     t_days:'距预计到达天数：', t_today:'预计 24 小时内到达', t_progress:'航程',
     t_sea:'海运', t_air:'空运',
     o_sea:'广州港', d_sea:'亚喀巴港', o_air:'广州白云机场', d_air:'阿利亚王后机场', d_amman:'安曼',
-    t_day:'第', t_atsea:'天 · 海上航行', t_inport:'位于亚喀巴港',
+    t_day:'第', t_atsea:'天 · 海上航行', t_inport:'位于亚喀巴港', t_loading:'查询中…', t_loading_d:'正在加载货物信息…',
     map_note:'地图位置为估算，依据出发日期和航程时长计算。'
   });
 
@@ -1536,7 +1539,8 @@ const CONFIG = {
     code = String(code).trim().toUpperCase();
     if(!code) return;
     const btn = $('#trackBtn');
-    btn.disabled = true; btn.textContent = '    btn.disabled = true; btn.textContent = 'جارٍ البحث…';';
+    btn.disabled = true; btn.textContent = t('t_loading');
+    panel.innerHTML = `<div class="t-loading"><span class="spin"></span><div>${esc(t('t_loading_d'))}</div></div>`;
     loadLeaflet().catch(() => {});
     try{
       const res = await fetch(CONFIG.trackingApi + '?code=' + encodeURIComponent(code));
