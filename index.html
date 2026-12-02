@@ -232,20 +232,70 @@ ul.checks strong{color:var(--ink);font-weight:600}
 [data-theme="dark"] .guide em{color:#fdba74}
 .guide .notice{margin-top:16px;background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15px}
 
-/* ---------- calculator ---------- */
-.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;padding:0;overflow:hidden}
-.calc-form{padding:30px}
-.calc-out{background:linear-gradient(160deg,var(--deep),var(--deep-2));color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:center}
-.calc-out small{color:rgba(255,255,255,.7)}
-.calc-out .val{font-size:clamp(34px,4vw,46px);font-weight:700;color:#fff;line-height:1.2;margin:8px 0}
-.calc-out .val span{font-size:18px;font-weight:500;color:#fdba74}
-.calc-out p{color:rgba(255,255,255,.6);font-size:13.5px;margin:10px 0 0}
+/* ---------- quote form ---------- */
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:500;font-size:14.5px;margin-bottom:6px}
-.field input,.field textarea{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px;transition:border-color .15s}
+.field label .opt{color:var(--muted);font-weight:400;font-size:13px}
+.field input,.field textarea,.field select{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px;transition:border-color .15s}
 .field textarea{height:auto;padding:12px 14px;resize:vertical}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
-@media (max-width:800px){.calc{grid-template-columns:1fr}}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--brand)}
+.field .hint{font-size:13px;color:var(--muted);margin-top:4px}
+.field .err{font-size:13px;color:#dc2626;margin-top:4px;display:none}
+.field.invalid input,.field.invalid textarea{border-color:#dc2626}
+.field.invalid .err{display:block}
+.quote{display:grid;grid-template-columns:.8fr 1.6fr;gap:0;padding:0;overflow:hidden}
+.q-side{background:linear-gradient(160deg,var(--deep),var(--deep-2));color:#fff;padding:30px}
+.q-side h3{margin:0 0 8px;font-size:20px}
+.q-side p{color:rgba(255,255,255,.72);font-size:14.5px;margin:0 0 22px}
+.q-steps{list-style:none;margin:0;padding:0}
+.q-steps li{display:flex;align-items:center;gap:12px;padding:9px 0;color:rgba(255,255,255,.55);font-size:15px}
+.q-steps li .n{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.q-steps li.on{color:#fff;font-weight:600}
+.q-steps li.on .n{background:var(--brand);border-color:var(--brand)}
+.q-steps li.ok .n{background:rgba(255,255,255,.15);border-color:transparent}
+.q-main{padding:30px;min-height:420px}
+.q-pane{display:none;animation:fadein .3s ease}
+.q-pane.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.q-pane h3{margin:0 0 8px;font-size:20px}
+.q-pane>p{color:var(--muted);margin:0 0 16px}
+.ban-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.ban-list li{background:var(--chip);border-radius:10px;padding:9px 12px;font-size:14.5px;display:flex;gap:8px;align-items:center}
+.ban-list li::before{content:"✕";color:#dc2626;font-weight:700;font-size:12px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice button{height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:.15s}
+.choice button:hover{border-color:var(--brand);background:var(--soft)}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.q-back{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:8px 0}
+.q-back:hover{color:var(--ink)}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;position:relative}
+.item .row-2{margin:0}
+.item .rm{position:absolute;inset-inline-end:10px;top:10px;width:30px;height:30px;border-radius:8px;border:0;background:var(--chip);color:var(--muted);cursor:pointer;font-size:16px}
+.item h5{margin:0 0 10px;font-size:14.5px;color:var(--muted);font-weight:600}
+.add-item{width:100%;height:48px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--brand-600);font:inherit;font-weight:600;cursor:pointer;margin-bottom:16px}
+.add-item:hover{border-color:var(--brand);background:var(--soft)}
+.upl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.upl label.pick{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:1.5px dashed var(--line);color:var(--muted);cursor:pointer;font-size:14.5px;font-weight:500;margin:0}
+.upl label.pick:hover{border-color:var(--brand);color:var(--brand-600)}
+.upl input[type=file]{display:none}
+.thumb{width:60px;height:60px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:2px;inset-inline-end:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:12px;line-height:1;cursor:pointer}
+.checks-row{display:flex;gap:10px;flex-wrap:wrap}
+.checks-row label{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-weight:500;margin:0}
+.checks-row input{width:18px;height:18px;accent-color:var(--brand)}
+.checks-row label:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.q-msg{text-align:center;padding:20px 6px}
+.q-msg .big{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px}
+.q-msg.ok .big{background:#dcfce7;color:#15803d}
+.q-msg.no .big{background:#fef2f2;color:#dc2626}
+.q-msg h3{font-size:22px;margin:0 0 6px}
+.q-msg .qid{display:inline-block;background:var(--soft);color:var(--brand-700);font-weight:700;font-size:22px;padding:8px 20px;border-radius:12px;margin:8px 0 14px;letter-spacing:1px}
+[data-theme="dark"] .q-msg .qid{color:#fdba74}
+.q-msg p{color:var(--muted);max-width:460px;margin:0 auto 10px}
+.q-err{background:#fef2f2;color:#b91c1c;border-radius:12px;padding:12px 14px;margin-top:14px;display:none;font-size:14.5px}
+@media (max-width:860px){.quote{grid-template-columns:1fr}.q-side{padding:22px}.q-side p{margin-bottom:12px}.q-steps{display:flex;gap:6px}.q-steps li span:not(.n){display:none}.q-main{padding:22px 18px}.ban-list{grid-template-columns:1fr}}
+@media (max-width:480px){.choice{grid-template-columns:1fr}}
 
 /* ---------- contact ---------- */
 .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -286,7 +336,7 @@ footer{margin-top:96px;background:var(--deep-2);color:rgba(255,255,255,.7);paddi
       <a href="#how" data-i18n="nav_how">آلية العمل</a>
       <a href="#platforms" data-i18n="nav_platforms">المنصّات</a>
       <a href="#guides" data-i18n="nav_guides">إرشادات الطلب</a>
-      <a href="#calculator" data-i18n="nav_calc">حاسبة السعر</a>
+      <a href="#quote" data-i18n="nav_quote">طلب عرض سعر</a>
       <a href="#track" class="track-link" data-i18n="nav_track">تتبّع الشحنة</a>
       <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
     </nav>
@@ -315,7 +365,7 @@ footer{margin-top:96px;background:var(--deep-2);color:rgba(255,255,255,.7);paddi
       <h1 data-i18n-html="hero_title">بوابة دخولك إلى <span>السوق الصينية</span></h1>
       <p class="lead" data-i18n="hero_desc">نقدّم خدمات استيراد وشحن متكاملة تشمل البحث عن المنتجات، والمقارنة بين المورّدين، والإشراف على عمليات الشراء، والتخليص الجمركي، والشحن من الصين إلى الأردن، وفق حلول مصمّمة بما يتناسب مع احتياجات مشروعك.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact" data-i18n="cta_book">اطلب عرض سعر</a>
+        <a class="btn btn-primary" href="#quote" data-i18n="cta_book">اطلب عرض سعر</a>
         <a class="btn btn-light" href="#track" data-i18n="cta_track">تتبّع شحنتك</a>
       </div>
     </div>
@@ -324,11 +374,11 @@ footer{margin-top:96px;background:var(--deep-2);color:rgba(255,255,255,.7);paddi
       <div class="eta-stack">
         <div class="eta-card">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M12 10v4M12 2v3"/></svg></div>
-          <div><small data-i18n="eta_label">موعد إغلاق أقرب حاوية</small><b class="ltr" id="eta_date"></b></div>
+          <div><small data-i18n="eta_label">الشحن البحري القادم</small><b class="ltr" id="eta_date"></b></div>
         </div>
         <div class="eta-card">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
-          <div><small data-i18n="air_label">موعد إغلاق أقرب شحنة جوية</small><b class="ltr" id="air_date"></b></div>
+          <div><small data-i18n="air_label">الشحن الجوي القادم</small><b class="ltr" id="air_date"></b></div>
         </div>
       </div>
     </div>
@@ -568,23 +618,119 @@ footer{margin-top:96px;background:var(--deep-2);color:rgba(255,255,255,.7);paddi
     </div>
   </section>
 
-  <!-- ================= CALCULATOR ================= -->
-  <section class="block" id="calculator">
+  <!-- ================= QUOTE REQUEST ================= -->
+  <section class="block" id="quote">
     <div class="sec-head reveal">
-      <div class="kicker" data-i18n="calc_kicker">حاسبة السعر</div>
-      <h2 data-i18n="calc_title">احسب التكلفة التقديرية لطلبك</h2>
+      <div class="kicker" data-i18n="q_kicker">طلب عرض سعر</div>
+      <h2 data-i18n="q_title">احصل على عرض سعر مفصّل لطلبك</h2>
+      <p data-i18n="q_desc">أرسل إلينا تفاصيل المنتجات المطلوبة، وسيُعدّ فريقنا عرض سعر شاملاً يصلك عبر واتساب.</p>
     </div>
-    <div class="card calc reveal">
-      <form class="calc-form" id="calcForm">
-        <div class="field"><label for="price" data-i18n="calc_price">سعر المنتج (دولار أمريكي)</label><input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        <div class="field"><label for="internalFee" data-i18n="calc_fee">رسوم النقل الداخلي في الصين (دولار أمريكي)</label><input id="internalFee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        <div class="field"><label for="size" data-i18n="calc_size">حجم الشحنة (متر مكعب)</label><input id="size" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        <button class="btn btn-primary" type="submit" style="width:100%" data-i18n="calc_btn">احسب السعر</button>
-      </form>
-      <div class="calc-out">
-        <small data-i18n="calc_result">السعر النهائي التقديري</small>
-        <div class="val"><bdi id="result">0.00</bdi> <span data-i18n="calc_cur">دينار أردني</span></div>
-        <p data-i18n="calc_note">السعر تقديري ويشمل الشحن والرسوم الجمركية والعمولة، ويُحدَّد السعر النهائي بعد التواصل مع المورّد.</p>
+    <div class="card quote reveal">
+      <aside class="q-side">
+        <h3 data-i18n="q_side_t">أربع خطوات بسيطة</h3>
+        <p data-i18n="q_side_d">لا يستغرق تعبئة الطلب أكثر من دقيقتين.</p>
+        <ol class="q-steps" id="qSteps">
+          <li data-s="1" class="on"><span class="n">1</span><span data-i18n="q_s1">التحقق من المواد</span></li>
+          <li data-s="2"><span class="n">2</span><span data-i18n="q_s2">نوع الطلب</span></li>
+          <li data-s="3"><span class="n">3</span><span data-i18n="q_s3">تفاصيل الطلب</span></li>
+          <li data-s="4"><span class="n">4</span><span data-i18n="q_s4">بيانات التواصل</span></li>
+        </ol>
+      </aside>
+      <div class="q-main">
+        <!-- 1: banned items -->
+        <div class="q-pane on" data-p="1">
+          <h3 data-i18n="q1_t">هل تحتوي شحنتك على أيٍّ من المواد التالية؟</h3>
+          <ul class="ban-list" data-i18n-html="q1_list">
+            <li>ماركات وعلامات تجارية مقلّدة</li><li>سوائل بجميع أنواعها</li>
+            <li>ذهب أو إكسسوارات مطلية بالذهب</li><li>مستحضرات التجميل والعناية بالبشرة</li>
+            <li>العطور</li><li>المواد الغذائية</li>
+            <li>لوازم التدخين</li><li>المواد القابلة للاشتعال</li>
+            <li>أي مواد يُمنع استيرادها إلى الأردن</li>
+          </ul>
+          <div class="choice">
+            <button type="button" data-go="ban-yes" data-i18n="yes">نعم</button>
+            <button type="button" data-go="2" data-i18n="no">لا</button>
+          </div>
+        </div>
+        <!-- banned -->
+        <div class="q-pane" data-p="ban">
+          <div class="q-msg no">
+            <div class="big"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></div>
+            <h3 data-i18n="ban_t">نعتذر، لا يمكننا شحن هذه المواد</h3>
+            <p data-i18n="ban_d">وفقاً لسياسة الشحن لدينا والأنظمة المعمول بها في المملكة الأردنية الهاشمية، لا يمكننا قبول الطلبات التي تتضمن المواد المذكورة. يسعدنا الرد على استفساراتك عبر واتساب.</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+              <a class="btn btn-primary" href="https://wa.me/962782706724" target="_blank" rel="noopener" data-i18n="ban_wa">تواصل معنا عبر واتساب</a>
+              <button type="button" class="btn btn-outline" data-go="1" data-i18n="back">رجوع</button>
+            </div>
+          </div>
+        </div>
+        <!-- 2: car parts? -->
+        <div class="q-pane" data-p="2">
+          <h3 data-i18n="q2_t">هل الطلب خاص بقطع سيارات؟</h3>
+          <p data-i18n="q2_d">نحتاج إلى بيانات السيارة لضمان مطابقة القطع.</p>
+          <div class="choice">
+            <button type="button" data-go="3car" data-i18n="yes">نعم</button>
+            <button type="button" data-go="3gen" data-i18n="no">لا</button>
+          </div>
+          <div class="q-nav"><button type="button" class="q-back" data-go="1" data-i18n="back_arrow">→ رجوع</button></div>
+        </div>
+        <!-- 3 general -->
+        <div class="q-pane" data-p="3gen">
+          <h3 data-i18n="q3g_t">تفاصيل المنتجات</h3>
+          <p data-i18n="q3g_d">أضف رابط المنتج أو صورته مع الكمية المطلوبة. يمكنك إضافة أكثر من منتج.</p>
+          <div id="items"></div>
+          <button type="button" class="add-item" id="addItem" data-i18n="add_item">+ إضافة منتج آخر</button>
+          <div class="field"><label for="g_notes"><span data-i18n="notes_l">ملاحظات إضافية تودّ أن نأخذها بالاعتبار</span> <span class="opt" data-i18n="optional">(اختياري)</span></label><textarea id="g_notes" rows="3"></textarea></div>
+          <div class="q-nav"><button type="button" class="q-back" data-go="2" data-i18n="back_arrow">→ رجوع</button><button type="button" class="btn btn-primary" data-next="3gen" data-i18n="next">التالي</button></div>
+        </div>
+        <!-- 3 car -->
+        <div class="q-pane" data-p="3car">
+          <h3 data-i18n="q3c_t">بيانات السيارة والقطع</h3>
+          <div class="row-2">
+            <div class="field" id="f_vin"><label for="c_vin" data-i18n="vin_l">رقم الشاصي (VIN)</label><input id="c_vin" dir="ltr" maxlength="17" placeholder="JTDBR32E720123456" style="text-transform:uppercase;letter-spacing:1px"><div class="hint" data-i18n="vin_h">17 خانة، تجده في رخصة السيارة</div><div class="err" data-i18n="req">هذا الحقل مطلوب</div></div>
+            <div class="field" id="f_make"><label for="c_make" data-i18n="make_l">نوع السيارة</label><input id="c_make" data-i18n-ph="make_ph" placeholder="مثال: تويوتا كامري"><div class="err" data-i18n="req">هذا الحقل مطلوب</div></div>
+          </div>
+          <div class="row-2">
+            <div class="field" id="f_model"><label for="c_model" data-i18n="model_l">الموديل وسنة الصنع</label><input id="c_model" data-i18n-ph="model_ph" placeholder="مثال: 2019"><div class="err" data-i18n="req">هذا الحقل مطلوب</div></div>
+            <div class="field" id="f_cqty"><label for="c_qty" data-i18n="qty_l">الكمية</label><input id="c_qty" type="number" min="1" inputmode="numeric" placeholder="1"><div class="err" data-i18n="req">هذا الحقل مطلوب</div></div>
+          </div>
+          <div class="field" id="f_parts"><label for="c_parts" data-i18n="parts_l">القطع المطلوبة (الاسم أو الرابط)</label><textarea id="c_parts" rows="3" data-i18n-ph="parts_ph" placeholder="مثال: فلتر زيت، ضوء أمامي يمين"></textarea><div class="err" data-i18n="req">هذا الحقل مطلوب</div></div>
+          <div class="field"><label><span data-i18n="carimg_l">صورة السيارة</span> <span class="opt" data-i18n="optional">(اختياري)</span></label><div class="upl" data-group="car"></div></div>
+          <div class="field"><label><span data-i18n="partimg_l">صور القطع</span> <span class="opt" data-i18n="optional">(اختياري)</span></label><div class="upl" data-group="part"></div></div>
+          <div class="field"><label for="c_notes"><span data-i18n="notes_l">ملاحظات إضافية تودّ أن نأخذها بالاعتبار</span> <span class="opt" data-i18n="optional">(اختياري)</span></label><textarea id="c_notes" rows="3"></textarea></div>
+          <div class="q-nav"><button type="button" class="q-back" data-go="2" data-i18n="back_arrow">→ رجوع</button><button type="button" class="btn btn-primary" data-next="3car" data-i18n="next">التالي</button></div>
+        </div>
+        <!-- 4 contact -->
+        <div class="q-pane" data-p="4">
+          <h3 data-i18n="q4_t">بيانات التواصل</h3>
+          <p data-i18n="q4_d">سنرسل إليك عرض السعر عبر واتساب على الرقم الذي تدخله.</p>
+          <div class="row-2">
+            <div class="field" id="f_name"><label for="q_name" data-i18n="f_name">الاسم الكامل</label><input id="q_name" autocomplete="name"><div class="err" data-i18n="req">هذا الحقل مطلوب</div></div>
+            <div class="field" id="f_phone"><label for="q_phone" data-i18n="f_phone">رقم الواتساب</label><input id="q_phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX"><div class="err" data-i18n="phone_err">يُرجى إدخال رقم واتساب صحيح</div></div>
+          </div>
+          <div class="field"><label for="q_city"><span data-i18n="city_l">المدينة</span> <span class="opt" data-i18n="optional">(اختياري)</span></label>
+            <select id="q_city"><option value="" data-i18n="city_ph">اختر المحافظة</option></select></div>
+          <div class="field"><label><span data-i18n="ship_l">طريقة الشحن المفضّلة</span> <span class="opt" data-i18n="ship_h">(اختياري، ويمكن اختيار الاثنين لمعرفة السعرين)</span></label>
+            <div class="checks-row">
+              <label><input type="checkbox" value="بحري" name="q_ship"> <span data-i18n="ship_sea">🚢 شحن بحري</span></label>
+              <label><input type="checkbox" value="جوي" name="q_ship"> <span data-i18n="ship_air">✈️ شحن جوي</span></label>
+            </div>
+          </div>
+          <div class="q-err" id="qErr"></div>
+          <div class="q-nav"><button type="button" class="q-back" id="back4" data-i18n="back_arrow">→ رجوع</button><button type="button" class="btn btn-primary" id="qSubmit" data-i18n="q_send">إرسال الطلب</button></div>
+        </div>
+        <!-- done -->
+        <div class="q-pane" data-p="done">
+          <div class="q-msg ok">
+            <div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <h3 data-i18n="done_t">تم استلام طلبك بنجاح</h3>
+            <div><span data-i18n="done_id">رقم الطلب:</span></div>
+            <div class="qid ltr" id="qId"></div>
+            <p data-i18n="done_d">شكراً لاختيارك SHE R IN. سيتولى فريقنا مراجعة طلبك والتواصل مع المورّدين المعتمدين، وسنرسل إليك عرض سعر مفصّلاً عبر واتساب فور اكتماله.</p>
+            <p style="font-weight:600;color:var(--ink)" data-i18n="done_keep">يُرجى الاحتفاظ برقم الطلب للمتابعة.</p>
+            <button type="button" class="btn btn-outline" id="qNew" style="margin-top:10px" data-i18n="new_req">تقديم طلب جديد</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -668,7 +814,7 @@ const CONFIG = {
   nextContainer: '',
   // موعد إغلاق أقرب شحنة جوية — كل عدد أيام ثابت بدءاً من تاريخ أول شحنة
   airEvery: 10,
-  airFrom: '2026-12-01',
+  airFrom: '2026-12-10',
   // لتحديد موعد جوي يدوياً اكتبه هنا، واتركه فارغاً '' للحساب التلقائي
   nextAir: '',
   // رابط نظام التتبع (Google Apps Script)
@@ -677,8 +823,6 @@ const CONFIG = {
   // مدة الرحلة البحرية من ميناء غوانزو إلى العقبة (بالأيام)، ومدة الشحن الجوي (بالساعات)
   seaDays: 28,
   airHours: 24,
-  // معادلة حاسبة السعر (نفس القيم السابقة)
-  calc: { exchangeRate: 0.8, customsMultiplier: 1.36, commissionRate: 0.25, shippingPerCbm: 120 }
 };
 
 (function(){
@@ -689,7 +833,7 @@ const CONFIG = {
       hero_tag:'البحث والمقارنة والاختيار بكل سهولة',
       hero_title:'بوابة دخولك إلى <span>السوق الصينية</span>',
       hero_desc:'نقدّم خدمات استيراد وشحن متكاملة تشمل البحث عن المنتجات، والمقارنة بين المورّدين، والإشراف على عمليات الشراء، والتخليص الجمركي، والشحن من الصين إلى الأردن، وفق حلول مصمّمة بما يتناسب مع احتياجات مشروعك.',
-      cta_book:'اطلب عرض سعر', cta_track:'تتبّع شحنتك', eta_label:'موعد إغلاق أقرب حاوية', air_label:'موعد إغلاق أقرب شحنة جوية',
+      cta_book:'اطلب عرض سعر', cta_track:'تتبّع شحنتك', eta_label:'الشحن البحري القادم', air_label:'الشحن الجوي القادم',
       kpi_days:'يوماً مدة الوصول المتوقعة', kpi_platforms:'منصّات صينية نغطيها', kpi_gov_num:'12', kpi_gov:'محافظة نوصل إليها', kpi_track:'تتبّع إلكتروني للشحنات',
       services_kicker:'خدماتنا', services_title:'حلول متكاملة من المورّد حتى باب منشأتك', services_desc:'نتولى جميع مراحل الاستيراد نيابةً عنك، بشفافية كاملة وإجراءات موثّقة.',
       s1_title:'الشحن والتخليص الجمركي',
@@ -730,7 +874,7 @@ const CONFIG = {
       hero_tag:'Search, compare and choose with ease',
       hero_title:'Your gateway into <span>the Chinese market</span>',
       hero_desc:'We provide end-to-end import and shipping services: product sourcing, supplier comparison, purchase supervision, customs clearance and shipping from China to Jordan — with solutions tailored to your business.',
-      cta_book:'Request a quote', cta_track:'Track your shipment', eta_label:'Next container closing date', air_label:'Next air shipment closing date',
+      cta_book:'Request a quote', cta_track:'Track your shipment', eta_label:'Next sea shipment', air_label:'Next air shipment',
       kpi_days:'days expected delivery time', kpi_platforms:'Chinese platforms covered', kpi_gov_num:'12', kpi_gov:'governorates served', kpi_track:'online shipment tracking',
       services_kicker:'Our services', services_title:'Complete solutions from supplier to your door', services_desc:'We handle every stage of importing on your behalf, with full transparency and documented procedures.',
       s1_title:'Shipping & customs clearance',
@@ -771,7 +915,7 @@ const CONFIG = {
       hero_tag:'轻松搜索、比较、选择',
       hero_title:'进入<span>中国市场</span>的门户',
       hero_desc:'我们提供一站式进口与运输服务：产品搜寻、供应商比较、采购监督、清关以及从中国到约旦的运输，并根据您的业务量身定制方案。',
-      cta_book:'获取报价', cta_track:'追踪货物', eta_label:'最近一班集装箱封柜日期', air_label:'最近一批空运截止日期',
+      cta_book:'获取报价', cta_track:'追踪货物', eta_label:'下一批海运', air_label:'下一批空运',
       kpi_days:'天 预计到达时间', kpi_platforms:'覆盖的中国平台', kpi_gov_num:'12', kpi_gov:'覆盖省份', kpi_track:'在线货物追踪',
       services_kicker:'我们的服务', services_title:'从供应商到您门口的完整解决方案', services_desc:'我们代您处理进口的每个环节，全程透明，手续齐全。',
       s1_title:'运输与清关',
@@ -924,6 +1068,8 @@ const CONFIG = {
     $('#langSelect').value = lang;
     $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if(v) el.textContent = v; });
     $$('[data-i18n-html]').forEach(el => { const v = t(el.dataset.i18nHtml); if(v) el.innerHTML = v; });
+    $$('[data-i18n-ph]').forEach(el => { const v = t(el.dataset.i18nPh); if(v) el.placeholder = v; });
+    if(typeof Qf !== 'undefined') Qf.relang();
     $$('.lang-block').forEach(b => b.hidden = b.dataset.lang !== lang);
     document.title = 'SHE R IN | ' + t('brand_sub');
     if(lastTrack) renderTrack(lastTrack);
@@ -941,18 +1087,220 @@ const CONFIG = {
     $$('#orderTabs .tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
   }));
 
-  /* ---------- calculator (same formula) ---------- */
-  $('#calcForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const c = CONFIG.calc;
-    const price = parseFloat($('#price').value) || 0;
-    const fee = parseFloat($('#internalFee').value) || 0;
-    const size = parseFloat($('#size').value) || 0;
-    const withCustoms = (price + fee) * c.exchangeRate * c.customsMultiplier;
-    const base = withCustoms + size * c.shippingPerCbm;
-    const final = base + base * c.commissionRate;
-    $('#result').textContent = final.toFixed(2);
+  /* ---------- quote request form ---------- */
+  Object.assign(TR.ar, {
+    nav_quote:'طلب عرض سعر', q_kicker:'طلب عرض سعر', q_title:'احصل على عرض سعر مفصّل لطلبك', q_desc:'أرسل إلينا تفاصيل المنتجات المطلوبة، وسيُعدّ فريقنا عرض سعر شاملاً يصلك عبر واتساب.',
+    q_side_t:'أربع خطوات بسيطة', q_side_d:'لا يستغرق تعبئة الطلب أكثر من دقيقتين.', q_s1:'التحقق من المواد', q_s2:'نوع الطلب', q_s3:'تفاصيل الطلب', q_s4:'بيانات التواصل',
+    q1_t:'هل تحتوي شحنتك على أيٍّ من المواد التالية؟',
+    q1_list:'<li>ماركات وعلامات تجارية مقلّدة</li><li>سوائل بجميع أنواعها</li><li>ذهب أو إكسسوارات مطلية بالذهب</li><li>مستحضرات التجميل والعناية بالبشرة</li><li>العطور</li><li>المواد الغذائية</li><li>لوازم التدخين</li><li>المواد القابلة للاشتعال</li><li>أي مواد يُمنع استيرادها إلى الأردن</li>',
+    yes:'نعم', no:'لا', back:'رجوع', back_arrow:'→ رجوع', next:'التالي', optional:'(اختياري)', req:'هذا الحقل مطلوب',
+    ban_t:'نعتذر، لا يمكننا شحن هذه المواد', ban_d:'وفقاً لسياسة الشحن لدينا والأنظمة المعمول بها في المملكة الأردنية الهاشمية، لا يمكننا قبول الطلبات التي تتضمن المواد المذكورة. يسعدنا الرد على استفساراتك عبر واتساب.', ban_wa:'تواصل معنا عبر واتساب',
+    q2_t:'هل الطلب خاص بقطع سيارات؟', q2_d:'نحتاج إلى بيانات السيارة لضمان مطابقة القطع.',
+    q3g_t:'تفاصيل المنتجات', q3g_d:'أضف رابط المنتج أو صورته مع الكمية المطلوبة. يمكنك إضافة أكثر من منتج.',
+    item_n:'المنتج', link_l:'رابط المنتج', link_ph:'https://…', img_l:'أو صورة المنتج', pick:'إرفاق صورة', add_item:'+ إضافة منتج آخر',
+    notes_l:'ملاحظات إضافية تودّ أن نأخذها بالاعتبار', items_err:'يُرجى إضافة رابط أو صورة لمنتج واحد على الأقل مع الكمية.',
+    q3c_t:'بيانات السيارة والقطع', vin_l:'رقم الشاصي (VIN)', vin_h:'17 خانة، تجده في رخصة السيارة', make_l:'نوع السيارة', make_ph:'مثال: تويوتا كامري',
+    model_l:'الموديل وسنة الصنع', model_ph:'مثال: 2019', qty_l:'الكمية', parts_l:'القطع المطلوبة (الاسم أو الرابط)', parts_ph:'مثال: فلتر زيت، ضوء أمامي يمين',
+    carimg_l:'صورة السيارة', partimg_l:'صور القطع',
+    q4_t:'بيانات التواصل', q4_d:'سنرسل إليك عرض السعر عبر واتساب على الرقم الذي تدخله.', phone_err:'يُرجى إدخال رقم واتساب صحيح',
+    city_l:'المدينة', city_ph:'اختر المحافظة', ship_l:'طريقة الشحن المفضّلة', ship_h:'(اختياري، ويمكن اختيار الاثنين لمعرفة السعرين)', ship_sea:'🚢 شحن بحري', ship_air:'✈️ شحن جوي',
+    q_send:'إرسال الطلب', sending:'جارٍ الإرسال…', send_err:'تعذّر إرسال الطلب حالياً. يُرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب.', img_max:'الحد الأقصى 12 صورة للطلب الواحد.',
+    done_t:'تم استلام طلبك بنجاح', done_id:'رقم الطلب:', done_d:'شكراً لاختيارك SHE R IN. سيتولى فريقنا مراجعة طلبك والتواصل مع المورّدين المعتمدين، وسنرسل إليك عرض سعر مفصّلاً عبر واتساب فور اكتماله.',
+    done_keep:'يُرجى الاحتفاظ برقم الطلب للمتابعة.', new_req:'تقديم طلب جديد',
+    cities:['عمّان','إربد','الزرقاء','البلقاء','مأدبا','الكرك','الطفيلة','معان','العقبة','جرش','عجلون','المفرق']
   });
+  Object.assign(TR.en, {
+    nav_quote:'Request a quote', q_kicker:'Request a quote', q_title:'Get a detailed quote for your order', q_desc:'Send us the details of the products you need and our team will prepare a comprehensive quote, sent to you on WhatsApp.',
+    q_side_t:'Four simple steps', q_side_d:'Completing the request takes less than two minutes.', q_s1:'Item check', q_s2:'Request type', q_s3:'Order details', q_s4:'Contact details',
+    q1_t:'Does your shipment contain any of the following?',
+    q1_list:'<li>Counterfeit brands and trademarks</li><li>Liquids of any kind</li><li>Gold or gold-plated accessories</li><li>Cosmetics and skincare products</li><li>Perfumes</li><li>Food products</li><li>Smoking accessories</li><li>Flammable materials</li><li>Any items prohibited for import into Jordan</li>',
+    yes:'Yes', no:'No', back:'Back', back_arrow:'← Back', next:'Next', optional:'(optional)', req:'This field is required',
+    ban_t:'Sorry, we cannot ship these items', ban_d:'In line with our shipping policy and the regulations of the Hashemite Kingdom of Jordan, we cannot accept requests that include these items. We are happy to answer any questions on WhatsApp.', ban_wa:'Contact us on WhatsApp',
+    q2_t:'Is your request for car parts?', q2_d:'We need the vehicle details to make sure the parts match.',
+    q3g_t:'Product details', q3g_d:'Add a product link or photo with the quantity. You can add more than one product.',
+    item_n:'Product', link_l:'Product link', link_ph:'https://…', img_l:'or product photo', pick:'Attach photo', add_item:'+ Add another product',
+    notes_l:'Additional notes for us to consider', items_err:'Please add a link or photo for at least one product, with its quantity.',
+    q3c_t:'Vehicle and parts details', vin_l:'Chassis number (VIN)', vin_h:'17 characters, found on the vehicle registration', make_l:'Vehicle make', make_ph:'e.g. Toyota Camry',
+    model_l:'Model year', model_ph:'e.g. 2019', qty_l:'Quantity', parts_l:'Required parts (name or link)', parts_ph:'e.g. oil filter, front right headlight',
+    carimg_l:'Vehicle photo', partimg_l:'Part photos',
+    q4_t:'Contact details', q4_d:'We will send the quote to the WhatsApp number you enter.', phone_err:'Please enter a valid WhatsApp number',
+    city_l:'City', city_ph:'Select governorate', ship_l:'Preferred shipping method', ship_h:'(optional; select both to compare prices)', ship_sea:'🚢 Sea freight', ship_air:'✈️ Air freight',
+    q_send:'Submit request', sending:'Sending…', send_err:'Your request could not be sent right now. Please try again or contact us on WhatsApp.', img_max:'A maximum of 12 photos per request.',
+    done_t:'Your request has been received', done_id:'Request number:', done_d:'Thank you for choosing SHE R IN. Our team will review your request and contact approved suppliers, and we will send you a detailed quote on WhatsApp once it is ready.',
+    done_keep:'Please keep your request number for follow-up.', new_req:'Submit a new request',
+    cities:['Amman','Irbid','Zarqa','Balqa','Madaba','Karak','Tafilah',"Ma'an",'Aqaba','Jerash','Ajloun','Mafraq']
+  });
+  Object.assign(TR.zh, {
+    nav_quote:'获取报价', q_kicker:'获取报价', q_title:'获取您订单的详细报价', q_desc:'请发送所需产品的详情，我们的团队将准备完整报价并通过 WhatsApp 发送给您。',
+    q_side_t:'四个简单步骤', q_side_d:'填写申请不超过两分钟。', q_s1:'物品核查', q_s2:'申请类型', q_s3:'订单详情', q_s4:'联系方式',
+    q1_t:'您的货物是否包含以下任何物品？',
+    q1_list:'<li>仿冒品牌及商标</li><li>各类液体</li><li>黄金或镀金饰品</li><li>化妆品及护肤品</li><li>香水</li><li>食品</li><li>烟草配件</li><li>易燃物品</li><li>任何禁止进口约旦的物品</li>',
+    yes:'是', no:'否', back:'返回', back_arrow:'← 返回', next:'下一步', optional:'（可选）', req:'此项为必填',
+    ban_t:'抱歉，我们无法运输这些物品', ban_d:'根据我们的运输政策及约旦哈希姆王国的相关规定，我们无法接受包含上述物品的申请。如有疑问，欢迎通过 WhatsApp 联系我们。', ban_wa:'通过 WhatsApp 联系我们',
+    q2_t:'您的申请是否为汽车配件？', q2_d:'我们需要车辆信息以确保配件匹配。',
+    q3g_t:'产品详情', q3g_d:'请添加产品链接或照片及数量，可添加多个产品。',
+    item_n:'产品', link_l:'产品链接', link_ph:'https://…', img_l:'或产品照片', pick:'上传照片', add_item:'+ 添加其他产品',
+    notes_l:'需要我们注意的其他事项', items_err:'请至少为一个产品添加链接或照片及数量。',
+    q3c_t:'车辆及配件信息', vin_l:'车架号 (VIN)', vin_h:'17 位，可在行驶证上找到', make_l:'车辆品牌型号', make_ph:'例如：丰田凯美瑞',
+    model_l:'车型年份', model_ph:'例如：2019', qty_l:'数量', parts_l:'所需配件（名称或链接）', parts_ph:'例如：机油滤清器、右前大灯',
+    carimg_l:'车辆照片', partimg_l:'配件照片',
+    q4_t:'联系方式', q4_d:'我们将通过您填写的 WhatsApp 号码发送报价。', phone_err:'请输入有效的 WhatsApp 号码',
+    city_l:'城市', city_ph:'选择省份', ship_l:'首选运输方式', ship_h:'（可选，可同时选择以比较价格）', ship_sea:'🚢 海运', ship_air:'✈️ 空运',
+    q_send:'提交申请', sending:'正在发送…', send_err:'暂时无法提交申请，请重试或通过 WhatsApp 联系我们。', img_max:'每个申请最多 12 张照片。',
+    done_t:'已收到您的申请', done_id:'申请编号：', done_d:'感谢您选择 SHE R IN。我们的团队将审核您的申请并联系认证供应商，报价完成后将通过 WhatsApp 发送给您。',
+    done_keep:'请保留申请编号以便查询。', new_req:'提交新申请',
+    cities:['安曼','伊尔比德','扎尔卡','拜勒加','马达巴','卡拉克','塔菲拉','马安','亚喀巴','杰拉什','阿杰隆','马弗拉格']
+  });
+  const CITIES_AR = TR.ar.cities;
+
+  const Qf = (() => {
+    const root = $('#quote');
+    let flow = 'gen', imgs = [], uid = 0, items = [];
+    const steps = { '1':1, 'ban':1, '2':2, '3gen':3, '3car':3, '4':4, 'done':5 };
+    function show(p){
+      root.querySelectorAll('.q-pane').forEach(x => x.classList.toggle('on', x.dataset.p === p));
+      const n = steps[p] || 1;
+      root.querySelectorAll('#qSteps li').forEach(li => { const s = +li.dataset.s; li.classList.toggle('on', s === n); li.classList.toggle('ok', s < n); });
+      if(p === '3gen' && !items.length) addItem();
+      const top = root.querySelector('.quote').getBoundingClientRect().top;
+      if(top < 0) root.querySelector('.quote').scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    // ----- images -----
+    function compress(file){
+      return new Promise((res, rej) => {
+        const url = URL.createObjectURL(file), im = new Image();
+        im.onload = () => {
+          const max = 1600, k = Math.min(1, max / Math.max(im.width, im.height));
+          const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          res(c.toDataURL('image/jpeg', .82));
+        };
+        im.onerror = () => { URL.revokeObjectURL(url); rej(); };
+        im.src = url;
+      });
+    }
+    function renderUpl(box){
+      const g = box.dataset.group, key = box.dataset.key || '';
+      const mine = imgs.filter(x => x.group === g && x.key === key);
+      box.innerHTML = mine.map(x => `<div class="thumb"><img src="${x.src}" alt=""><button type="button" data-rm="${x.id}" aria-label="remove">×</button></div>`).join('') +
+        `<label class="pick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>${esc(t('pick'))}<input type="file" accept="image/*" multiple></label>`;
+      box.querySelector('input').addEventListener('change', async e => {
+        for(const f of e.target.files){
+          if(imgs.length >= 12){ alert(t('img_max')); break; }
+          if(!f.type.startsWith('image/')) continue;
+          try{ const src = await compress(f); imgs.push({ id: ++uid, group:g, key, src }); }catch(err){}
+        }
+        renderUpl(box);
+      });
+      box.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { imgs = imgs.filter(x => x.id !== +b.dataset.rm); renderUpl(box); }));
+    }
+    // ----- product items -----
+    function addItem(){ items.push({ key:'i' + (++uid), link:'', qty:'' }); renderItems(); }
+    function renderItems(){
+      const wrap = $('#items');
+      wrap.innerHTML = items.map((it, i) => `
+        <div class="item" data-key="${it.key}">
+          <h5>${esc(t('item_n'))} ${i + 1}</h5>
+          ${items.length > 1 ? `<button type="button" class="rm" data-del="${it.key}" aria-label="remove">×</button>` : ''}
+          <div class="row-2">
+            <div class="field"><label>${esc(t('link_l'))}</label><input dir="ltr" data-f="link" value="${esc(it.link)}" placeholder="${esc(t('link_ph'))}"></div>
+            <div class="field"><label>${esc(t('qty_l'))}</label><input type="number" min="1" inputmode="numeric" data-f="qty" value="${esc(it.qty)}" placeholder="1"></div>
+          </div>
+          <div class="field" style="margin:0"><label>${esc(t('img_l'))}</label><div class="upl" data-group="product" data-key="${it.key}"></div></div>
+        </div>`).join('');
+      wrap.querySelectorAll('.item').forEach(el => {
+        const it = items.find(x => x.key === el.dataset.key);
+        el.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener('input', () => { it[inp.dataset.f] = inp.value; }));
+        renderUpl(el.querySelector('.upl'));
+      });
+      wrap.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+        items = items.filter(x => x.key !== b.dataset.del); imgs = imgs.filter(x => x.key !== b.dataset.del); renderItems();
+      }));
+    }
+    // ----- validation -----
+    const need = (fid, ok) => { const f = document.getElementById(fid); if(f) f.classList.toggle('invalid', !ok); return ok; };
+    function paneErr(pane, msg){
+      let e = pane.querySelector('.q-err.pane'); if(!e){ e = document.createElement('div'); e.className = 'q-err pane'; pane.querySelector('.q-nav').before(e); }
+      e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none';
+    }
+    function validGen(){
+      const filled = items.filter(it => it.link.trim() || imgs.some(x => x.key === it.key));
+      const ok = filled.length > 0 && filled.every(it => +it.qty > 0);
+      paneErr(root.querySelector('[data-p="3gen"]'), ok ? '' : t('items_err'));
+      return ok;
+    }
+    function validCar(){
+      const v = id => document.getElementById(id).value.trim();
+      return [need('f_vin', v('c_vin')), need('f_make', v('c_make')), need('f_model', v('c_model')), need('f_cqty', +v('c_qty') > 0), need('f_parts', v('c_parts'))].every(Boolean);
+    }
+    function validContact(){
+      const digits = $('#q_phone').value.replace(/\D/g, '');
+      return [need('f_name', $('#q_name').value.trim()), need('f_phone', digits.length >= 9 && digits.length <= 15)].every(Boolean);
+    }
+    // ----- submit -----
+    async function submit(){
+      if(!validContact()) return;
+      const btn = $('#qSubmit'), err = $('#qErr');
+      err.style.display = 'none'; btn.disabled = true; btn.textContent = t('sending');
+      const payload = {
+        type:'quote', lang, isCar: flow === 'car',
+        name: $('#q_name').value.trim(), phone: $('#q_phone').value.trim(), city: $('#q_city').value,
+        shipping: [...root.querySelectorAll('input[name="q_ship"]:checked')].map(x => x.value),
+        notes: (flow === 'car' ? $('#c_notes') : $('#g_notes')).value.trim(),
+        images: imgs.filter(x => flow === 'car' ? (x.group === 'car' || x.group === 'part') : x.group === 'product' && items.some(it => it.key === x.key))
+                    .map(x => ({ group:x.group, mime:'image/jpeg', data:x.src.split(',')[1] }))
+      };
+      if(flow === 'car') payload.car = { vin:$('#c_vin').value.trim().toUpperCase(), make:$('#c_make').value.trim(), model:$('#c_model').value.trim(), qty:$('#c_qty').value, parts:$('#c_parts').value.trim() };
+      else payload.items = items.filter(it => it.link.trim() || imgs.some(x => x.key === it.key)).map(it => ({ link: it.link.trim(), qty: it.qty }));
+      try{
+        const res = await fetch(CONFIG.trackingApi, { method:'POST', body: JSON.stringify(payload) });
+        const data = await res.json();
+        if(!data.ok) throw new Error();
+        $('#qId').textContent = data.id;
+        show('done');
+      }catch(e){
+        err.textContent = t('send_err'); err.style.display = 'block';
+      }finally{
+        btn.disabled = false; btn.textContent = t('q_send');
+      }
+    }
+    function reset(){
+      flow = 'gen'; imgs = []; items = [];
+      root.querySelectorAll('input:not([type=checkbox]):not([type=file]), textarea, select').forEach(x => x.value = '');
+      root.querySelectorAll('input[type=checkbox]').forEach(x => x.checked = false);
+      root.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
+      root.querySelectorAll('.upl[data-group="car"], .upl[data-group="part"]').forEach(renderUpl);
+      show('1');
+    }
+    function fillCities(){
+      const sel = $('#q_city'), cur = sel.value;
+      sel.innerHTML = `<option value="">${esc(t('city_ph'))}</option>` + t('cities').map((c, i) => `<option value="${esc(CITIES_AR[i])}">${esc(c)}</option>`).join('');
+      sel.value = cur;
+    }
+    // ----- wiring -----
+    root.addEventListener('click', e => {
+      const go = e.target.closest('[data-go]'); const nx = e.target.closest('[data-next]');
+      if(go){
+        const p = go.dataset.go;
+        if(p === 'ban-yes') return show('ban');
+        if(p === '3car') flow = 'car';
+        if(p === '3gen') flow = 'gen';
+        return show(p);
+      }
+      if(nx){
+        if(nx.dataset.next === '3gen' && validGen()) show('4');
+        if(nx.dataset.next === '3car' && validCar()) show('4');
+      }
+    });
+    root.addEventListener('input', e => { const f = e.target.closest('.field.invalid'); if(f) f.classList.remove('invalid'); root.querySelectorAll('.q-err').forEach(x => x.style.display = 'none'); });
+    $('#back4').addEventListener('click', () => show(flow === 'car' ? '3car' : '3gen'));
+    $('#addItem').addEventListener('click', addItem);
+    $('#qSubmit').addEventListener('click', submit);
+    $('#qNew').addEventListener('click', reset);
+    root.querySelectorAll('.upl[data-group="car"], .upl[data-group="part"]').forEach(renderUpl);
+    return { relang(){ fillCities(); renderItems(); root.querySelectorAll('.upl[data-group="car"], .upl[data-group="part"]').forEach(renderUpl); } };
+  })();
 
   /* ---------- contact form → WhatsApp ---------- */
   $('#contactForm').addEventListener('submit', e => {
