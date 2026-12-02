@@ -1536,7 +1536,7 @@ const CONFIG = {
     code = String(code).trim().toUpperCase();
     if(!code) return;
     const btn = $('#trackBtn');
-    btn.disabled = true; btn.textContent = '…';
+    btn.disabled = true; btn.textContent = '    btn.disabled = true; btn.textContent = 'جارٍ البحث…';';
     loadLeaflet().catch(() => {});
     try{
       const res = await fetch(CONFIG.trackingApi + '?code=' + encodeURIComponent(code));
