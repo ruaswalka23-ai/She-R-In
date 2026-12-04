@@ -1238,7 +1238,7 @@ const CONFIG = {
       box.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { imgs = imgs.filter(x => x.id !== +b.dataset.rm); renderUpl(box); }));
     }
     // ----- product items -----
-    function addItem(){ items.push({ key:'i' + (++uid), link:'', qty:'' }); renderItems(); }
+    function addItem(){ items.push({ key:'i' + (++uid), link:'', qty:'1' }); renderItems(); }
     function renderItems(){
       const wrap = $('#items');
       wrap.innerHTML = items.map((it, i) => `
