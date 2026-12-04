@@ -1358,6 +1358,7 @@ const CONFIG = {
     po:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
     wh:'<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8M7 17h10"/>',
     box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    container:'<rect x="2" y="5" width="20" height="14" rx="1"/><path d="M6 8v8M10 8v8M14 8v8M18 8v8"/>',
     ticket:'<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M13 5v2M13 11v2M13 17v2"/>',
     anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 12H2a10 10 0 0 0 20 0h-3M8 11h8"/>',
     takeoff:'<path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18z"/>',
@@ -1370,8 +1371,8 @@ const CONFIG = {
     truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
     home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'
   };
-  const SEA_IC = ['doc','po','wh','box','anchor','ship','port','customs','released','truck','home'];
-  const AIR_IC = ['doc','po','wh','ticket','takeoff','plane','landing','customs','released','truck','home'];
+  const SEA_IC = ['doc','po','box','container','anchor','ship','port','customs','released','truck','home'];
+  const AIR_IC = ['doc','po','box','ticket','takeoff','plane','landing','customs','released','truck','home'];
 
   // المسارات [خط العرض، خط الطول]
   const SEA_ROUTE = [[22.75,113.62],[22.1,113.9],[18.2,113.6],[12.2,110.4],[5.6,106.0],[1.6,104.6],[1.2,103.6],[2.6,101.2],[5.9,97.6],[6.2,90],[5.6,80.6],[8.2,72.0],[12.2,58.0],[12.5,48.0],[12.6,43.4],[15.0,41.9],[20.0,38.8],[24.0,36.6],[27.4,34.55],[28.1,34.6],[28.9,34.78],[29.48,34.97]];
@@ -1391,10 +1392,24 @@ const CONFIG = {
   }
   const AIR_ROUTE = greatCircle(AIR_A, AIR_B);
 
+  // Approximate warehouse area; replace with verified WGS84 coordinates when available.
+  const WAREHOUSE = [23.28,113.30];
+  const AMMAN = [31.95,35.91];
+  const MAP_TR = {
+    ar:{warehouse:'مستودع المنشأ', created:'إنشاء السجل – ليس موقع الشحنة', purchase:'تأكيد الشراء – موقع المورد غير محدد', booked:'حجز الرحلة – الموقع غير مؤكد', hub:'نقطة الوصول المرجعية – موقع التوصيل غير محدد', noDate:'تاريخ المغادرة غير متاح؛ لا يمكن تقدير الحركة', expired:'انتهت المدة المقدرة؛ بانتظار تأكيد الوصول', fallback:'بداية التقدير: أول تحديث في الطريق', progress:'من المسار التقديري', note:'المواقع والمسارات تقديرية.', warehouseNote:'موقع المستودع تقريبي في منطقة لونغوي، غوانزو؛ لم تُتحقق إحداثيات المبنى.'},
+    en:{warehouse:'Origin warehouse', created:'Record created – not cargo location', purchase:'Purchase confirmed – supplier location unknown', booked:'Flight booked – location unconfirmed', hub:'Arrival reference – delivery location unknown', noDate:'Departure date unavailable; movement cannot be estimated', expired:'Estimated duration elapsed; awaiting arrival confirmation', fallback:'Estimate starts at first in-transit update', progress:'of estimated route', note:'Locations and routes are estimates.', warehouseNote:'Warehouse location is approximate in Longgui, Guangzhou; building coordinates are unverified.'},
+    zh:{warehouse:'始发仓', created:'运单已创建 – 非货物位置', purchase:'采购已确认 – 供应商位置未知', booked:'航班已预订 – 位置未确认', hub:'到达参考点 – 配送位置未知', noDate:'缺少出发日期，无法估算移动', expired:'预计时长已过，等待确认到达', fallback:'以首次运输中更新为估算起点', progress:'预计路线进度', note:'位置和路线均为估算。', warehouseNote:'仓库位于广州龙归附近，建筑物坐标未经核实。'}
+  };
+  const mt = key => (MAP_TR[lang] || MAP_TR.ar)[key];
+  function segmentLength(a,b){
+    const rad = Math.PI/180, dlat=(b[0]-a[0])*rad, dlng=(b[1]-a[1])*rad;
+    const h=Math.sin(dlat/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dlng/2)**2;
+    return 2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,h))));
+  }
   // نقطة على المسار عند نسبة p (0..1)
   function along(route, p){
     const seg = []; let total = 0;
-    for(let i=1;i<route.length;i++){ const d=Math.hypot(route[i][0]-route[i-1][0], route[i][1]-route[i-1][1]); seg.push(d); total+=d; }
+    for(let i=1;i<route.length;i++){ const d=segmentLength(route[i-1], route[i]); seg.push(d); total+=d; }
     let target = Math.max(0, Math.min(1, p)) * total;
     for(let i=0;i<seg.length;i++){
       if(target <= seg[i] || i === seg.length-1){
@@ -1408,31 +1423,36 @@ const CONFIG = {
   }
 
   const DAY = 864e5;
-  const toTime = s => { if(!s) return NaN; const d = new Date(String(s).length <= 10 ? s + 'T00:00:00+03:00' : s); return d.getTime(); };
+  const toTime = value => {
+    if(value == null || value === '') return NaN;
+    if(typeof value === 'number' || /^\d{10,13}$/.test(String(value).trim())){
+      const n=Number(value); return Number.isFinite(n) && n>0 ? (n<1e12?n*1000:n) : NaN;
+    }
+    let str=String(value).trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));
+    // Google Sheets local timestamps: 9:02:34 م 2026/12/01 or yyyy/mm/dd hh:mm:ss.
+    let m=str.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(ص|م|AM|PM)\s*(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/i);
+    if(m){ const h=Number(m[1])%12+(/م|pm/i.test(m[4])?12:0); return Date.UTC(+m[5],+m[6]-1,+m[7],h-3,+m[2],+(m[3]||0)); }
+    m=str.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?\s*(ص|م|AM|PM)?)?$/i);
+    if(m){ let h=+(m[4]||0); if(m[8]) h=h%12+(/م|pm/i.test(m[8])?12:0); return Date.UTC(+m[1],+m[2]-1,+m[3],h-3,+(m[5]||0),+(m[6]||0),+((m[7]||'').padEnd(3,'0').slice(0,3)||0)); }
+    return Date.parse(str);
+  };
   const ROAD = [[29.47,34.99],[29.6,35.15],[30.2,35.72],[30.85,36.0],[31.24,36.05],[31.72,35.99],[31.95,35.91]]; // العقبة ← عمّان (الطريق الصحراوي)
-  // تحديد مرحلة الشحنة على الخريطة
-  function computeProgress(s, list, idx, updates){
+  // Only confirmed shipment statuses advance the stage; time estimates never mark arrival.
+  function computeProgress(s, list, idx, updates, now=Date.now()){
     const isAir = s.method === 'جوي';
-    if(idx < DEP) return { phase:'origin', p:0 };
-    if(idx >= ARR){
-      if(isAir) return { phase: idx >= list.length - 1 ? 'delivered' : 'arrived', p:1 };
-      if(idx >= list.length - 1) return { phase:'delivered', p:1, road:1 };
-      if(idx >= list.length - 2) return { phase:'road', p:1, road:.5 };
-      return { phase:'port', p:1 };
-    }
-    const find = st => (updates||[]).slice().reverse().find(u => normStatus(u.status) === st);
-    const depU = find(list[DEP]) || find(list[DEP+1]);
-    let dep = depU ? toTime(depU.ts || depU.date) : NaN;
-    if(isNaN(dep)) dep = Date.now();
-    if(isAir){
-      const total = CONFIG.airHours * 3600e3;
-      const p = (Date.now() - dep) / total;
-      return { phase:'transit', p: Math.max(.03, Math.min(.97, p)), arrive: dep + total };
-    }
-    const total = CONFIG.seaDays;
-    const day = Math.max(0, Math.floor((Date.now() - dep) / DAY)); // يوم بيوم
-    const p = Math.min(day / total, .98);
-    return { phase:'transit', p, day: Math.min(day + 1, total), total, arrive: dep + total * DAY };
+    const base={idx, p:0};
+    if(idx<DEP) return {...base,phase:'origin'};
+    if(idx>=ARR) return {...base,phase:idx===10?'delivered':idx===9?'road':'arrived',p:1};
+    const datesFor=st=>(updates||[]).filter(u=>normStatus(u.status)===st).map(u=>{const ts=toTime(u.ts);return Number.isFinite(ts)?ts:toTime(u.date);}).filter(Number.isFinite).filter(ts=>ts<=now).sort((a,b)=>a-b);
+    const depDates=datesFor(list[DEP]), transitDates=datesFor(list[DEP+1]);
+    const dep=depDates.length?depDates[depDates.length-1]:transitDates[0];
+    if(!Number.isFinite(dep)) return {...base,phase:'unknown'};
+    const duration=isAir?Number(CONFIG.airHours)*3600e3:Number(CONFIG.seaDays)*DAY;
+    if(!(duration>0)) return {...base,phase:'unknown'};
+    const elapsed=Math.max(0,now-dep);
+    const steps=isAir?elapsed:Math.floor(elapsed/DAY)*DAY;
+    const p=Math.max(0,Math.min(.98,steps/duration));
+    return {...base,phase:'transit',p,arrive:dep+duration,day:Math.min(Math.floor(elapsed/DAY)+1,CONFIG.seaDays),total:CONFIG.seaDays,expired:elapsed>=duration,fallback:!depDates.length};
   }
   const normStatus = st => OLD[String(st||'').trim()] || String(st||'').trim();
 
@@ -1450,66 +1470,72 @@ const CONFIG = {
     return leafletP;
   }
 
-  let map = null, anim = null;
+  let map = null, anim = null, mapRevision = 0;
+  function clearTrackMap(){
+    mapRevision++;
+    if(anim !== null){cancelAnimationFrame(anim);anim=null;}
+    if(map){map.remove();map=null;}
+  }
   function drawMap(s, prog){
     const el = document.getElementById('tmap');
     if(!el) return;
+    clearTrackMap();
+    const revision=mapRevision;
     loadLeaflet().then(L => {
-      if(map){ map.remove(); map = null; }
-      if(anim) cancelAnimationFrame(anim);
+      if(revision!==mapRevision || !el.isConnected) return;
       const isAir = s.method === 'جوي';
-      const main = isAir ? AIR_ROUTE : SEA_ROUTE;
-      const route = isAir ? main : main.concat(ROAD.slice(1));
+      const route = isAir ? AIR_ROUTE : SEA_ROUTE;
+      const origin=route[0], dest=route[route.length-1];
+      const idx=prog.idx;
       map = L.map(el, { zoomControl:true, scrollWheelZoom:false, attributionControl:true, dragging:!L.Browser.mobile, tap:false });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 12, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
-      map.fitBounds(L.latLngBounds(route), { padding:[36,36] });
-
-      // المسار: الجزء المتبقي برتقالي متقطع، والجزء المقطوع برتقالي عريض
       const rest = L.polyline(route, { color:'#f97316', weight:5, opacity:.55, dashArray:'2 10', lineCap:'round' }).addTo(map);
-      const doneHalo = L.polyline([route[0]], { color:'#ffffff', weight:10, opacity:.9, lineCap:'round' }).addTo(map);
-      const done = L.polyline([route[0]], { color:'#f97316', weight:6, opacity:1, lineCap:'round' }).addTo(map);
-
+      const doneHalo = L.polyline([origin], { color:'#ffffff', weight:10, opacity:.9, lineCap:'round' }).addTo(map);
+      const done = L.polyline([origin], { color:'#f97316', weight:6, opacity:1, lineCap:'round' }).addTo(map);
       const pinIcon = cls => L.divIcon({ className:'', html:`<div class="pin ${cls}"></div>`, iconSize:[14,14], iconAnchor:[7,7] });
-      const pin = (ll, key, dir, cls) => L.marker(ll, { icon:pinIcon(cls) }).addTo(map).bindTooltip(t(key), { permanent:true, direction:dir, offset:[0, dir === 'top' ? -8 : 8], className:'plabel' });
-      pin(route[0], isAir ? 'o_air' : 'o_sea', 'top', '');
-      if(isAir){ pin(route[route.length-1], 'd_air', 'top', 'dest'); }
-      else { pin(main[main.length-1], 'd_sea', 'bottom', 'dest'); pin(ROAD[ROAD.length-1], 'd_amman', 'top', 'dest'); }
-
-      const icons = { ship: IC.ship, plane: IC.plane, truck: IC.truck };
-      const mk = kind => L.divIcon({ className:'', html:`<div class="vx ${kind}"><div class="ring"></div><div class="core">${SVG(icons[kind], 2)}</div></div>`, iconSize:[46,46], iconAnchor:[23,23] });
-      const startKind = isAir ? 'plane' : 'ship';
-      const endKind = (!isAir && (prog.phase === 'road' || prog.phase === 'delivered')) ? 'truck' : startKind;
-      const veh = L.marker(route[0], { icon:mk(startKind), zIndexOffset:1000 }).addTo(map);
-
-      // النسبة النهائية على المسار الكامل (البحر + الطريق البري)
-      const len = r => r.slice(1).reduce((a,pt,i) => a + Math.hypot(pt[0]-r[i][0], pt[1]-r[i][1]), 0);
-      let target = prog.p;
-      if(!isAir){ const a = len(main), b = len(ROAD); target = (prog.p * a + (prog.road || 0) * b) / (a + b); }
-
-      const rotate = r => {
-        if(!isAir) return;
-        const svg = veh.getElement() && veh.getElement().querySelector('.core svg');
-        if(!svg) return;
-        const pa = map.latLngToLayerPoint(r.a), pb = map.latLngToLayerPoint(r.b);
-        svg.style.transform = `rotate(${Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180/Math.PI + 45}deg)`;
+      const pin = (ll, label, dir, cls) => L.marker(ll, { icon:pinIcon(cls) }).addTo(map).bindTooltip(esc(label), { permanent:true, direction:dir, offset:[0, dir === 'top' ? -8 : 8], className:'plabel' });
+      const mk = kind => L.divIcon({ className:'', html:`<div class="vx ${kind}"><div class="ring"></div><div class="core">${SVG(IC[kind], 2)}</div></div>`, iconSize:[46,46], iconAnchor:[23,23] });
+      let kind,point,label;
+      if(idx===0){kind='doc';point=AMMAN;label=mt('created');}
+      else if(idx===1){kind='po';point=WAREHOUSE;label=mt('purchase');}
+      else if(idx===2){kind='box';point=WAREHOUSE;label=mt('warehouse');}
+      else if(idx===3){kind=isAir?'ticket':'container';point=WAREHOUSE;label=isAir?mt('booked'):mt('warehouse');}
+      else if(idx<ARR){kind=isAir?'plane':'ship';point=origin;label=prog.phase==='unknown'?mt('noDate'):'';}
+      else {kind=(isAir?AIR_IC:SEA_IC)[idx];point=dest;label=idx>=9?mt('hub'):t(isAir?'d_air':'d_sea');}
+      const local=idx>=1&&idx<=3;
+      if(local){
+        map.fitBounds(L.latLngBounds([WAREHOUSE,origin]),{padding:[44,44],maxZoom:10});
+        pin(origin,t(isAir?'o_air':'o_sea'),'bottom','');
+      }else if(idx===0){map.setView(AMMAN,9);}
+      else if(idx>=ARR){map.setView(dest,9);}
+      else{
+        map.fitBounds(L.latLngBounds(route),{padding:[36,36]});
+        pin(origin,t(isAir?'o_air':'o_sea'),'top','');
+        pin(dest,t(isAir?'d_air':'d_sea'),'bottom','dest');
+      }
+      const veh=L.marker(point,{icon:mk(kind),zIndexOffset:1000}).addTo(map);
+      if(label) veh.bindTooltip(esc(label),{permanent:true,direction:'top',offset:[0,-20],className:'plabel'});
+      // Pre-departure and destination-stage icons are stationary; no invented road position.
+      if(idx<DEP || idx>=ARR){
+        if(idx>=ARR){done.setLatLngs(route);doneHalo.setLatLngs(route);rest.setLatLngs([]);}
+        else {rest.setLatLngs([]);done.setLatLngs([]);doneHalo.setLatLngs([]);}
+        return;
+      }
+      const paint=p=>{
+        const r=along(route,p);
+        veh.setLatLng(r.pt);done.setLatLngs(r.done);doneHalo.setLatLngs(r.done);rest.setLatLngs(r.rest);
+        if(isAir){const svg=veh.getElement()&&veh.getElement().querySelector('.core svg');if(svg){const pa=map.latLngToLayerPoint(r.a),pb=map.latLngToLayerPoint(r.b);svg.style.transform=`rotate(${Math.atan2(pb.y-pa.y,pb.x-pa.x)*180/Math.PI+45}deg)`;}}
       };
-      const start = performance.now(), dur = target > 0 ? 2600 : 0;
-      const step = now => {
-        const k = dur ? Math.min(1, (now - start) / dur) : 1;
-        const e = 1 - Math.pow(1 - k, 3);
-        const r = along(route, target * e);
-        veh.setLatLng(r.pt); done.setLatLngs(r.done); doneHalo.setLatLngs(r.done); rest.setLatLngs(r.rest); rotate(r);
-        if(k < 1) anim = requestAnimationFrame(step);
-        else if(endKind !== startKind) veh.setIcon(mk(endKind));
-      };
-      anim = requestAnimationFrame(step);
-    }).catch(() => { const w = el.closest('.map-wrap'); if(w) w.remove(); });
+      // Show estimated current position immediately; daily movement is derived from time, not GPS.
+      paint(prog.p);
+    }).catch(() => { if(revision===mapRevision){const w=el.closest('.map-wrap');if(w)w.remove();} });
   }
 
   function renderTrack(data){
     if(!data) return;
+    clearTrackMap();
     if(!data.ok){
       panel.innerHTML = `<div class="t-err">${esc(data.netErr ? t('t_neterr') : t('t_notfound'))}</div>`;
       return;
@@ -1533,9 +1559,13 @@ const CONFIG = {
       left = diff >= DAY ? `<div class="t-left">${esc(t('t_days'))} <b class="ltr">${Math.ceil(diff / DAY)}</b></div>` : (diff > 0 ? `<div class="t-left">${esc(t('t_today'))}</div>` : '');
     }
     let badge = '';
-    if(prog.phase === 'transit' && !isAir) badge = `<div class="map-prog">${esc(t('t_day'))} <b class="ltr">${prog.day} / ${prog.total}</b>${esc(t('t_atsea'))}</div>`;
-    else if(prog.phase === 'transit') badge = `<div class="map-prog"><b class="ltr">${Math.round(prog.p*100)}%</b>${esc(t('t_progress'))}</div>`;
-    else if(prog.phase === 'port') badge = `<div class="map-prog"><b>${esc(t('t_inport'))}</b></div>`;
+    if(prog.phase === 'unknown') badge = `<div class="map-prog">${esc(mt('noDate'))}</div>`;
+    else if(prog.phase === 'transit'){
+      const progress = `<b class="ltr">${Math.floor(prog.p*100)}%</b>${esc(mt('progress'))}`;
+      const day = !isAir ? `<br>${esc(t('t_day'))} <span class="ltr">${prog.day} / ${prog.total}</span>` : '';
+      const extra = prog.expired ? `<br>${esc(mt('expired'))}` : prog.fallback ? `<br>${esc(mt('fallback'))}` : '';
+      badge = `<div class="map-prog" style="max-width:68%">${progress}${day}${extra}</div>`;
+    }
 
     const info = [[t('t_desc'), s.description], [t('t_method'), trStatus(s.method)], [t('t_cartons'), s.cartons],
                   [t('t_cbm'), s.cbm ? s.cbm + ' CBM' : ''], [isAir ? t('t_flight') : t('t_container'), s.container],
@@ -1553,7 +1583,7 @@ const CONFIG = {
       <div class="map-wrap">
         <div id="tmap"></div>
         ${badge}
-        <div class="map-note">${esc(t('map_note'))}</div>
+        <div class="map-note">${esc(mt('note'))}</div>
       </div>
       <div class="t-body">
         <div>
@@ -1578,6 +1608,7 @@ const CONFIG = {
     code = String(code).trim().toUpperCase();
     if(!code) return;
     const btn = $('#trackBtn');
+    clearTrackMap();
     btn.disabled = true; btn.textContent = t('t_loading');
     panel.innerHTML = `<div class="t-loading"><span class="spin"></span><div>${esc(t('t_loading_d'))}</div></div>`;
     loadLeaflet().catch(() => {});
