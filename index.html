@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://she-r-in.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    SHE R IN — design system (نفس هوية رحلة الشحنة)
@@ -477,6 +477,106 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
 }
 @media (prefers-reduced-motion:reduce){.sri-next svg{animation:none}}
 </style>
+<style id="v2">
+/* ===== v2 — SHE.R.IN design, Dec 2026 (overrides only; #track is left as it was) ===== */
+:root{--mont:'Montserrat','IBM Plex Sans Arabic',system-ui,sans-serif}
+/* hero: ribbed deep green + the container-gate illustration */
+.hero{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),radial-gradient(900px 420px at 85% 35%,rgba(249,115,22,.14),transparent 62%),var(--deep);padding:84px 0 150px}
+.hero::before,.hero::after{display:none}
+.hero-media{padding-bottom:0}
+.hero-media img{aspect-ratio:auto;height:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.hero .eta-stack{position:static;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .eta-card{flex:0 1 auto;padding:10px 18px 10px 14px;overflow:visible}
+.hero .eta-card::before{display:none}
+.hero .eta-card::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--deep);flex:none;margin-inline-start:auto}
+/* key figures */
+.stats{margin-top:-96px;border-radius:22px;box-shadow:0 34px 70px -30px rgba(23,48,45,.45)}
+.stats::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(90deg,#e8650f 0 3px,var(--brand) 3px 14px);z-index:1}
+.stat{padding:36px 26px 26px;text-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.stat::before{display:none}
+.stat .ico{width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--brand-700);display:grid;place-items:center;font-style:normal}
+.stat b{font-family:var(--mont);font-size:40px;font-weight:800;line-height:1.1;color:var(--deep)}
+[data-theme="dark"] .stat b{color:var(--ink)}
+.stat span{font-size:15px}
+/* section labels as container plates */
+.block:not(#track) .sec-head .kicker{background:var(--deep);color:#fff;border-radius:8px;padding:5px 12px 5px 5px;font-weight:700;font-size:13.5px}
+.block:not(#track) .sec-head .kicker::before{content:"SRNU " counter(sec,decimal-leading-zero);background:var(--brand);color:#1b120b;border-radius:5px;height:auto;min-width:0;padding:3px 7px;font-family:var(--mont);font-weight:800}
+[data-theme="dark"] .block:not(#track) .sec-head .kicker{background:#24413d;color:#fff}
+/* services: each card is a container side */
+#services .service{--c:#1f5f9e;padding-top:126px}
+#services .service:nth-child(2){--c:#b4400f}
+#services .service:nth-child(3){--c:#1d6e4f}
+#services .service::before{height:96px;background:linear-gradient(#0006,#0006) 6px 6px/12px 9px no-repeat,linear-gradient(#0006,#0006) calc(100% - 6px) 6px/12px 9px no-repeat,repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 15px),var(--c)}
+#services .service .ico{position:absolute;top:21px;inset-inline-start:24px;width:54px;height:54px;margin:0;border-radius:14px;background:#fff;color:var(--c);z-index:1}
+#services .service::after{content:"SRNU 100101 7";position:absolute;top:36px;inset-inline-end:24px;color:#fff;font-family:var(--mont);font-weight:800;font-size:15px;letter-spacing:.08em}
+#services .service:nth-child(2)::after{content:"SRNU 100102 2"}
+#services .service:nth-child(3)::after{content:"SRNU 100103 8"}
+/* how it works: full-width deep green band, steps on a dashed route */
+#how{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);color:#fff;padding:90px 0;margin-top:110px}
+#how .sec-head h2,#how .step h4{color:#fff}
+#how .sec-head .kicker{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#how .steps::before{display:none}
+#how .steps .step{text-align:start;padding:0;padding-inline-end:22px}
+#how .step .n{margin:0 0 18px;background:#f5f3ee;color:var(--deep);box-shadow:0 0 0 7px rgba(249,115,22,.22);font-family:var(--mont);font-weight:800;font-size:20px}
+#how .step:last-child .n{background:var(--brand);color:#1b120b}
+#how .step:last-child .n::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brand);animation:v2ping 1.8s ease-out infinite}
+#how .step:not(:last-child)::after{content:"";position:absolute;top:27px;inset-inline-start:74px;inset-inline-end:-12px;border-top:3px dashed var(--brand)}
+#how .step p{color:rgba(255,255,255,.74);max-width:none;margin:0}
+[data-theme="dark"] #how .step .n{background:#f5f3ee}
+[data-theme="dark"] #how .step:last-child .n{background:var(--brand)}
+@keyframes v2ping{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+/* local platforms: stamped labels */
+.local-chips .chip{background:transparent;border:2px solid var(--brand-700);color:var(--brand-700);border-radius:12px;padding:8px 16px;font-family:var(--mont);font-weight:800;transform:rotate(-3deg)}
+.local-chips .chip:nth-child(2){border-color:var(--deep);color:var(--deep);transform:rotate(2deg)}
+[data-theme="dark"] .local-chips .chip:nth-child(2){border-color:#9fb3ae;color:#d5e3e0}
+[data-theme="dark"] .local-chips .chip{color:#fdba74;border-color:#fdba74}
+/* guides: two columns, prohibited items stand out */
+#tab-alibaba ol{display:flex;flex-wrap:wrap;gap:16px 32px}
+#tab-alibaba ol li{flex:1 1 400px;margin:0}
+#tab-alibaba ol li:nth-child(5){flex-basis:100%;background:#fff4ec;border:1px solid #f8c9a6;border-radius:14px;padding:14px 16px;padding-inline-start:60px;color:#6b2a0e}
+#tab-alibaba ol li:nth-child(5)::before{content:"!";background:var(--brand-700);color:#fff;inset-inline-start:16px;top:14px}
+[data-theme="dark"] #tab-alibaba ol li:nth-child(5){background:#3a2414;border-color:#7a3d17;color:#fcd9bd}
+.guide ol li::before{background:var(--deep);color:#fff;font-family:var(--mont)}
+[data-theme="dark"] .guide ol li::before{background:#2d4a46;color:#fff}
+/* specialised services: a stack of containers */
+#specialized-services .grid-3{gap:12px}
+#specialized-services .card{--c:#1f5f9e;position:relative;border:0;border-radius:10px;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.17) 0 3px,transparent 3px 15px),var(--c);box-shadow:none;padding:22px 24px;min-height:150px}
+#specialized-services .card:nth-child(2){--c:#b4400f}
+#specialized-services .card:nth-child(3){--c:#17302d}
+#specialized-services .card:nth-child(4){--c:#1d6e4f}
+#specialized-services .card:nth-child(5){--c:#a8322a}
+#specialized-services .card:nth-child(6){--c:#4e5d63}
+#specialized-services .card .ico{background:rgba(255,255,255,.14);color:#fff}
+#specialized-services .card h3{color:#fff}
+#specialized-services .card>span{color:#ffe2c9!important}
+#specialized-services .card::after{content:"SRNU 0701";position:absolute;top:22px;inset-inline-end:22px;font-family:var(--mont);font-weight:800;font-size:11.5px;letter-spacing:.16em;opacity:.85}
+#specialized-services .card:nth-child(2)::after{content:"SRNU 0702"}
+#specialized-services .card:nth-child(3)::after{content:"SRNU 0703"}
+#specialized-services .card:nth-child(4)::after{content:"SRNU 0704"}
+#specialized-services .card:nth-child(5)::after{content:"SRNU 0705"}
+#specialized-services .card:nth-child(6)::after{content:"SRNU 0706"}
+#specialized-services .card:hover{border-color:transparent;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+/* quote: a shipping ticket with a tear line (two-column layout only) */
+@media (min-width:861px){
+  .quote{position:relative}
+  .q-main{position:relative;border-inline-start:3px dashed var(--line)}
+  .q-main::before,.q-main::after{content:"";position:absolute;inset-inline-start:-17px;width:30px;height:30px;border-radius:50%;background:var(--bg)}
+  .q-main::before{top:-16px}.q-main::after{bottom:-16px}
+}
+@media (max-width:900px){
+  .hero{padding:56px 0 130px}
+  #how .steps::before{display:block;border-color:rgba(249,115,22,.75)}
+  .hero .eta-card{flex:1 1 100%}
+  #how .step:not(:last-child)::after{display:none}
+  #how .step .n{margin:0}
+  #how .steps .step{padding:0}
+}
+@media (max-width:800px){
+  .stat{padding:30px 16px 20px}
+  .stat b{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){#how .step:last-child .n::before{animation:none}}
+</style>
 </head>
 <body>
 
@@ -578,9 +678,6 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
         <a class="btn btn-primary" href="#quote" data-i18n="cta_book">اطلب عرض سعر</a>
         <a class="btn btn-light" href="#track" data-i18n="cta_track">تتبّع شحنتك</a>
       </div>
-    </div>
-    <div class="hero-media">
-      <img src="cover.jpg" alt="" loading="eager">
       <div class="eta-stack">
         <div class="eta-card">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M12 10v4M12 2v3"/></svg></div>
@@ -592,16 +689,19 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
         </div>
       </div>
     </div>
+    <div class="hero-media">
+      <img src="hero-gate.png?v=1" alt="بوابة من حاويات الشحن عليها شعار SHE.R.IN، بين البحر والسفينة والطريق إلى نقطة التسليم" width="2215" height="1237" loading="eager">
+    </div>
   </div>
 </section>
 
 <!-- stats -->
 <div class="container">
   <div class="stats">
-    <div class="stat"><b class="ltr">45–60</b><span data-i18n="kpi_days">يوماً مدة الوصول المتوقعة</span></div>
-    <div class="stat"><b>+6</b><span data-i18n="kpi_platforms">منصّات صينية نغطيها</span></div>
-    <div class="stat"><b data-i18n="kpi_gov_num">12</b><span data-i18n="kpi_gov">محافظة نوصل إليها</span></div>
-    <div class="stat"><b class="ltr">24/7</b><span data-i18n="kpi_track">تتبّع إلكتروني للشحنات</span></div>
+    <div class="stat"><i class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b class="ltr">45–60</b><span data-i18n="kpi_days">يوماً مدة الوصول المتوقعة</span></div>
+    <div class="stat"><i class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></i><b>+6</b><span data-i18n="kpi_platforms">منصّات صينية نغطيها</span></div>
+    <div class="stat"><i class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><b data-i18n="kpi_gov_num">12</b><span data-i18n="kpi_gov">محافظة نوصل إليها</span></div>
+    <div class="stat"><i class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></i><b class="ltr">24/7</b><span data-i18n="kpi_track">تتبّع إلكتروني للشحنات</span></div>
   </div>
 </div>
 
