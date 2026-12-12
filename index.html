@@ -571,6 +571,10 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
   .stat b{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){#how .step:last-child .n::before{animation:none}}
+/* journey: last scene shows "scroll down" towards the homepage on every device */
+.sri-next.sri-end .sri-t-touch{display:none}
+.sri-next.sri-end .sri-t-mouse{display:inline}
+.sri-next.sri-end i{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -2598,12 +2602,19 @@ const CONFIG = {
   /* ---------- buttons: "اسحب/التالي" + تخطّي ---------- */
   function ui(t) {
     var st = stuck(), idle = !tween && !touching && performance.now() - lastMove > 650;
-    nextBtn.classList.toggle('sri-on', st && idle && t < REST[REST.length - 2] + 0.6);
+    nextBtn.classList.toggle('sri-on', st && idle);
+    nextBtn.classList.toggle('sri-end', t >= REST[REST.length - 2] + 0.6);   // آخر مشهد: «مرّر للأسفل» نحو الصفحة الرئيسية
     skipBtn.classList.toggle('sri-on', st && t < TOTAL - 0.3);
   }
   nextBtn.addEventListener('click', function () {
     var t = progress() * TOTAL, i;
     for (i = 0; i < REST.length; i++) if (REST[i] > t + 0.05) break;
+    if (i >= REST.length) {   // بعد آخر مشهد: انزل للصفحة الرئيسية
+      endTween();
+      var r = root.getBoundingClientRect();
+      window.scrollTo({ top: r.bottom + window.pageYOffset - OFF, behavior: 'smooth' });
+      return;
+    }
     goTo(i);
   });
   skipBtn.addEventListener('click', function () {
