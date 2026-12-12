@@ -38,6 +38,7 @@ img{max-width:100%;display:block}
 ::selection{background:var(--brand);color:#fff}
 .container{max-width:1200px;margin-inline:auto;padding-inline:22px}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#eta_date,#air_date{white-space:nowrap}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s;white-space:nowrap}
@@ -56,7 +57,7 @@ img{max-width:100%;display:block}
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:.06em}
-.brand img{height:38px;width:auto;border-radius:0;object-fit:contain;background:none;border:0}
+.brand img{height:42px;width:auto;border-radius:0;object-fit:contain;background:none;border:0}
 header .brand small{display:none}
 .brand img.logo-dark{display:none}
 [data-theme="dark"] header .brand img.logo-light{display:none}
@@ -255,7 +256,7 @@ ul.checks strong{color:var(--ink);font-weight:600}
   .t-hero{padding:18px}.t-body>div{padding:18px}
   .t-hero .right{text-align:start}
 }
-@media (max-width:420px){.brand{white-space:nowrap;font-size:17px}.brand small{display:none}.brand img{height:30px;width:auto}}
+@media (max-width:420px){.brand{white-space:nowrap;font-size:17px}.brand small{display:none}.brand img{height:32px;width:auto}}
 
 /* ---------- platforms ---------- */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
@@ -483,7 +484,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
 <header>
   <div class="container nav">
     <a class="brand" href="#top">
-      <img class="logo-light" src="logo.png?v=2" alt="SHE R IN" width="209" height="38"><img class="logo-dark" src="logo-white.png?v=2" alt="" aria-hidden="true" width="209" height="38">
+      <img class="logo-light" src="logo.png?v=3" alt="SHE R IN" width="210" height="42"><img class="logo-dark" src="logo-white.png?v=3" alt="" aria-hidden="true" width="210" height="42">
       <span><small data-i18n="brand_sub">بوابتك إلى السوق الصينية</small></span>
     </a>
     <nav class="menu" id="menu">
@@ -526,7 +527,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
     <div class="sri-caps">
       <div class="sri-cap sri-intro">
         <span class="sri-kicker" data-i18n="j_k0">SHE R IN · رحلة شحنتك</span>
-        <h2 class="sri-title" data-i18n-html="j_t0">من مصانع الصين<br>إلى باب بيتك</h2>
+        <h2 class="sri-title" data-i18n-html="j_t0">من مصانع الصين<br>إلى باب منشأتك</h2>
         <p class="sri-body" data-i18n="j_d0">تابع رحلة بضاعتك خطوة بخطوة</p>
       </div>
       <div class="sri-cap">
@@ -551,7 +552,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
       </div>
       <div class="sri-cap sri-light">
         <span class="sri-kicker"><b>05</b><span data-i18n="j_k5">الأردن · 12 محافظة</span></span>
-        <h3 class="sri-title" data-i18n="j_t5">وصلت إلى باب بيتك</h3>
+        <h3 class="sri-title" data-i18n="j_t5">وصلت إلى باب منشأتك</h3>
         <p class="sri-body" data-i18n="j_d5">تخليص جمركي كامل وتوصيل إلى جميع محافظات المملكة.</p>
         <div class="sri-ctas">
           <a class="btn btn-primary" href="#quote" data-i18n="cta_book">اطلب عرض سعر</a>
@@ -1028,7 +1029,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
   <div class="container">
     <div class="foot">
       <a class="brand" href="#top">
-        <img src="logo-white.png?v=2" alt="SHE R IN" width="209" height="38">
+        <img src="logo-white.png?v=3" alt="SHE R IN" width="210" height="42">
         <span><small data-i18n="brand_sub">بوابتك إلى السوق الصينية</small></span>
       </a>
       <div class="social">
@@ -1294,8 +1295,26 @@ const CONFIG = {
     const z = n => String(n).padStart(2,'0');
     return `${z(d.getUTCDate())}-${z(d.getUTCMonth()+1)}-${d.getUTCFullYear()}`;
   }
-  $('#eta_date').textContent = nextDate(CONFIG.nextContainer, CONFIG.containerDays, CONFIG.containerEvery, CONFIG.containerFrom);
-  $('#air_date').textContent = nextDate(CONFIG.nextAir, null, CONFIG.airEvery, CONFIG.airFrom);
+  const SHIP_DATES = {
+    eta: nextDate(CONFIG.nextContainer, CONFIG.containerDays, CONFIG.containerEvery, CONFIG.containerFrom),
+    air: nextDate(CONFIG.nextAir, null, CONFIG.airEvery, CONFIG.airFrom)
+  };
+  // يعرض موعد الشحن مثل «15 ديسمبر» حسب لغة الموقع
+  function fmtShipDate(v){
+    const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(v || '');
+    if(!m) return v || '';
+    const d = new Date(Date.UTC(+m[3], +m[2] - 1, +m[1]));
+    const loc = lang === 'ar' ? 'ar-u-nu-latn' : (lang === 'zh' ? 'zh-CN' : 'en-GB');
+    return new Intl.DateTimeFormat(loc, {day:'numeric', month:'long', timeZone:'UTC'}).format(d);
+  }
+  function renderShipDates(){
+    [['#eta_date', SHIP_DATES.eta], ['#air_date', SHIP_DATES.air]].forEach(([sel, v]) => {
+      const el = $(sel); if(!el) return;
+      el.textContent = fmtShipDate(v);
+      el.classList.toggle('ltr', lang !== 'ar');
+    });
+  }
+  renderShipDates();
 
   let lastTrack = null;
   const panel = document.querySelector('#trackPanel');
@@ -1324,6 +1343,7 @@ const CONFIG = {
     $$('.lang-block').forEach(b => b.hidden = b.dataset.lang !== lang);
     document.title = 'SHE R IN | ' + t('brand_sub');
     if(lastTrack) renderTrack(lastTrack);
+    renderShipDates();
   }
   $('#langSelect').addEventListener('change', e => setLang(e.target.value));
 
@@ -1841,12 +1861,12 @@ const CONFIG = {
 
   /* ---------- journey (رحلة الشحنة) ---------- */
   Object.assign(TR.ar, {
-    j_k0:'SHE R IN · رحلة شحنتك', j_t0:'من مصانع الصين<br>إلى باب بيتك', j_d0:'تابع رحلة بضاعتك خطوة بخطوة',
+    j_k0:'SHE R IN · رحلة شحنتك', j_t0:'من مصانع الصين<br>إلى باب منشأتك', j_d0:'تابع رحلة بضاعتك خطوة بخطوة',
     j_k1:'الصين · التحميل', j_t1:'نحمّل بضاعتك بعناية', j_d1:'نقارن الموردين، نشرف على الشراء، ونفحص البضاعة قبل إغلاق الحاوية.',
     j_k2:'على الطريق', j_t2:'من المستودع إلى الميناء', j_d2:'شحنتك تحت المتابعة في كل خطوة، مع تتبّع إلكتروني على مدار الساعة.',
     j_k3:'شحن بحري', j_t3:'البحر للكميات الكبيرة', j_d3:'الخيار الأوفر للحاويات والبضائع الثقيلة، بوصول متوقع خلال <span class="ltr">45–60</span> يومًا.',
     j_k4:'شحن جوي', j_t4:'الجو للطلبات المستعجلة', j_d4:'الطريق الأسرع للعينات والبضائع الخفيفة.',
-    j_k5:'الأردن · 12 محافظة', j_t5:'وصلت إلى باب بيتك', j_d5:'تخليص جمركي كامل وتوصيل إلى جميع محافظات المملكة.',
+    j_k5:'الأردن · 12 محافظة', j_t5:'وصلت إلى باب منشأتك', j_d5:'تخليص جمركي كامل وتوصيل إلى جميع محافظات المملكة.',
     j_swipe:'اسحب للأعلى', j_scroll:'مرّر للأسفل', j_skip:'تخطّي'
   });
   Object.assign(TR.en, {
@@ -1924,14 +1944,14 @@ const CONFIG = {
       '<rect width="220" height="7" fill="#000" fill-opacity=".16"/><rect y="85" width="220" height="7" fill="#000" fill-opacity=".24"/>' +
       '<rect width="8" height="92" fill="#000" fill-opacity=".18"/><rect x="212" width="8" height="92" fill="#000" fill-opacity=".18"/>' +
       '<g fill="#000" fill-opacity=".38"><rect width="10" height="9"/><rect x="210" width="10" height="9"/><rect y="83" width="10" height="9"/><rect x="210" y="83" width="10" height="9"/></g>';
-    if (brand) s += '<text x="110" y="55" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" letter-spacing="3">SHE R IN</text><rect x="78" y="63" width="64" height="4" rx="2" fill="' + ACC + '"/>';
+    if (brand) s += '<image href="logo-white.png?v=3" x="30" y="31.5" width="160" height="29" preserveAspectRatio="xMidYMid meet"/>';
     return s;
   }
   function ctrTop(color, brand) {
     var s = '<rect x="-45" y="-18" width="90" height="36" rx="1.5" fill="' + color + '"/>' +
       '<rect x="-42" y="-16" width="84" height="32" fill="url(#sri-rib)"/>' +
       '<rect x="-45" y="-18" width="90" height="36" rx="1.5" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>';
-    if (brand) s += '<text transform="rotate(180)" y="4.4" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff" letter-spacing="1">SHE R IN</text>';
+    if (brand) s += '<image transform="rotate(180)" href="logo-white.png?v=3" x="-37" y="-6.7" width="74" height="13.4" preserveAspectRatio="xMidYMid meet"/>';
     return s;
   }
   function wheel(cx) {
@@ -1982,7 +2002,7 @@ const CONFIG = {
     for (var x = 48, k = 0; x <= 984; x += 24, k++) z += 'L' + x + ' ' + (k % 2 ? 230 : 214);
     t += '<path d="' + z + '" fill="none" stroke="' + CREAM + '" stroke-opacity=".35" stroke-width="2"/>';
     t += '<g fill="' + CREAM + '" fill-opacity=".85"><rect x="180" y="181" width="20" height="10" rx="2"/><rect x="206" y="181" width="20" height="10" rx="2"/></g>';
-    t += '<text x="279" y="195" text-anchor="middle" font-size="15" font-weight="900" fill="' + ACC + '" letter-spacing="1.2">SHE R IN</text>';
+    t += '<image href="logo-white.png?v=3" x="232" y="181.5" width="86" height="15.6" preserveAspectRatio="xMidYMid meet"/>';
     t += '<circle cx="986" cy="206" r="5" fill="' + ACC + '"/><circle cx="240" cy="70" r="7" fill="' + ACC + '"/>';
     t += '<g fill="#2a2f30"><circle cx="132" cy="597" r="5.5"/><circle cx="168" cy="597" r="5.5"/><circle cx="312" cy="597" r="5.5"/><circle cx="348" cy="597" r="5.5"/></g>';
     return t;
@@ -2138,7 +2158,7 @@ const CONFIG = {
     t += '<path d="M24-10L42-22L72-22L70-10Z" fill="#1d3340"/>';
     t += '<rect x="104" y="-26" width="18" height="34" rx="4" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1.5"/>';
     t += '<rect x="356" y="-28" width="64" height="40" rx="4" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="1.5"/>';
-    t += '<text x="250" y="-5" text-anchor="middle" font-size="25" font-weight="900" fill="' + INK + '" letter-spacing="3">SHE R IN</text>';
+    t += '<image href="logo.png?v=3" x="172" y="-28.5" width="156" height="28.3" preserveAspectRatio="xMidYMid meet"/>';
     t += '<path d="M214 12L332 12L436 66L404 70Z" fill="#d8d2c6" stroke="#000" stroke-opacity=".12"/>';
     t += '<rect x="238" y="14" width="48" height="14" fill="#d8d2c6"/>';
     t += '<rect x="216" y="24" width="92" height="32" rx="15" fill="#f3f0e9" stroke="#000" stroke-opacity=".18"/>';
