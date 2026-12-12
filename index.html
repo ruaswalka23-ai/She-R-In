@@ -571,6 +571,23 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
   .stat b{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){#how .step:last-child .n::before{animation:none}}
+/* tracking box: orange container (look only; tracking markup and script unchanged) */
+#track .track-wrap .sec-head .kicker{background:var(--deep);color:#fff;border-radius:8px;padding:5px 12px 5px 5px;font-weight:700;font-size:13.5px}
+#track .track-wrap .sec-head .kicker::before{content:"SRNU " counter(sec,decimal-leading-zero);background:var(--brand);color:#1b120b;border-radius:5px;height:auto;min-width:0;padding:3px 7px;font-family:var(--mont);font-weight:800}
+#track .track-wrap::before{display:none}
+
+#track .track-wrap{--cast:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3));background:var(--cast) 14px 14px/20px 13px no-repeat,var(--cast) calc(100% - 14px) 14px/20px 13px no-repeat,var(--cast) 14px calc(100% - 14px)/20px 13px no-repeat,var(--cast) calc(100% - 14px) calc(100% - 14px)/20px 13px no-repeat,repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 4px,transparent 4px 24px),linear-gradient(160deg,#fb7f24,#ea580c);border-radius:16px;box-shadow:0 30px 60px -32px rgba(0,0,0,.45)}
+#track .track-wrap .sec-head h2{color:#fff}
+#track .track-wrap .sec-head p{color:rgba(255,255,255,.9)}
+#track .track-form{background:#fff;border:0;box-shadow:0 16px 30px -16px rgba(0,0,0,.4)}
+#track .track-form:focus-within{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+#track .track-form input{color:var(--deep);font-weight:600}
+#track .track-form input::placeholder{color:#9aa4a2;font-weight:400}
+[data-theme="dark"] #track .track-form,[data-theme="dark"] #track .track-form:focus-within{background:#132624}
+[data-theme="dark"] #track .track-form input{color:#fff}
+@media (max-width:640px){#track .track-wrap{background-size:16px 10px,16px 10px,16px 10px,16px 10px,auto,auto;background-position:10px 10px,calc(100% - 10px) 10px,10px calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),0 0,0 0}}
+#track .track-form .btn{background:var(--deep);color:#fff;box-shadow:none}
+#track .track-form .btn:hover{background:#0f2220}
 /* journey: last scene shows "scroll down" towards the homepage on every device */
 .sri-next.sri-end .sri-t-touch{display:none}
 .sri-next.sri-end .sri-t-mouse{display:inline}
