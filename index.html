@@ -402,7 +402,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
   --sri-cream:#f5f3ee; --sri-sand:#e6e2d8;
   --sri-head:72px;               /* ارتفاع الهيدر الثابت */
   --sri-top:24px;                /* مسافة النص من أعلى المشهد */
-  --sri-len:8;                   /* طول القسم بعدد الشاشات */
+  --sri-len:13;                   /* طول القسم بعدد الشاشات */
   position:relative;height:calc(var(--sri-len) * 100vh);
   background:var(--sri-cream);color:var(--sri-text);line-height:1.6;
 }
@@ -589,9 +589,30 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
 #track .track-form .btn{background:var(--deep);color:#fff;box-shadow:none}
 #track .track-form .btn:hover{background:#0f2220}
 /* journey: last scene shows "scroll down" towards the homepage on every device */
-.sri-next.sri-end .sri-t-touch{display:none}
-.sri-next.sri-end .sri-t-mouse{display:inline}
-.sri-next.sri-end i{transform:rotate(180deg)}
+.sri-next .sri-t-touch{display:none}
+.sri-next .sri-t-mouse{display:inline}
+.sri-next i{transform:rotate(180deg)}
+/* journey: bigger "scroll down", tiny "skip", stage list, crew & cat */
+.sri-next{font-size:16.5px;font-weight:700;gap:8px;padding:11px 22px 11px 18px}
+.sri-next i,.sri-next svg{width:22px;height:22px}
+.sri-skip{font-size:10.5px;padding:3px 9px;background:rgba(19,38,36,.72)}
+.sri-skip::after{content:"";position:absolute;inset:-14px -12px}
+.sri-skip.sri-on{opacity:.92}
+.sri-stages{display:none}
+.sri-veil{position:absolute;inset:0 0 auto;height:max(43%,330px);opacity:0;pointer-events:none;background:linear-gradient(180deg,rgba(245,243,238,1) 0%,rgba(245,243,238,.95) 66%,rgba(245,243,238,0) 100%)}
+@media (min-aspect-ratio:1/1) and (min-width:1200px){
+  .sri-stages{position:absolute;z-index:7;bottom:20px;inset-inline-start:96px;display:flex;gap:16px;margin:0;padding:5px 18px;list-style:none;border-radius:99px;background:rgba(245,243,238,.93);color:var(--sri-text);font-size:13.5px;line-height:1.6}
+  .sri-stages li{opacity:.72}
+  .sri-stages li.sri-cur{opacity:1;font-weight:700}
+}
+.sri-wag{transform-box:fill-box;transform-origin:0 100%;animation:sri-wag 1.8s ease-in-out infinite alternate}
+.sri-zz{font:800 15px Montserrat,sans-serif;fill:#17302d;animation:sri-zz 2.6s ease-in-out infinite}
+.sri-zw{fill:#fff}
+.sri-scan{animation:sri-scan 1.1s ease-in-out infinite alternate}
+@keyframes sri-wag{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+@keyframes sri-zz{0%{opacity:0;transform:translate(0,6px)}40%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
+@keyframes sri-scan{from{transform:translateX(0)}to{transform:translateX(72px)}}
+@media (prefers-reduced-motion:reduce){.sri-wag,.sri-zz,.sri-scan{animation:none}}
 </style>
 </head>
 <body>
@@ -634,7 +655,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
 <section class="sri-journey" id="top" aria-label="SHE R IN journey">
   <div class="sri-stage">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sri-defs"></defs></svg>
-    <div class="sri-panel sri-pA"><div class="sri-giant" aria-hidden="true">SHE R IN</div><svg class="sri-svg" id="sri-A" aria-hidden="true"></svg><div class="sri-side"></div></div>
+    <div class="sri-panel sri-pA"><div class="sri-giant" aria-hidden="true">SHE R IN</div><svg class="sri-svg" id="sri-A" aria-hidden="true"></svg><div class="sri-side"></div><div class="sri-veil"></div></div>
     <div class="sri-panel sri-pB"><svg class="sri-svg" id="sri-B" aria-hidden="true"></svg><div class="sri-scrim sri-scrim-l"></div><div class="sri-scrim sri-scrim-d"></div></div>
     <div class="sri-panel sri-pC"><svg class="sri-svg" id="sri-C" aria-hidden="true"></svg><div class="sri-side"></div></div>
     <div class="sri-panel sri-pD"><svg class="sri-svg" id="sri-D" aria-hidden="true"></svg><div class="sri-side"></div></div>
@@ -647,27 +668,41 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
         <p class="sri-body" data-i18n="j_d0">تابع رحلة بضاعتك خطوة بخطوة</p>
       </div>
       <div class="sri-cap">
-        <span class="sri-kicker"><b>01</b><span data-i18n="j_k1">الصين · التحميل</span></span>
+        <span class="sri-kicker"><b>01</b><span data-i18n="j_ka">الفحص</span></span>
+        <h3 class="sri-title" data-i18n-html="j_ta">نفحص<br>كل قطعة.</h3>
+        <p class="sri-body" data-i18n="j_da">المطابق يدخل الحاوية. غير المطابق لا.</p>
+      </div>
+      <div class="sri-cap">
+        <span class="sri-kicker"><b>01</b><span data-i18n="j_ka">الفحص</span></span>
+        <h3 class="sri-title" data-i18n-html="j_tb">لحظة…<br>وهذه؟</h3>
+      </div>
+      <div class="sri-cap">
+        <span class="sri-kicker"><b>02</b><span data-i18n="j_kc">الرصّ</span></span>
+        <h3 class="sri-title" data-i18n-html="j_tc">رصّ محكم.</h3>
+        <p class="sri-body" data-i18n="j_dc">كل سنتيمتر محسوب.</p>
+      </div>
+      <div class="sri-cap">
+        <span class="sri-kicker"><b>03</b><span data-i18n="j_k1">الصين · التحميل</span></span>
         <h3 class="sri-title" data-i18n="j_t1">نحمّل بضاعتك بعناية</h3>
         <p class="sri-body" data-i18n="j_d1">نقارن الموردين، نشرف على الشراء، ونفحص البضاعة قبل إغلاق الحاوية.</p>
       </div>
       <div class="sri-cap">
-        <span class="sri-kicker"><b>02</b><span data-i18n="j_k2">على الطريق</span></span>
+        <span class="sri-kicker"><b>04</b><span data-i18n="j_k2">على الطريق</span></span>
         <h3 class="sri-title" data-i18n="j_t2">من المستودع إلى الميناء</h3>
         <p class="sri-body" data-i18n="j_d2">شحنتك تحت المتابعة في كل خطوة، مع تتبّع إلكتروني على مدار الساعة.</p>
       </div>
       <div class="sri-cap sri-light">
-        <span class="sri-kicker"><b>03</b><span data-i18n="j_k3">شحن بحري</span></span>
+        <span class="sri-kicker"><b>05</b><span data-i18n="j_k3">شحن بحري</span></span>
         <h3 class="sri-title" data-i18n="j_t3">البحر للكميات الكبيرة</h3>
         <p class="sri-body" data-i18n-html="j_d3">الخيار الأوفر للحاويات والبضائع الثقيلة، بوصول متوقع خلال <span class="ltr">45–60</span> يومًا.</p>
       </div>
       <div class="sri-cap">
-        <span class="sri-kicker"><b>04</b><span data-i18n="j_k4">شحن جوي</span></span>
+        <span class="sri-kicker"><b>06</b><span data-i18n="j_k4">شحن جوي</span></span>
         <h3 class="sri-title" data-i18n="j_t4">الجو للطلبات المستعجلة</h3>
         <p class="sri-body" data-i18n="j_d4">الطريق الأسرع للعينات والبضائع الخفيفة.</p>
       </div>
       <div class="sri-cap sri-light">
-        <span class="sri-kicker"><b>05</b><span data-i18n="j_k5">الأردن · 12 محافظة</span></span>
+        <span class="sri-kicker"><b>07</b><span data-i18n="j_k5">الأردن · 12 محافظة</span></span>
         <h3 class="sri-title" data-i18n="j_t5">وصلت إلى باب منشأتك</h3>
         <p class="sri-body" data-i18n="j_d5">تخليص جمركي كامل وتوصيل إلى جميع محافظات المملكة.</p>
         <div class="sri-ctas">
@@ -675,8 +710,16 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;backgro
           <a class="btn btn-light" href="#track" data-i18n="cta_track">تتبّع شحنتك</a>
         </div>
       </div>
+      <div class="sri-cap sri-light">
+        <span class="sri-kicker"><b>07</b><span data-i18n="j_k5">الأردن · 12 محافظة</span></span>
+        <h3 class="sri-title" data-i18n-html="j_te">القطة؟<br>ليست ضمن الطلب.</h3>
+        <div class="sri-ctas">
+          <a class="btn btn-primary" href="#quote" data-i18n="cta_book">اطلب عرض سعر</a>
+        </div>
+      </div>
     </div>
 
+    <ol class="sri-stages" aria-hidden="true"><li data-i18n="j_s0">البداية</li><li data-i18n="j_s1">الفحص</li><li data-i18n="j_s2">الرصّ</li><li data-i18n="j_s3">التحميل</li><li data-i18n="j_s4">الطريق</li><li data-i18n="j_s5">البحر</li><li data-i18n="j_s6">الجو</li><li data-i18n="j_s7">الوصول</li></ol>
     <button type="button" class="sri-next"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11l6-6 6 6M6 18l6-6 6 6"/></svg></i><span class="sri-t-touch" data-i18n="j_swipe">اسحب للأعلى</span><span class="sri-t-mouse" data-i18n="j_scroll">مرّر للأسفل</span></button>
     <button type="button" class="sri-skip" data-i18n="j_skip">تخطّي</button>
   </div>
@@ -1983,7 +2026,8 @@ const CONFIG = {
     j_k3:'شحن بحري', j_t3:'البحر للكميات الكبيرة', j_d3:'الخيار الأوفر للحاويات والبضائع الثقيلة، بوصول متوقع خلال <span class="ltr">45–60</span> يومًا.',
     j_k4:'شحن جوي', j_t4:'الجو للطلبات المستعجلة', j_d4:'الطريق الأسرع للعينات والبضائع الخفيفة.',
     j_k5:'الأردن · 12 محافظة', j_t5:'وصلت إلى باب منشأتك', j_d5:'تخليص جمركي كامل وتوصيل إلى جميع محافظات المملكة.',
-    j_swipe:'اسحب للأعلى', j_scroll:'مرّر للأسفل', j_skip:'تخطّي'
+    j_swipe:'اسحب للأعلى', j_scroll:'مرّر للأسفل', j_skip:'تخطّي',
+    j_ka:'الفحص', j_ta:'نفحص<br>كل قطعة.', j_da:'المطابق يدخل الحاوية. غير المطابق لا.', j_tb:'لحظة…<br>وهذه؟', j_kc:'الرصّ', j_tc:'رصّ محكم.', j_dc:'كل سنتيمتر محسوب.', j_te:'القطة؟<br>ليست ضمن الطلب.', j_s0:'البداية', j_s1:'الفحص', j_s2:'الرصّ', j_s3:'التحميل', j_s4:'الطريق', j_s5:'البحر', j_s6:'الجو', j_s7:'الوصول'
   });
   Object.assign(TR.en, {
     j_k0:'SHE R IN · Your shipment journey', j_t0:'From China’s factories<br>to your door', j_d0:'Follow your goods step by step',
@@ -1992,7 +2036,8 @@ const CONFIG = {
     j_k3:'Sea freight', j_t3:'Sea for large volumes', j_d3:'The most economical option for containers and heavy goods, with expected arrival in <span class="ltr">45–60</span> days.',
     j_k4:'Air freight', j_t4:'Air for urgent orders', j_d4:'The fastest route for samples and light goods.',
     j_k5:'Jordan · 12 governorates', j_t5:'Delivered to your door', j_d5:'Full customs clearance and delivery to every governorate in the Kingdom.',
-    j_swipe:'Swipe up', j_scroll:'Scroll down', j_skip:'Skip'
+    j_swipe:'Swipe up', j_scroll:'Scroll down', j_skip:'Skip',
+    j_ka:'Inspection', j_ta:'Every piece,<br>checked.', j_da:'What matches goes in. What doesn’t, doesn’t.', j_tb:'Hold on…<br>and this one?', j_kc:'Packing', j_tc:'Packed tight.', j_dc:'Every centimetre counts.', j_te:'The cat?<br>Not included.', j_s0:'Start', j_s1:'Inspection', j_s2:'Packing', j_s3:'Loading', j_s4:'Road', j_s5:'Sea', j_s6:'Air', j_s7:'Arrival'
   });
   Object.assign(TR.zh, {
     j_k0:'SHE R IN · 货物之旅', j_t0:'从中国工厂<br>直达您家门口', j_d0:'一步步跟随您的货物',
@@ -2001,7 +2046,8 @@ const CONFIG = {
     j_k3:'海运', j_t3:'大批量选海运', j_d3:'集装箱和重货最经济的选择，预计 <span class="ltr">45–60</span> 天送达。',
     j_k4:'空运', j_t4:'急单选空运', j_d4:'样品和轻货最快的方式。',
     j_k5:'约旦 · 12 个省', j_t5:'送货上门', j_d5:'全程清关，送达约旦全国各省。',
-    j_swipe:'向上滑动', j_scroll:'向下滚动', j_skip:'跳过'
+    j_swipe:'向上滑动', j_scroll:'向下滚动', j_skip:'跳过',
+    j_ka:'检查', j_ta:'每一件<br>都要检查。', j_da:'合格的装柜，不合格的不装。', j_tb:'等等……<br>这是什么？', j_kc:'装箱', j_tc:'装得严严实实。', j_dc:'每一厘米都算数。', j_te:'猫？<br>不在订单里。', j_s0:'开始', j_s1:'检查', j_s2:'装箱', j_s3:'装车', j_s4:'运输', j_s5:'海运', j_s6:'空运', j_s7:'送达'
   });
 
   setLang(lang);
@@ -2067,7 +2113,7 @@ const CONFIG = {
     var s = '<rect x="-45" y="-18" width="90" height="36" rx="1.5" fill="' + color + '"/>' +
       '<rect x="-42" y="-16" width="84" height="32" fill="url(#sri-rib)"/>' +
       '<rect x="-45" y="-18" width="90" height="36" rx="1.5" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>';
-    if (brand) s += '<image transform="rotate(180)" href="logo-white.png?v=3" x="-37" y="-6.7" width="74" height="13.4" preserveAspectRatio="xMidYMid meet"/>';
+    if (brand) s += '<g transform="rotate(180)"><image href="logo-white.png?v=3" x="-43" y="-4.5" width="49" height="9" preserveAspectRatio="xMidYMid meet"/><g transform="translate(28,-1) scale(1.08)">' + catTop() + '</g></g>';
     return s;
   }
   function wheel(cx) {
@@ -2083,6 +2129,7 @@ const CONFIG = {
     s += '<rect x="100" y="-50" width="242" height="8" rx="1" fill="#3a4244"/>';
     s += '<rect x="150" y="-44" width="5" height="24" fill="#2a2f30"/>';
     s += '<g id="' + id + '-ctr"><g transform="translate(112,-142)">' + ctrSide(TEAL, true) + '</g></g>';
+    if (beams) s += '<g id="sri-openD" transform="translate(112,-142)">' + ctrOpen('d') + '</g>';
     s += '<path d="M4-40V-98Q4-120 26-120H80Q90-120 90-110V-40Z" fill="#f8f6f0" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>';
     s += '<path d="M11-86V-104Q11-113 20-113H58V-86Z" fill="#9cc4cd" stroke="' + INK + '" stroke-width="2"/>';
     s += '<rect x="4" y="-70" width="86" height="7" fill="' + ACC + '"/>';
@@ -2124,6 +2171,109 @@ const CONFIG = {
     return t;
   }
 
+  /* ---------- الطاقم والقطة: فحص ورصّ تحت الرافعة، وتفريغ في عمّان ----------
+     كل عنصر متحرّك يحمل data-n؛ رسم هذا الجزء بمقياسه الخاص (KS) ويُركّب داخل المشاهد الأصلية */
+  var KS = 0.647, AX = 294.2, DX = 387.2;
+  var ORG = '#f08a35', ORD = '#c8601a', EDGE = 'stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"';
+  function nd(id, x, y, s) { return '<g data-n="' + id + '" data-x="' + x + '" data-y="' + y + '">' + s + '</g>'; }
+  function rc(x, y, w, h, f, r, e) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) + '" fill="' + f + '" ' + (e || '') + '/>'; }
+  function pa(d, f, e) { return '<path d="' + d + '" fill="' + f + '" ' + (e || '') + '/>'; }
+  function ci(x, y, r, f, e) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '" ' + (e || '') + '/>'; }
+  function el(x, y, a, b, f, e) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '" fill="' + f + '" ' + (e || '') + '/>'; }
+  function ln(c, w) { return 'stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"'; }
+  function limb(x1, y1, x2, y2, w, c) {
+    return [[w + 5, INK], [w, c]].map(function (a) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" ' + ln(a[1], a[0]) + '/>'; }).join('');
+  }
+  /* البضاعة */
+  function good(t, w, h) {
+    var x = -w / 2, y = -h;
+    if (t === 'carton') return rc(x, y, w, h, '#d3a26a', 2, EDGE) + rc(-6, y + 1, 12, h - 2, '#e8c597') + rc(x + 7, -15, 16, 8, '#fff', 0, 'fill-opacity=".5"');
+    if (t === 'flat') return rc(x, y, w, h, '#c18f58', 2, EDGE) + pa('M' + (x + 14) + ',-8v-12m-5,5l5,-6l5,6', 'none', 'stroke="' + INK + '" stroke-width="2.4"') + rc(w / 2 - 30, y + 7, 20, 9, ACC, 2);
+    if (t === 'crate') return rc(x, y, w, h, '#b57f45', 2, EDGE) + pa('M' + x + ',' + (y + h / 3) + 'h' + w + 'M' + x + ',' + (y + h * 2 / 3) + 'h' + w + 'M' + (x + 9) + ',' + y + 'v' + h + 'M' + (w / 2 - 9) + ',' + y + 'v' + h, 'none', 'stroke="#7d5228" stroke-width="2.4"');
+    if (t === 'wash') return rc(x, y, w, h, '#f3f1ea', 5, EDGE) + ci(0, y + h * 0.58, h * 0.27, '#8fc1cf', EDGE) + rc(x + 6, y + 5, 12, 4, ACC, 2) + ci(w / 2 - 9, y + 7, 2.6, INK);
+    return rc(x, y + 12, w, h - 12, '#8a979b', 4, EDGE) + rc(x + 8, y, w * 0.42, 16, '#5f6d72', 3, EDGE) + ci(w / 2 - 22, y + h * 0.62, 12, '#f3c14b', EDGE) + ci(w / 2 - 22, y + h * 0.62, 4, INK) + rc(x + 10, y + 22, 24, 14, INK, 2) + rc(x + 13, y + 25, 8, 4, '#4ade80');
+  }
+  var ITEMS = [['carton', 70, 48], ['mach', 92, 50], ['crate', 62, 46], ['flat', 80, 48], ['crate', 84, 42], ['wash', 50, 42], ['carton', 98, 42], ['flat', 70, 40], ['flat', 104, 32], ['carton', 60, 34], ['carton', 84, 32], ['crate', 52, 34]], SLOT = [];
+  [-10, -60, -102].forEach(function (y, row) {
+    var a = ITEMS.slice(row * 4, row * 4 + 4), sum = 0, x = 12;
+    a.forEach(function (i) { sum += i[1]; });
+    a.forEach(function (i) { SLOT.push([x + i[1] / 2, y]); x += i[1] + (316 - sum) / 3; });
+  });
+  /* حاوية مفتوحة الجنب بنفس مقاس ctrSide؛ الباب المنزلق هو ctrSide نفسه */
+  function ctrOpen(p) {
+    return '<clipPath id="sri-' + p + 'k"><rect width="220" height="92"/></clipPath>' +
+      rc(0, 0, 220, 92, '#0f2522', 2) + rc(6, 6, 208, 80, '#14302b') + rc(6, 6, 208, 18, '#000', 0, 'fill-opacity=".25"') +
+      rc(0, 0, 220, 6, TEAL) + rc(0, 86, 220, 6, TEAL) + rc(0, 0, 6, 92, TEAL) + rc(214, 0, 6, 92, TEAL) +
+      '<g fill="#0b1f1c"><rect width="10" height="9"/><rect x="210" width="10" height="9"/><rect y="83" width="10" height="9"/><rect x="210" y="83" width="10" height="9"/></g>' +
+      '<g transform="translate(0,92) scale(' + KS + ',.613)">' + ITEMS.map(function (i, k) { return nd(p + k, SLOT[k][0], SLOT[k][1], good(i[0], i[1], i[2])); }).join('') + '</g>' +
+      '<g clip-path="url(#sri-' + p + 'k)">' + nd(p + 'S', 0, 0, ctrSide(TEAL, true)) + '</g>';
+  }
+  /* الناس: نقطة الأصل عند القدمين والوجه لليسار */
+  function person(id, x, y, o) {
+    var w = o.w || 17, aw = o.aw || 10;
+    function arm(s, ax) { return nd(id + s, ax, -42, limb(0, 0, 0, 21, aw, o.sl) + nd(id + s + 'f', 0, 21, limb(0, 0, 0, 16, aw - 1, o.sl) + ci(0, 21, 6.5, o.skin, EDGE) + (s === 'L' ? o.hold || '' : ''))); }
+    var top = o.vest ?
+      pa('M' + (-w + 1) + ',3V-40Q' + (-w + 2) + ',-49 ' + (-w + 11) + ',-49L0,-22L' + (w - 11) + ',-49Q' + (w - 2) + ',-49 ' + (w - 1) + ',-40V3Z', ACC) + rc(-w + 1, -18, 2 * w - 2, 6, '#fff3d6') + rc(-w + 1, -6, 2 * w - 2, 5, '#fff3d6') :
+      pa('M' + (-w + 5) + ',3V-26H' + (w - 5) + 'V3Z', o.bib) + '<path d="M' + (-w + 8) + ',-26V-48M' + (w - 8) + ',-26V-48" stroke="' + o.bib + '" stroke-width="5"/>';
+    return nd(id, x, y, limb(-8, -50, -9, -10, 13, o.pant) + limb(9, -50, 10, -10, 13, o.pant) + pa('M-22,0v-6q0,-6 7,-6h9v12z', INK) + pa('M-3,0v-6q0,-6 7,-6h13v12z', INK) +
+      nd(id + 'B', 0, -48, arm('R', w - 1) + pa('M' + (-w) + ',4V-38Q' + (-w) + ',-50 ' + (-w + 13) + ',-50H' + (w - 13) + 'Q' + w + ',-50 ' + w + ',-38V4Z', o.top, EDGE) + top +
+        nd(id + 'H', 0, -50, rc(-5, -8, 10, 12, o.skin) + (o.back || '') + ci(0, -19, 17, o.skin, EDGE) + ci(16, -18, 4, o.skin, EDGE) + (o.face || '') +
+          ci(-9, -20, 2.4, INK) + ci(3, -20, 2.4, INK) + pa('M-6,-17q-5,4 0,5', 'none', ln(INK, 2)) + (o.mouth || pa('M-9,-9q6,5 11,0', 'none', ln(INK, 2.2))) + (o.front || '') +
+          (o.hat ? pa('M-19,-24A19,19 0 0 1 19,-24Z', o.hat, EDGE) + rc(-25, -27, 48, 6, o.hat, 3, EDGE) + pa('M-4,-43h8v17h-8z', '#000', 'fill-opacity=".12"') : '')) +
+        arm('L', -w + 1)));
+  }
+  function inspector() {
+    return person('in', 0, 0, { skin: '#e9b98f', top: '#2f6f63', sl: '#2f6f63', vest: 1, pant: '#2c4a6b', hat: '#fbfaf5',
+      back: pa('M-19,-26Q-24,2 -13,2H15Q25,0 19,-26Z', '#2a1b18', EDGE), front: '<g fill="#fff" fill-opacity=".4" stroke="' + INK + '" stroke-width="2"><circle cx="-9" cy="-20" r="6.5"/><circle cx="4" cy="-20" r="6.5"/></g>',
+      hold: '<g transform="translate(-4,24)">' + rc(-13, -16, 26, 32, '#b57f45', 3, EDGE) + rc(-9, -11, 18, 23, '#fff') + pa('M-6,-5h11M-6,1h11M-6,7h7', 'none', 'stroke="#8a979b" stroke-width="2"') + '</g>' });
+  }
+  function packer() {
+    return person('pk', 1096, 0, { w: 23, aw: 13, skin: '#d79a6b', top: '#f3efe2', sl: '#f3efe2', bib: '#2c4a6b', pant: '#2c4a6b', hat: ACC,
+      face: pa('M-17,-16Q-19,6 -2,4Q15,5 16,-15Q8,-8 -1,-11Q-10,-9 -17,-16Z', '#3a241b'), mouth: pa('M-8,-5q5,3 10,0', 'none', ln('#f3d9c0', 2.4)) });
+  }
+  function shopOwner() {
+    return person('ow', 604, 0, { skin: '#c98f62', top: '#4c86b8', sl: '#4c86b8', bib: '#f3efe2', pant: '#3b3a45', front: pa('M-18,-22Q-18,-40 0,-39Q19,-39 18,-20Q12,-31 -4,-30Q-13,-30 -18,-22Z', '#23150f', EDGE) });
+  }
+  /* القطة */
+  function catHead(closed) {
+    return pa('M-15,-6L-14,-24L-3,-14Z', ORG, EDGE) + pa('M15,-6L14,-24L3,-14Z', ORG, EDGE) + el(0, -2, 17, 14.5, ORG, EDGE) + pa('M-3,-16v7M3,-16v7M-16,-3h6M16,-3h-6', 'none', ln(ORD, 2.6)) + el(-1, 4.5, 7, 5, '#fff3e2') +
+      (closed ? pa('M-10,-2q3,3 6,0M3,-2q3,3 6,0', 'none', ln(INK, 2.2)) : ci(-7, -2, 4, '#fff') + ci(6, -2, 4, '#fff') + ci(-7.6, -2, 2.6, INK) + ci(5.4, -2, 2.6, INK)) + pa('M-3,2h4l-2,2.6z', '#c2410c') + pa('M-1,5q-3,3 -5,1M-1,5q3,3 5,1', 'none', ln(INK, 1.6));
+  }
+  function catTail(d) { return '<g class="sri-wag">' + pa(d, 'none', ln(INK, 12)) + pa(d, 'none', ln(ORG, 7.5)) + '</g>'; }
+  function cat(id, x, y) {
+    return nd(id, x, y,
+      nd(id + 'U', 0, 0, catTail('M15,-6C34,-4 38,-22 27,-33') + pa('M-17,0C-21,-26 -9,-38 2,-38C17,-38 23,-16 19,0Z', ORG, EDGE) + pa('M14,-27l7,-3M16,-19l7,-1', 'none', ln(ORD, 2.6)) + el(-8, -13, 7, 10, '#fff3e2') + el(-11, -2, 7, 4, '#fff3e2', EDGE) + el(5, -2, 7, 4, '#fff3e2', EDGE) + nd(id + 'H', -4, -43, catHead(0))) +
+      nd(id + 'L', 0, 0, pa('M-28,0C-33,-20 -16,-27 4,-27C27,-27 36,-14 33,0Z', ORG, EDGE) + pa('M6,-26v8M15,-25v8M24,-20v7', 'none', ln(ORD, 2.6)) + catTail('M31,-5C48,-3 48,-18 41,-22') + '<g transform="translate(-24,-13)">' + catHead(1) + '</g><text class="sri-zz" x="-44" y="-36">z</text>'));
+  }
+  function catTop() {   // نائمة، من فوق
+    return pa('M18,4C22,20 2,24 -8,18', 'none', ln(INK, 10)) + ci(2, 2, 16, ORG, EDGE) + pa('M6,-12q10,5 10,15M0,-8q8,4 9,12', 'none', ln(ORD, 2.6)) + pa('M18,4C22,20 2,24 -8,18', 'none', ln(ORG, 6)) +
+      pa('M-17,-7L-21,-16L-11,-13ZM-3,-11L-2,-20L-9,-14Z', ORG, EDGE) + ci(-9, -3, 9, ORG, EDGE) + pa('M-14,-2q2,2 4,0M-8,-2q2,2 4,0', 'none', ln(INK, 1.8)) + '<text class="sri-zz sri-zw" x="-22" y="-20">z</text>';
+  }
+  /* جهاز الفحص والسير */
+  function beltArt() {
+    var t = rc(1136, -50, 620, 15, '#2c3a3a', 7) + '<line id="sri-belt" x1="1142" y1="-47" x2="1750" y2="-47" stroke="#7f918d" stroke-width="3" stroke-dasharray="16 14"/>', i;
+    [1165, 1240, 1415, 1490, 1565, 1640].forEach(function (x) { t += rc(x - 5, -36, 10, 36, '#54635f'); });
+    for (i = 0; i < 17; i++) t += ci(1152 + i * 36, -42, 4, '#9aa5a3');
+    return t;
+  }
+  function scannerArt() {
+    return rc(1288, -122, 84, 72, '#7fe3d2', 0, 'fill-opacity=".5"') + '<g class="sri-scan">' + rc(1291, -122, 5, 72, '#d9fff7') + '</g>' +
+      pa('M1262,-34V-128Q1262,-144 1278,-144H1382Q1398,-144 1398,-128V-34ZM1288,-122V-52H1372V-122Z', TEAL, 'fill-rule="evenodd" ' + EDGE) + rc(1262, -46, 136, 6, ACC) + rc(1262, -34, 136, 34, '#1a4039') + rc(1322, -166, 16, 22, INK) +
+      rc(1288, -228, 84, 64, '#0e2320', 10, EDGE) + nd('sOk', 1330, -196, pa('M-18,1L-5,14L19,-13', 'none', ln('#4ade80', 9))) + nd('sNo', 1330, -196, pa('M-14,-14L14,14M14,-14L-14,14', 'none', ln('#ff6b5e', 9))) +
+      nd('sQ', 1330, -196, '<text text-anchor="middle" y="17" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="48" fill="#ffc94d">?</text>');
+  }
+  function badBox() {
+    return nd('bad', 1680, -50, '<g transform="skewX(-7)">' + good('carton', 66, 46) + '</g>' + pa('M-30,-44l9,13l-8,7l11,12M16,-46l-5,14l9,6', 'none', 'stroke="' + INK + '" stroke-width="2.6"') + pa('M8,-30l18,-9l4,16z', '#8d5f2f'));
+  }
+  function shopArt() {
+    var t = rc(556, -214, 250, 214, '#d9cbb3') + rc(556, -222, 250, 10, '#b9a98d') + rc(586, -132, 62, 132, '#ffd98a', 3) + rc(614, -132, 5, 132, '#8d7a5b') + rc(664, -128, 122, 66, '#ffd98a', 3) + rc(586, -206, 190, 34, INK, 6) +
+      '<text id="sri-sign" x="681" y="-182" text-anchor="middle" font-family="\'IBM Plex Sans Arabic\',sans-serif" font-weight="700" font-size="23" fill="#fff"></text>';
+    for (var i = 0; i < 10; i++) t += pa('M' + (551 + i * 26) + ',-164h26v24a13,13 0 0 1 -26,0z', i % 2 ? '#fbfaf5' : ACC);
+    return t;
+  }
+  var OPENBACK = pa('M-34,-44L-52,-58L-34,-60ZM34,-44L52,-58L34,-60Z', '#e8c597', EDGE) + rc(-34, -46, 68, 46, '#8d5f2f', 0, EDGE),
+      OPENFRONT = rc(-34, -34, 68, 34, '#d3a26a', 2, EDGE) + '<image href="logo.png?v=3" x="-27" y="-22" width="54" height="10" preserveAspectRatio="xMidYMid meet"/>';
+
   /* ---------- Scene A: port, side view ---------- */
   function buildA() {
     var s = '';
@@ -2132,17 +2282,21 @@ const CONFIG = {
     s += '<rect x="-6000" y="600" width="14000" height="5000" fill="' + SAND + '"/>';
     s += '<rect x="-6000" y="598" width="14000" height="4" fill="' + INK + '" fill-opacity=".85"/>';
     s += '<line x1="-6000" y1="630" x2="8000" y2="630" stroke="' + INK + '" stroke-opacity=".16" stroke-width="3" stroke-dasharray="40 26"/>';
-    s += stackSide(990, ['#e5b53a', '#9aa5a9']) + stackSide(1220, ['#e5b53a', '#24405e', '#c8463d']) +
-         stackSide(1450, ['#2f5e9e', '#9aa5a9']) + stackSide(1680, ['#c8463d']) +
+    s += '<g id="sri-stk">' + stackSide(1058, ['#c8463d', '#2f5e9e']) + stackSide(1288, ['#e5b53a', '#24405e', '#c8463d']) +
+         stackSide(1518, ['#2f5e9e', '#9aa5a9']) + stackSide(1748, ['#c8463d']) + '</g>' +
          stackSide(-260, ['#9aa5a9', '#2f5e9e']) + stackSide(-490, ['#e5b53a', '#c8463d', '#24405e']) + stackSide(-720, ['#6d8f5e']);
     s += craneSide();
-    s += stackSide(760, ['#c8463d', '#2f5e9e']);
+    var G = '<g transform="translate(' + AX + ',600) scale(' + KS + ')">';
+    s += G + nd('inW', 1196, -22, rc(-26, 0, 52, 22, '#b57f45', 3, EDGE) + inspector()) + beltArt() + '</g>';
+    s += '<g id="sri-open" transform="translate(760,508)">' + ctrOpen('a') + '</g>';
+    s += G + badBox() + cat('cat', 1680, -50) + scannerArt() + '</g>';
     s += '<g id="sri-truckA" transform="translate(370,600)">' + truckSide('sri-tA') + '</g>';
-    s += '<g id="sri-carry" transform="translate(760,324)">' + ctrSide(TEAL, true) + '</g>';
+    s += '<g id="sri-carry" transform="translate(760,508)">' + ctrSide(TEAL, true) + '</g>';
     s += '<g stroke="' + INK + '" stroke-width="2.6"><line id="sri-c1"/><line id="sri-c2"/></g>';
     s += '<g id="sri-spr"><rect x="-108" y="0" width="216" height="9" rx="2" fill="' + INK + '"/><rect x="-32" y="-9" width="64" height="11" rx="2" fill="#c2410c"/>' +
          '<circle id="sri-l1" cx="-100" cy="4.5" r="3" fill="#e0503c"/><circle id="sri-l2" cx="100" cy="4.5" r="3" fill="#e0503c"/></g>';
     s += '<g id="sri-trol"><rect x="-40" y="234" width="80" height="16" rx="3" fill="' + ACC + '"/><circle cx="-26" cy="234" r="4.5" fill="' + INK + '"/><circle cx="26" cy="234" r="4.5" fill="' + INK + '"/></g>';
+    s += G + packer() + '</g>';
     $('sri-A').innerHTML = s;
     $('sri-tA-ctr').setAttribute('opacity', 0);
   }
@@ -2275,6 +2429,7 @@ const CONFIG = {
     t += '<rect x="104" y="-26" width="18" height="34" rx="4" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1.5"/>';
     t += '<rect x="356" y="-28" width="64" height="40" rx="4" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="1.5"/>';
     t += '<image href="logo.png?v=3" x="172" y="-28.5" width="156" height="28.3" preserveAspectRatio="xMidYMid meet"/>';
+    t += '<clipPath id="sri-pw"><circle cx="446" cy="-8" r="14"/></clipPath>' + ci(446, -8, 15.5, INK) + ci(446, -8, 13.5, '#bfe3f2') + '<g clip-path="url(#sri-pw)"><g transform="translate(446,-4) scale(.62)">' + catHead(0) + pa('M-15,-6h29v3q-2,6 -8,5q-5,-1 -5,-5h-2q-1,5 -6,5q-7,0 -8,-5z', INK) + '</g></g>';
     t += '<path d="M214 12L332 12L436 66L404 70Z" fill="#d8d2c6" stroke="#000" stroke-opacity=".12"/>';
     t += '<rect x="238" y="14" width="48" height="14" fill="#d8d2c6"/>';
     t += '<rect x="216" y="24" width="92" height="32" rx="15" fill="#f3f0e9" stroke="#000" stroke-opacity=".18"/>';
@@ -2338,7 +2493,10 @@ const CONFIG = {
     for (x = -1400; x < 2600; x += 320) s += '<circle cx="' + (x - 11) + '" cy="480" r="80" fill="url(#sri-lamp)"/><rect x="' + x + '" y="470" width="4" height="130" fill="#35524c"/><rect x="' + (x - 16) + '" y="470" width="20" height="3" fill="#35524c"/><rect x="' + (x - 18) + '" y="473" width="12" height="4" rx="2" fill="#ffd27a"/>';
     s += '<rect x="-6000" y="600" width="14000" height="5000" fill="#0e1b19"/><rect x="-6000" y="598" width="14000" height="5" fill="#2d4a44"/>';
     s += '<line x1="-6000" y1="640" x2="8000" y2="640" stroke="' + ACC + '" stroke-opacity=".35" stroke-width="3" stroke-dasharray="40 28"/>';
+    var G = '<g transform="translate(' + DX + ',600) scale(' + KS + ')">';
+    s += G + shopArt() + shopOwner() + '</g>';
     s += '<g id="sri-truckD" transform="translate(1500,600)">' + truckSide('sri-tD', true) + '</g>';
+    s += G + nd('ob0', 400, -160, OPENBACK) + cat('nl', 2000, -219.5) + nd('ob1', 400, -160, OPENFRONT) + '</g>';
     s += '<g id="sri-pin" transform="translate(602,440) scale(0)"><ellipse cx="0" cy="0" rx="22" ry="6" fill="' + ACC + '" fill-opacity=".3"/>' +
          '<path d="M0 0C-6-14-26-26-26-48A26 26 0 1 1 26-48C26-26 6-14 0 0Z" fill="' + ACC + '"/><path d="M-11-45L0-56L11-45V-35H-11Z" fill="' + INK + '"/></g>';
     $('sri-D').innerHTML = s;
@@ -2367,6 +2525,8 @@ const CONFIG = {
     o: function (x) { return 1 - (1 - x) * (1 - x); },
     io: function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; },
     o3: function (x) { return 1 - Math.pow(1 - x, 3); },
+    i3: function (x) { return x * x * x; },
+    bk: function (x) { var y = x - 1; return 1 + y * y * (4 * y + 3); },
     io3: function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   };
   var tracks = [];
@@ -2394,53 +2554,57 @@ const CONFIG = {
   }
 
   var S = {
-    caps: [{ o: 1, y: 0 }, { o: 0, y: 26 }, { o: 0, y: 26 }, { o: 0, y: 26 }, { o: 0, y: 26 }, { o: 0, y: 26 }],
+    caps: [{ o: 1, y: 0 }].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(function () { return { o: 0, y: 26 }; })),
     giant: { x: 4 },
-    A: { T: 870, sy: 262, att: 0, cv: 1, tc: 0, tx: 370, cx: 520, s: 940, sl: 720, cyl: 345, cxl: 540 },
+    A: { T: 870, sy: 262, att: 0, cv: 0, tc: 0, tx: 370, cx: 556, cy: 380, s: 1000, sl: 720, cyl: 345, cxl: 540 },
     pA: { y: 0 }, pB: { y: 100 }, pC: { v: 0 }, pD: { y: 100 },
     B: { p: 0, tc: 1, fv: 0, f: 0, fol: 0, sp: 480, sl: 440, q: 0, sL: 1, sD: 0 },
     W: { p: 0 },
     C: { px: 1500, L: 0 },
     D: { tx: 1500, pin: 0 }
   };
-  var TOTAL = 21.8, cp = S.caps;
-  var REST = [0, 5.0, 10.7, 14.7, 17.8, 21.8];   // نقاط التوقف: مشهد لكل سحبة
-  // intro + scene A (crane & container)
-  to(cp[0], { o: 0, y: -50 }, 0.1, 0.8, 'i');
-  to(cp[1], { o: 1, y: 0 }, 0.8, 0.6, 'o'); to(cp[1], { o: 0, y: -26 }, 6.4, 0.6, 'i');
-  to(S.A, { sy: 315 }, 1.0, 0.8);
-  set(S.A, { att: 1 }, 1.9);
-  to(S.A, { sy: 262 }, 2.0, 0.8);
-  to(S.A, { T: 590 }, 2.8, 1.2);
-  to(S.A, { sy: 449 }, 4.0, 0.9);
-  set(S.A, { cv: 0, tc: 1, att: 0 }, 4.95);
-  to(S.A, { sy: 262 }, 5.0, 0.6);
-  to(S.A, { tx: -800 }, 5.3, 2.5, 'io');           // الشاحنة تمشي بهدوء
-  to(S.A, { cx: 670, s: 680, sl: 600, cyl: 350, cxl: 610 }, 1.0, 0.9); to(S.A, { cx: 640 }, 1.9, 3.0); to(S.A, { cx: 430, s: 860, cxl: 420 }, 5.3, 2.5);
-  to(S.giant, { x: -80 }, 0, 7.8, 'lin');
+  var Z = 11.5;                                  // طول المشهد الجديد (فحص + رصّ) قبل مشهد التحميل الأصلي
+  var TOTAL = 37.1, cp = S.caps;
+  var REST = [0, 4.33, 7.13, 11.6, Z + 5.3, Z + 10.7, Z + 14.7, Z + 17.8, Z + 21.8, TOTAL];   // نقاط التوقف: مشهد لكل سحبة
+  // intro
+  to(cp[0], { o: 0, y: -50 }, 0.5, 0.8, 'i');
+  to(S.A, { cx: 1158, s: 265, cy: 518, cxl: 1162, sl: 222, cyl: 510 }, 1.15, 1.38, 'io3');   // الفحص
+  to(S.A, { cx: 880, s: 310, cy: 505, cxl: 900, sl: 232, cyl: 508 }, 7.6, 1.0, 'io3');       // الرصّ
+  // scene A (crane & container): كل الأوقات الأصلية مزاحة بمقدار Z
+  to(cp[4], { o: 1, y: 0 }, Z + 0.8, 0.6, 'o'); to(cp[4], { o: 0, y: -26 }, Z + 6.4, 0.6, 'i');
+  to(S.A, { sy: 499 }, Z + 1.0, 0.9); set(S.A, { cv: 1 }, Z + 0.95);
+  set(S.A, { att: 1 }, Z + 1.9);
+  to(S.A, { sy: 262 }, Z + 2.0, 0.8);
+  to(S.A, { T: 590 }, Z + 2.8, 1.2);
+  to(S.A, { sy: 449 }, Z + 4.0, 0.9);
+  set(S.A, { cv: 0, tc: 1, att: 0 }, Z + 4.95);
+  to(S.A, { sy: 262 }, Z + 5.0, 0.6);
+  to(S.A, { tx: -800 }, Z + 5.3, 2.5, 'io');           // الشاحنة تمشي بهدوء
+  to(S.A, { cx: 670, cy: 380, s: 680, sl: 600, cyl: 350, cxl: 610 }, Z + 1.0, 0.9); to(S.A, { cx: 640 }, Z + 1.9, 3.0); to(S.A, { cx: 430, s: 860, cxl: 420 }, Z + 5.3, 2.5);
+  to(S.giant, { x: -80 }, 0, 19.3, 'lin');
   // scene B (road -> port -> sea)
-  to(S.pB, { y: 0 }, 7.4, 1.0, 'io3');
-  to(S.pA, { y: -24 }, 7.4, 1.0, 'io3');
-  to(S.B, { p: 1 }, 7.8, 3.0);
-  to(cp[2], { o: 1, y: 0 }, 8.3, 0.5, 'o'); to(cp[2], { o: 0, y: -26 }, 11.4, 0.4, 'i');
-  set(S.B, { tc: 0, fv: 1 }, 10.8);
-  to(S.B, { f: 1 }, 10.8, 1.0);
-  to(S.B, { fol: 0.55, sp: 760, sl: 580 }, 10.8, 1.0);
-  to(S.B, { sL: 0, sD: 1 }, 13.0, 0.5);
-  to(cp[3], { o: 1, y: 0 }, 13.4, 0.5, 'o'); to(cp[3], { o: 0, y: -26 }, 15.0, 0.5, 'i');
-  to(S.B, { q: 1 }, 11.8, 4.0);
-  to(S.B, { fol: 1, sp: 760, sl: 860 }, 11.8, 1.0);
+  to(S.pB, { y: 0 }, Z + 7.4, 1.0, 'io3');
+  to(S.pA, { y: -24 }, Z + 7.4, 1.0, 'io3');
+  to(S.B, { p: 1 }, Z + 7.8, 3.0);
+  to(cp[5], { o: 1, y: 0 }, Z + 8.3, 0.5, 'o'); to(cp[5], { o: 0, y: -26 }, Z + 11.4, 0.4, 'i');
+  set(S.B, { tc: 0, fv: 1 }, Z + 10.8);
+  to(S.B, { f: 1 }, Z + 10.8, 1.0);
+  to(S.B, { fol: 0.55, sp: 760, sl: 580 }, Z + 10.8, 1.0);
+  to(S.B, { sL: 0, sD: 1 }, Z + 13.0, 0.5);
+  to(cp[6], { o: 1, y: 0 }, Z + 13.4, 0.5, 'o'); to(cp[6], { o: 0, y: -26 }, Z + 15.0, 0.5, 'i');
+  to(S.B, { q: 1 }, Z + 11.8, 4.0);
+  to(S.B, { fol: 1, sp: 760, sl: 860 }, Z + 11.8, 1.0);
   // clouds -> scene C (air)
-  to(S.W, { p: 1 }, 15.2, 1.4, 'lin');
-  set(S.pC, { v: 1 }, 15.9);
-  to(S.C, { px: 220 }, 15.9, 1.3, 'o'); to(S.C, { px: 60 }, 17.2, 0.8, 'lin'); to(S.C, { px: -1000 }, 18.0, 1.2, 'i');
-  to(S.C, { L: 1 }, 15.9, 3.5, 'lin');
-  to(cp[4], { o: 1, y: 0 }, 16.4, 0.5, 'o'); to(cp[4], { o: 0, y: -26 }, 18.5, 0.5, 'i');
+  to(S.W, { p: 1 }, Z + 15.2, 1.4, 'lin');
+  set(S.pC, { v: 1 }, Z + 15.9);
+  to(S.C, { px: 220 }, Z + 15.9, 1.3, 'o'); to(S.C, { px: 60 }, Z + 17.2, 0.8, 'lin'); to(S.C, { px: -1000 }, Z + 18.0, 1.2, 'i');
+  to(S.C, { L: 1 }, Z + 15.9, 3.5, 'lin');
+  to(cp[7], { o: 1, y: 0 }, Z + 16.4, 0.5, 'o'); to(cp[7], { o: 0, y: -26 }, Z + 18.5, 0.5, 'i');
   // scene D (arrival)
-  to(S.pD, { y: 0 }, 18.9, 1.0, 'io3');
-  to(S.D, { tx: 380 }, 19.6, 1.6, 'o3');
-  to(cp[5], { o: 1, y: 0 }, 20.2, 0.6, 'o');
-  to(S.D, { pin: 1 }, 21.0, 0.4, 'o');
+  to(S.pD, { y: 0 }, Z + 18.9, 1.0, 'io3');
+  to(S.D, { tx: 380 }, Z + 19.6, 1.6, 'o3');
+  to(cp[8], { o: 1, y: 0 }, Z + 20.2, 0.6, 'o');
+  to(S.D, { pin: 1 }, Z + 21.0, 0.4, 'o');
 
   /* ---------- elements ---------- */
   var pA = root.querySelector('.sri-pA'), pB = root.querySelector('.sri-pB'), pC = root.querySelector('.sri-pC'), pD = root.querySelector('.sri-pD');
@@ -2464,6 +2628,94 @@ const CONFIG = {
       return { x: p[0], y: p[1], a: Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) };
     };
   }
+  /* ---------- الطاقم والقطة: العناصر والحركة ---------- */
+  var N = {};
+  [].forEach.call(root.querySelectorAll('[data-n]'), function (e) {
+    N[e.getAttribute('data-n')] = { el: e, x: +e.getAttribute('data-x'), y: +e.getAttribute('data-y'), r: 0, s: 1, f: 1, o: 1, d: svgD.contains(e) };
+  });
+  S.K = { belt: 0, stk: 1, veil: 0, open: 1, w1: 0, w2: 0, hop: 0, dw: 0, dhop: 0, dopen: 0 };
+  (function () {
+    var KT = 0.23, base = 0, i;                           // KT: سرعة المشهد الجديد مقابل خط الزمن الأصلي
+    function u(o, p, t, d, e) { to(o, p, base + t * KT, d * KT, e); }
+    function at(o, p, t) { u(o, p, t, 0, 'lin'); }
+    function hop(q, x, y, pk, t, d, r) { u(q, { x: x }, t, d, 'lin'); u(q, { y: pk }, t, d * 0.45, 'o3'); u(q, { y: y }, t + d * 0.45, d * 0.55, 'i3'); if (r != null) u(q, { r: r }, t, d, 'lin'); }
+    function swap(a, b, t) { at(a, { o: 0 }, t); at(b, { o: 1 }, t); }
+    function pop(q, a, b) { at(q, { o: 1, s: 0.3 }, a); u(q, { s: 1 }, a, 0.9, 'bk'); u(q, { o: 0 }, b, 0.2); }
+    function say(c, a, b) { u(c, { o: 1, y: 0 }, a, 1.6, 'o'); if (b) u(c, { o: 0, y: -26 }, b, 1.4, 'i'); }
+    ['sOk', 'sNo', 'sQ', 'catL', 'nlU', 'ob0', 'ob1', 'bad'].forEach(function (k) { N[k].o = 0; });
+    N['in'].f = -1; N.aS.y = -94;
+    N.inL.r = 34; N.inLf.r = 68; N.inR.r = -8; N.inRf.r = 20; N.pkL.r = 14; N.pkR.r = -14; N.pkLf.r = 12; N.pkRf.r = -12; N.owL.r = 10; N.owR.r = -10;
+    for (i = 0; i < 12; i++) { N['a' + i].x = 960; N['a' + i].y = -50; N['a' + i].o = 0; }
+
+    /* 1) الفحص */
+    u(S.K, { stk: 0.28 }, 6, 4); u(S.K, { veil: 1 }, 6, 4);
+    u(S.K, { belt: 2600 }, 6, 46, 'lin'); say(cp[1], 9, 22.2);
+    function onBelt(k, a, mid, end) { u(N['a' + k], { o: 1 }, a, 0.5); u(N['a' + k], { x: 610 }, a, mid - a, 'lin'); u(N['a' + k], { x: 430 }, mid + 0.6, end - mid, 'lin'); }
+    function toss(k, t) {
+      hop(N['a' + k], SLOT[k][0], SLOT[k][1], -235, t, 1.7, k % 3 === 1 ? 0 : -360);
+      [['pkL', 14, -346], ['pkR', -14, -374]].forEach(function (a) { at(N[a[0]], { r: a[1] }, t - 0.35); u(N[a[0]], { r: -95 }, t - 0.35, 0.25); u(N[a[0]], { r: -250 }, t - 0.1, 0.5, 'o3'); u(N[a[0]], { r: a[2] }, t + 0.4, 0.45); });
+      u(N.pkB, { r: 5 }, t - 0.35, 0.3); u(N.pkB, { r: -8 }, t, 0.35); u(N.pkB, { r: 0 }, t + 0.4, 0.4);
+    }
+    onBelt(0, 7, 12.4, 15.6); pop(N.sOk, 12.6, 14.8); u(N.inH, { r: 8 }, 12.6, 0.6); u(N.inH, { r: 0 }, 14, 0.6); toss(0, 16.3);
+    u(N.bad, { o: 1 }, 12.4, 0.5); u(N.bad, { x: 1330 }, 12.4, 5, 'lin'); pop(N.sNo, 17.6, 21); u(N.inH, { r: -10 }, 17.8, 0.5);
+    u(N.inL, { r: 88 }, 19, 0.8, 'bk'); u(N.inLf, { r: 14 }, 19, 0.8); hop(N.bad, 1800, -50, -230, 19.6, 3, 420); u(N.bad, { o: 0 }, 22.2, 0.4);
+    u(N.inL, { r: 34 }, 21.4, 0.8); u(N.inLf, { r: 68 }, 21.4, 0.8); u(N.inH, { r: 0 }, 21.4, 0.6);
+    onBelt(1, 18.8, 24, 26.4); pop(N.sOk, 24.2, 26.2); toss(1, 27.1);
+    /* 2) القطة تمرّ بالغلط */
+    u(N.cat, { x: 1330 }, 23, 6, 'lin'); pop(N.sQ, 28.6, 33); say(cp[2], 28.4, 33);
+    u(N.inH, { r: -16 }, 28.8, 0.7, 'bk'); u(N.inL, { r: 60 }, 29, 0.7); u(N.inR, { r: -62 }, 29, 0.7); u(N.inRf, { r: -70 }, 29, 0.7); u(N.pkH, { r: 8 }, 29, 0.6);
+    u(N.catH, { r: 10 }, 29.4, 0.6); u(N.catH, { r: -6 }, 31, 0.6); u(N.catH, { r: 0 }, 32.4, 0.5); u(N.cat, { x: 1215 }, 31.6, 1.5, 'lin');
+    hop(N.cat, 985, -142.2, -300, 33.2, 2.6); u(N.cat, { r: -14 }, 33.2, 0.9); u(N.cat, { r: 0 }, 34.8, 0.9);
+    u(N.inH, { r: 0 }, 34, 0.6); u(N.inL, { r: 34 }, 34, 0.6); u(N.inR, { r: -8 }, 34, 0.6); u(N.inRf, { r: 20 }, 34, 0.6); u(N.pkH, { r: 0 }, 35, 0.5);
+    /* 3) الرصّ */
+    swap(N.catU, N.catL, 38); say(cp[3], 36.8, 51.2); at(N.sOk, { o: 1, s: 1 }, 34);
+    for (i = 2; i < 12; i++) { var t0 = 30.4 + (i - 2) * 1.45; u(N['a' + i], { o: 1 }, t0, 0.5); u(N['a' + i], { x: 430 }, t0, 5.2, 'lin'); toss(i, t0 + 5.2); }
+    u(N.aS, { y: 0 }, 51, 2.6, 'io3'); u(N.pkL, { r: -480 }, 51.4, 0.8); u(N.pkL, { r: -346 }, 54, 0.8);
+    u(S.K, { stk: 1 }, 53.4, 4); u(S.K, { veil: 0 }, 53.4, 4);
+    /* القطة تركب مع الحاوية: على الرافعة ثم على الشاحنة */
+    base = Z; KT = 1;
+    set(S.K, { open: 0 }, Z + 0.95); swap(N.catL, N.catU, 1.1);
+    u(S.K, { w1: 1 }, 1.3, 0.45); u(S.K, { hop: -46 }, 1.3, 0.2, 'o'); u(S.K, { hop: 0 }, 1.5, 0.28, 'i');
+    u(N.catH, { r: -12 }, 2, 0.3); u(N.catH, { r: 0 }, 3.4, 0.4); u(N.pkR, { r: -520 }, 2.2, 0.3); for (i = 0; i < 4; i++) u(N.pkRf, { r: i % 2 ? -30 : 30 }, 2.5 + i * 0.25, 0.24);
+    u(S.K, { w2: 1 }, 4.95, 0.3); u(S.K, { hop: -34 }, 4.95, 0.14, 'o'); u(S.K, { hop: 0 }, 5.09, 0.16, 'i'); swap(N.catU, N.catL, 5.28);
+    /* 4) عمّان: الحاوية تنفتح والقطة تختار كرتونتها */
+    base = REST[REST.length - 2] + 0.1 - 112 * 0.23; KT = 0.23;
+    u(cp[8], { o: 0, y: -26 }, 113, 2, 'i'); u(N.owL, { r: 150 }, 112.2, 1); for (i = 0; i < 4; i++) u(N.owLf, { r: i % 2 ? -25 : 30 }, 112.6 + i * 0.8, 0.7);
+    at(S.K, { dopen: 1 }, 112); u(N.dS, { y: -94 }, 112.2, 2.6, 'io3');
+    [[8, 590, 81.6], [10, 586, 49.6], [11, 586, 17.6]].forEach(function (a, k) { hop(N['d' + a[0]], a[1], a[2], -250, 114.4 + k * 1.1, 2, 360); });
+    ['ob0', 'ob1'].forEach(function (k) { N[k].x = 400; N[k].y = -160; at(N[k], { o: 1 }, 117.6); hop(N[k], 668, 0, -290, 117.6, 2); });
+    u(N.owL, { r: 10 }, 117, 0.8); swap(N.nlL, N.nlU, 117.4); u(N.nlH, { r: -10 }, 118, 0.6); u(N.nlH, { r: 6 }, 119, 0.6); u(N.nlH, { r: 0 }, 120, 0.4);
+    u(S.K, { dw: 1 }, 120.2, 2.2, 'lin'); u(S.K, { dhop: -120 }, 120.2, 0.9, 'o'); u(S.K, { dhop: 0 }, 121.1, 1.3, 'i'); say(cp[9], 117.6);
+    u(N.ow, { y: -10 }, 122.6, 0.4); u(N.ow, { y: 0 }, 123, 0.4); u(N.owL, { r: 60 }, 122.4, 0.6); u(N.owR, { r: -60 }, 122.4, 0.6); u(N.owH, { r: -10 }, 122.4, 0.6);
+  })();
+  var stk = $('sri-stk'), openA = $('sri-open'), belt = $('sri-belt'), openD = $('sri-openD'), closedD = $('sri-tD-ctr'), veilA = root.querySelector('.sri-veil'), sign = $('sri-sign');
+  var SIGN = { ar: 'منشأتك', en: 'YOUR SHOP', zh: '您的店' };
+  function signText() { sign.textContent = SIGN[document.documentElement.lang] || SIGN.ar; }
+  function mix(a, b, k) { return a + (b - a) * k; }
+  function nodes(inD) {
+    for (var k in N) {
+      var q = N[k]; if (q.d !== inD) continue;
+      var s = 'translate(' + n2(q.x) + ' ' + n2(q.y) + ')' + (q.r ? ' rotate(' + n(q.r) + ')' : '') + (q.s !== 1 || q.f !== 1 ? ' scale(' + n2(q.s * q.f) + ' ' + n2(q.s) + ')' : '');
+      if (s !== q.k) { q.el.setAttribute('transform', s); q.k = s; }
+      if (q.o !== q.p) { q.el.style.opacity = q.o; q.el.style.display = q.o < 0.01 ? 'none' : ''; q.p = q.o; }
+    }
+  }
+  function n2(x) { return Math.round(x * 100) / 100; }
+  function crewA(a) {
+    var K = S.K, c = N.cat, fx = c.x, fy = c.y;
+    if (K.w1 > 0) {
+      c.x = mix(mix(fx, (a.T + 62 - AX) / KS, K.w1), (a.tx + 282 - AX) / KS, K.w2);
+      c.y = mix(mix(fy, (a.sy - 600) / KS, K.w1), -219.5, K.w2) + K.hop;
+    }
+    nodes(false); c.x = fx; c.y = fy;
+    openA.style.display = K.open ? '' : 'none'; stk.style.opacity = K.stk; veilA.style.opacity = portrait ? K.veil : 0; belt.setAttribute('stroke-dashoffset', n(K.belt));
+  }
+  function crewD(d) {
+    var K = S.K, c = N.nl;
+    c.x = mix((d.tx + 290 - DX) / KS, 668, K.dw); c.y = mix(-219.5, -10, K.dw) + K.dhop;
+    openD.style.display = K.dopen ? '' : 'none'; closedD.style.display = K.dopen ? 'none' : ''; nodes(true);
+  }
+
   var routeAt = sampler($('sri-route'), 500), shipAt = sampler($('sri-shipPath'), 300);
 
   /* ---------- camera ---------- */
@@ -2507,13 +2759,14 @@ const CONFIG = {
       c2.setAttribute('x1', n(T_ + 24)); c2.setAttribute('x2', n(T_ + 24)); c2.setAttribute('y1', 250); c2.setAttribute('y2', n(sy - 8));
       tf(spr, 'translate(' + n(T_) + ',' + n(sy) + ')');
       var lc = a.att ? '#4fd08a' : '#e0503c'; l1.setAttribute('fill', lc); l2.setAttribute('fill', lc);
-      tf(carry, a.att ? 'translate(' + n(T_ - 110) + ',' + n(sy + 9) + ')' : 'translate(760,324)');
+      tf(carry, a.att ? 'translate(' + n(T_ - 110) + ',' + n(sy + 9) + ')' : 'translate(760,508)');
       carry.setAttribute('opacity', a.cv);
       tf(truckA, 'translate(' + n(a.tx) + ',600)'); tActr.setAttribute('opacity', a.tc);
       var dA = n((a.tx - 370) / 20 * 57.2958);
       wheelsA.forEach(function (w) { tf(w, 'rotate(' + dA + ' ' + w.getAttribute('data-cx') + ' -20)'); });
       giant.style.transform = 'translate3d(' + n(S.giant.x) + 'vw,0,0)';
-      cam(svgA, portrait ? a.cx : a.cxl, portrait ? 380 : a.cyl, portrait ? a.s : a.sl, REGS.A);
+      crewA(a);
+      cam(svgA, portrait ? a.cx : a.cxl, portrait ? a.cy : a.cyl, portrait ? a.s : a.sl, REGS.A);
     }
     if (visB) {
       var b = S.B, P = routeAt(b.p);
@@ -2545,6 +2798,7 @@ const CONFIG = {
       var dD = n((d.tx - 380) / 20 * 57.2958);
       wheelsD.forEach(function (w) { tf(w, 'rotate(' + dD + ' ' + w.getAttribute('data-cx') + ' -20)'); });
       tf(pin, 'translate(602,440) scale(' + (Math.round(d.pin * 1000) / 1000) + ')');
+      crewD(d);
       cam(svgD, 600, portrait ? 340 : 360, portrait ? 760 : 600, REGS.D);
     }
     var wp = S.W.p;
@@ -2577,7 +2831,7 @@ const CONFIG = {
     i = clamp(i, 0, REST.length - 1);
     var y0 = window.pageYOffset, y1 = Math.round(yFor(REST[i] / TOTAL));
     if (Math.abs(y1 - y0) < 2) { settledY = y0; return; }
-    var dur = RM ? 0 : clamp(Math.abs(REST[i] - tAtY(y0)) * 560, 700, 3400);
+    var dur = RM ? 0 : clamp(Math.abs(REST[i] - tAtY(y0)) * (REST[i] < Z || REST[i] === TOTAL ? 820 : 560), 700, 4200);
     var de = document.documentElement, prev = de.style.scrollBehavior;
     de.style.scrollBehavior = 'auto';
     if (!dur) { jump(y1); de.style.scrollBehavior = prev; settledY = y1; return; }
@@ -2617,11 +2871,14 @@ const CONFIG = {
   window.addEventListener('keydown', function (e) { if (/^(Arrow|Page|Home|End| )/.test(e.key)) begin(); });
 
   /* ---------- buttons: "اسحب/التالي" + تخطّي ---------- */
+  var STG = [0, 1.84, 8, Z + 0.9, Z + 8, Z + 13.2, Z + 16, Z + 19.4], stg = -1, stageEls = [].slice.call(root.querySelectorAll('.sri-stages li'));
   function ui(t) {
     var st = stuck(), idle = !tween && !touching && performance.now() - lastMove > 650;
     nextBtn.classList.toggle('sri-on', st && idle);
     nextBtn.classList.toggle('sri-end', t >= REST[REST.length - 2] + 0.6);   // آخر مشهد: «مرّر للأسفل» نحو الصفحة الرئيسية
     skipBtn.classList.toggle('sri-on', st && t < TOTAL - 0.3);
+    var j = 0; STG.forEach(function (x, i) { if (t >= x) j = i; });
+    if (j !== stg) { stg = j; stageEls.forEach(function (e, i) { e.classList.toggle('sri-cur', i === j); }); }
   }
   nextBtn.addEventListener('click', function () {
     var t = progress() * TOTAL, i;
@@ -2655,9 +2912,9 @@ const CONFIG = {
     new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) start(); }, { rootMargin: '200px 0px' }).observe(root);
   }
   window.addEventListener('resize', function () { measure(); start(); });
-  if ('MutationObserver' in window) new MutationObserver(function () { measure(); start(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['dir', 'lang'] });
+  if ('MutationObserver' in window) new MutationObserver(function () { measure(); signText(); start(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['dir', 'lang'] });
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); start(); }); [].forEach.call(capEls, function (e) { ro.observe(e); }); }
-  measure(); cur = progress(); render(cur * TOTAL, performance.now()); start();
+  signText(); measure(); cur = progress(); render(cur * TOTAL, performance.now()); start();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); start(); });
 })();
 </script>
